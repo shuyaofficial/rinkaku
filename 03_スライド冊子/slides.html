@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>構造化コミュニケーション研修「輪郭」— 講師用スライド</title>
+<style>
+  /* ===== Design Tokens（DESIGN.md準拠・舞台=ダークモード） ===== */
+  :root {
+    --stage: #111015;
+    --stage-raised: #1B1A21;
+    --stage-ink: #F2EFE8;
+    --stage-ink-sub: #A8A296;
+    --stage-line: #2E2C35;
+    --stage-accent: #E8683C;
+    --ok: #237A57;
+    --font-display: "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --font-body: "Hiragino Sans", "Noto Sans JP", sans-serif;
+    --font-num: "SF Mono", ui-monospace, monospace;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    height: 100%;
+    background: #000;
+  }
+  body {
+    font-family: var(--font-body);
+    color: var(--stage-ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* ===== 16:9固定ステージ・letterbox中央配置 ===== */
+  .stage-wrap {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .stage {
+    position: relative;
+    background: var(--stage);
+    aspect-ratio: 16 / 9;
+    width: min(100vw, 177.78vh);
+    height: min(100vh, 56.25vw);
+    overflow: hidden;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6% 8%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 200ms var(--ease-out), visibility 200ms var(--ease-out);
+  }
+  .slide.active { opacity: 1; visibility: visible; }
+
+  /* ===== チャプター番号（左上・num書体） ===== */
+  .chapter-num {
+    position: absolute;
+    top: 6%;
+    left: 8%;
+    font-family: var(--font-num);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--stage-ink-sub);
+  }
+
+  /* ===== タイポグラフィ ===== */
+  .display {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 7vw, 84px);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .h1 {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .h2 {
+    font-family: var(--font-display);
+    font-size: clamp(21px, 2.6vw, 28px);
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .body-text {
+    font-family: var(--font-body);
+    font-size: clamp(15px, 1.6vw, 17px);
+    font-weight: 400;
+    line-height: 1.9;
+    color: var(--stage-ink-sub);
+  }
+  .caption {
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--stage-ink-sub);
+  }
+  .accent { color: var(--stage-accent); }
+  .num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+
+  /* ===== 個別レイアウト要素 ===== */
+  .kicker {
+    font-family: var(--font-num);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    color: var(--stage-ink-sub);
+    margin-bottom: 24px;
+  }
+  .sub {
+    margin-top: 20px;
+    font-size: clamp(15px, 1.6vw, 18px);
+    color: var(--stage-ink-sub);
+  }
+
+  .meta-row {
+    display: flex;
+    gap: 48px;
+    margin-top: 40px;
+  }
+  .meta-item .k { font-family: var(--font-num); font-size: 12px; color: var(--stage-ink-sub); letter-spacing: 0.08em; }
+  .meta-item .v { font-family: var(--font-display); font-size: clamp(22px, 2.6vw, 32px); font-weight: 600; margin-top: 6px; }
+
+  .stat-row {
+    display: flex;
+    gap: 8%;
+    align-items: baseline;
+    margin-top: 32px;
+  }
+  .stat .v {
+    font-family: var(--font-num);
+    font-size: clamp(56px, 9vw, 120px);
+    font-weight: 500;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat .v.hero { color: var(--stage-accent); }
+  .stat .k { margin-top: 12px; font-size: clamp(14px, 1.5vw, 17px); color: var(--stage-ink-sub); }
+  .stat-arrow {
+    font-family: var(--font-num);
+    font-size: clamp(28px, 3vw, 40px);
+    color: var(--stage-ink-sub);
+    align-self: center;
+  }
+
+  ul.key-list, ol.step-list {
+    list-style: none;
+    margin-top: 32px;
+  }
+  ul.key-list li, ol.step-list li {
+    position: relative;
+    padding-left: 32px;
+    margin-bottom: 24px;
+    font-size: clamp(17px, 2vw, 22px);
+    line-height: 1.7;
+  }
+  ul.key-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.5em;
+    width: 8px;
+    height: 1.5px;
+    background: var(--stage-ink-sub);
+  }
+  ol.step-list { counter-reset: step; }
+  ol.step-list li { counter-increment: step; }
+  ol.step-list li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: -0.05em;
+    font-family: var(--font-num);
+    font-size: 14px;
+    color: var(--stage-accent);
+    border: 1px solid var(--stage-line);
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .exercise-note {
+    margin-top: 28px;
+    font-size: 14px;
+    color: var(--stage-ink-sub);
+  }
+
+  /* ===== LSD図解（線画） ===== */
+  .lsd-diagram {
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+  .lsd-node {
+    border: 1.5px solid var(--stage-line);
+    padding: 24px 32px;
+    text-align: center;
+  }
+  .lsd-node .label {
+    font-family: var(--font-display);
+    font-size: clamp(20px, 2.4vw, 30px);
+    font-weight: 600;
+  }
+  .lsd-node .en {
+    margin-top: 6px;
+    font-family: var(--font-num);
+    font-size: 12px;
+    color: var(--stage-ink-sub);
+    letter-spacing: 0.1em;
+  }
+  .lsd-arrow {
+    flex: 0 0 auto;
+    padding: 0 20px;
+    font-family: var(--font-num);
+    font-size: 22px;
+    color: var(--stage-ink-sub);
+  }
+
+  /* ===== AARスライド ===== */
+  .aar-row {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    margin-top: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--stage-line);
+  }
+  .aar-row:last-of-type { border-bottom: none; }
+  .aar-row .n {
+    font-family: var(--font-num);
+    font-size: 14px;
+    color: var(--stage-accent);
+    flex: 0 0 28px;
+  }
+  .aar-row .t {
+    font-family: var(--font-display);
+    font-size: clamp(18px, 2.2vw, 24px);
+    flex: 0 0 auto;
+  }
+
+  /* ===== 締め画面 ===== */
+  .closing-wrap { text-align: left; }
+
+  /* ===== ページ番号（右下・num書体） ===== */
+  .page-indicator {
+    position: absolute;
+    bottom: 5%;
+    right: 8%;
+    font-family: var(--font-num);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--stage-ink-sub);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .slide { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage-wrap">
+<div class="stage" id="deck">
+
+  <!-- 01 表紙 -->
+  <section class="slide" aria-label="表紙">
+    <div class="kicker">構造化コミュニケーション研修</div>
+    <h1 class="display">輪郭<br><span style="font-size:0.4em;">RINKAKU</span></h1>
+    <p class="sub">ぼやけた話に、輪郭を。</p>
+    <div class="page-indicator num">01 / 22</div>
+  </section>
+
+  <!-- 02 この研修について -->
+  <section class="slide" aria-label="この研修について">
+    <div class="kicker">この研修について</div>
+    <h2 class="h1">聴く・整える・伝える・回す。<br>4つの工程で、伝わらない構造を直す。</h2>
+    <div class="meta-row">
+      <div class="meta-item"><div class="k num">対象</div><div class="v">社会人2〜7年目</div></div>
+      <div class="meta-item"><div class="k num">所要</div><div class="v">約90分</div></div>
+      <div class="meta-item"><div class="k num">構成</div><div class="v">5章18レッスン</div></div>
+    </div>
+    <div class="page-indicator num">02 / 22</div>
+  </section>
+
+  <!-- 03 問題提起 -->
+  <section class="slide" aria-label="問題提起">
+    <div class="kicker">問題提起</div>
+    <h2 class="h1">「伝わったはず」と「実際に伝わった」の間には、<br>これだけの差がある。</h2>
+    <div class="stat-row">
+      <div class="stat"><div class="v">50<small style="font-size:0.4em;">%</small></div><div class="k">伝える側の予測正答率</div></div>
+      <div class="stat-arrow">→</div>
+      <div class="stat"><div class="v hero">2.5<small style="font-size:0.4em;">%</small></div><div class="k">聞き手の実際の正答率</div></div>
+    </div>
+    <div class="page-indicator num">03 / 22</div>
+  </section>
+
+  <!-- 04 知識の呪い -->
+  <section class="slide" aria-label="知識の呪い">
+    <div class="kicker">知識の呪い</div>
+    <h2 class="display" style="font-size:clamp(32px,5vw,60px);">知識を得た脳は、<br>「相手にも見えている」と<br><span class="accent">自動で錯覚する。</span></h2>
+    <p class="sub">これが知識の呪い。呪いは解けない。狙うのは、ずれに気づく速さである。</p>
+    <div class="page-indicator num">04 / 22</div>
+  </section>
+
+  <!-- 05 LSD全体図 -->
+  <section class="slide" aria-label="LSD全体図">
+    <div class="kicker">全体像</div>
+    <h2 class="h1">3工程を、相手の認知から逆算して設計する。</h2>
+    <div class="lsd-diagram">
+      <div class="lsd-node"><div class="label">聴く</div><div class="en">LISTEN</div></div>
+      <div class="lsd-arrow">→</div>
+      <div class="lsd-node"><div class="label">整える</div><div class="en">STRUCTURE</div></div>
+      <div class="lsd-arrow">→</div>
+      <div class="lsd-node"><div class="label">伝える</div><div class="en">DELIVER</div></div>
+    </div>
+    <p class="sub" style="margin-top:32px;">頭の中の前提を外在化し、相手と一緒に直せる形にする。AARで現場に定着させる。</p>
+    <div class="page-indicator num">05 / 22</div>
+  </section>
+
+  <!-- ===== 第1章 呪い ===== -->
+
+  <!-- 06 章とびら -->
+  <section class="slide" aria-label="第1章とびら">
+    <div class="chapter-num num">CHAPTER 01</div>
+    <h1 class="display">呪い</h1>
+    <p class="sub">なぜ、ちゃんと話したのに伝わらないのか</p>
+    <div class="page-indicator num">06 / 22</div>
+  </section>
+
+  <!-- 07 第1章 要点 -->
+  <section class="slide" aria-label="第1章 要点">
+    <div class="chapter-num num">CHAPTER 01 — 要点</div>
+    <h2 class="h1">呪い</h2>
+    <ul class="key-list">
+      <li>伝わらない事故の多くは、能力でも誠意でもなく、前提の差から起きる。</li>
+      <li>知識を得た脳は「相手にも見えている」と自動で錯覚する。これが知識の呪い。</li>
+      <li>呪いは解けない。狙うのは共感の精度ではなく、ずれに気づく速さである。</li>
+    </ul>
+    <div class="page-indicator num">07 / 22</div>
+  </section>
+
+  <!-- 08 第1章 演習 -->
+  <section class="slide" aria-label="第1章 演習">
+    <div class="chapter-num num">CHAPTER 01 — 演習1</div>
+    <h2 class="h1">呪いの一件を掘り起こす</h2>
+    <ol class="step-list">
+      <li>最近「伝えたのに伝わらなかった」一件を思い出す。</li>
+      <li>そのとき相手が知らなかった前提を1行で書く。</li>
+      <li>その前提を、自分がなぜ「言わなくてもわかる」と思ったかを1行添える。</li>
+    </ol>
+    <p class="exercise-note">分析は要りません。前提1行と、省いた理由1行。30秒で書けます。</p>
+    <div class="page-indicator num">08 / 22</div>
+  </section>
+
+  <!-- ===== 第2章 聴く ===== -->
+
+  <!-- 09 章とびら -->
+  <section class="slide" aria-label="第2章とびら">
+    <div class="chapter-num num">CHAPTER 02</div>
+    <h1 class="display">聴く</h1>
+    <p class="sub">「聴いた気」の正体</p>
+    <div class="page-indicator num">09 / 22</div>
+  </section>
+
+  <!-- 10 第2章 要点 -->
+  <section class="slide" aria-label="第2章 要点">
+    <div class="chapter-num num">CHAPTER 02 — 要点</div>
+    <h2 class="h1">聴く</h2>
+    <ul class="key-list">
+      <li>人は途中で答えを固め、残りを裏付け探しに使う。聴いた気はここで生まれる。</li>
+      <li>言葉だけでなく沈黙や言い淀みも受け取り、話すより聴く時間を長くする。</li>
+      <li>正仮説と反仮説を1本ずつ持ち、どこが外れたかを取りに行く聴き方をする。</li>
+    </ul>
+    <div class="page-indicator num">10 / 22</div>
+  </section>
+
+  <!-- 11 第2章 演習 -->
+  <section class="slide" aria-label="第2章 演習">
+    <div class="chapter-num num">CHAPTER 02 — 演習2</div>
+    <h2 class="h1">3行メモを1本回す</h2>
+    <ol class="step-list">
+      <li>今週の会議か商談を1つ選ぶ。</li>
+      <li>前日に正仮説・反仮説・負荷ピークを各1行書く。</li>
+      <li>終了後、実際に外れた仮説を1行追記する。</li>
+    </ol>
+    <p class="exercise-note">外れて構いません。外れの1行が学習信号です。30秒で足せます。</p>
+    <div class="page-indicator num">11 / 22</div>
+  </section>
+
+  <!-- ===== 第3章 整える ===== -->
+
+  <!-- 12 章とびら -->
+  <section class="slide" aria-label="第3章とびら">
+    <div class="chapter-num num">CHAPTER 03</div>
+    <h1 class="display">整える</h1>
+    <p class="sub">頭の中を、机の上に</p>
+    <div class="page-indicator num">12 / 22</div>
+  </section>
+
+  <!-- 13 第3章 要点 -->
+  <section class="slide" aria-label="第3章 要点">
+    <div class="chapter-num num">CHAPTER 03 — 要点</div>
+    <h2 class="h1">整える</h2>
+    <ul class="key-list">
+      <li>言葉は解釈の幅を持つ。図にして初めて、どこがずれているかが見える。</li>
+      <li>要素は箱、関係は線。A4とペンで5分。きれいさより、ずれの可視化を狙う。</li>
+      <li>仮説図は台紙として出し、描く手を相手に渡す。速さは準備、深さは共同修正で。</li>
+    </ul>
+    <div class="page-indicator num">13 / 22</div>
+  </section>
+
+  <!-- 14 第3章 演習 -->
+  <section class="slide" aria-label="第3章 演習">
+    <div class="chapter-num num">CHAPTER 03 — 演習3</div>
+    <h2 class="h1">仮説図を席上で赤入れする</h2>
+    <ol class="step-list">
+      <li>次の打ち合わせ前に、相手の課題構造をA4に5分で仮説図解する。</li>
+      <li>席上でペンを相手に渡し、一緒に赤入れする。</li>
+      <li>終了後、最も外れていた箱か線を1つ特定する。</li>
+    </ol>
+    <p class="exercise-note">きれいに描かないこと。外れた1ノードの特定が成果です。</p>
+    <div class="page-indicator num">14 / 22</div>
+  </section>
+
+  <!-- ===== 第4章 伝える ===== -->
+
+  <!-- 15 章とびら -->
+  <section class="slide" aria-label="第4章とびら">
+    <div class="chapter-num num">CHAPTER 04</div>
+    <h1 class="display">伝える</h1>
+    <p class="sub">文書は「行動設計」である</p>
+    <div class="page-indicator num">15 / 22</div>
+  </section>
+
+  <!-- 16 第4章 要点 -->
+  <section class="slide" aria-label="第4章 要点">
+    <div class="chapter-num num">CHAPTER 04 — 要点</div>
+    <h2 class="h1">伝える</h2>
+    <ul class="key-list">
+      <li>文書の品質は、網羅性や正確さでなく、読後の行動達成率で測る。</li>
+      <li>文書の冒頭に「想定読者」と「読後の期待行動」を1行ずつ置く。</li>
+      <li>仕様（F）→比較優位（A）→相手の価値（B）の3層で、仕様と関心の間に橋を架ける。</li>
+    </ul>
+    <div class="page-indicator num">16 / 22</div>
+  </section>
+
+  <!-- 17 第4章 演習 -->
+  <section class="slide" aria-label="第4章 演習">
+    <div class="chapter-num num">CHAPTER 04 — 演習4</div>
+    <h2 class="h1">自分の文書に2行とFABを入れる</h2>
+    <ol class="step-list">
+      <li>直近に自分が書いた文書を1本開く。</li>
+      <li>冒頭に「想定読者」と「読後の期待行動」を1行ずつ足す。</li>
+      <li>主要な1主張を、Feature→Advantage→Benefitの3層に書き換える。</li>
+    </ol>
+    <p class="exercise-note">全文を直さないこと。冒頭2行と、1主張のFAB変換だけで足ります。</p>
+    <div class="page-indicator num">17 / 22</div>
+  </section>
+
+  <!-- ===== 第5章 回す ===== -->
+
+  <!-- 18 章とびら -->
+  <section class="slide" aria-label="第5章とびら">
+    <div class="chapter-num num">CHAPTER 05</div>
+    <h1 class="display">回す</h1>
+    <p class="sub">研修を現場で死なせない</p>
+    <div class="page-indicator num">18 / 22</div>
+  </section>
+
+  <!-- 19 第5章 要点 -->
+  <section class="slide" aria-label="第5章 要点">
+    <div class="chapter-num num">CHAPTER 05 — 要点</div>
+    <h2 class="h1">回す</h2>
+    <ul class="key-list">
+      <li>予想を置かない振り返りは、確証バイアスに食われた物語の作り直しになる。</li>
+      <li>予想・実際・次を各1行。30秒で経験学習を1周閉じ、習慣として回す。</li>
+      <li>戻せる決定は即実験、戻せない決定にだけ批判を集中。重い思考は元気な時間に置く。</li>
+    </ul>
+    <div class="page-indicator num">19 / 22</div>
+  </section>
+
+  <!-- 20 第5章 演習 -->
+  <section class="slide" aria-label="第5章 演習">
+    <div class="chapter-num num">CHAPTER 05 — 演習5</div>
+    <h2 class="h1">今日のタスクで30秒AARを1周する</h2>
+    <ol class="step-list">
+      <li>今日のタスクを1つ選ぶ。</li>
+      <li>着手前に、予想を1行書く（所要時間や躓きそうな箇所）。</li>
+      <li>完了後に、予想と実際のずれを1行書く。</li>
+    </ol>
+    <p class="exercise-note">予想が外れて構いません。外れの1行が、次に効く学習信号です。</p>
+    <div class="page-indicator num">20 / 22</div>
+  </section>
+
+  <!-- 21 30秒AAR -->
+  <section class="slide" aria-label="30秒AAR">
+    <div class="kicker">実践 — 30秒AAR</div>
+    <h2 class="h1">この研修そのものにも、AARを1周かける。</h2>
+    <div class="aar-row"><div class="n num">01</div><div class="t">予想: 何を予想したか</div></div>
+    <div class="aar-row"><div class="n num">02</div><div class="t">実際: 実際どうだったか</div></div>
+    <div class="aar-row"><div class="n num">03</div><div class="t">次: 次どうするか</div></div>
+    <div class="page-indicator num">21 / 22</div>
+  </section>
+
+  <!-- 22 締め -->
+  <section class="slide" aria-label="締め">
+    <div class="closing-wrap">
+      <h1 class="display">あなたの話に、<br><span class="accent">輪郭</span>を。</h1>
+      <p class="sub">続きはアプリで。聴く・整える・伝える・回すを、現場で1つずつ試してください。</p>
+    </div>
+    <div class="page-indicator num">22 / 22</div>
+  </section>
+
+</div>
+</div>
+
+<script>
+"use strict";
+const slides = [...document.querySelectorAll(".slide")];
+let cur = 0;
+
+function go(n) {
+  const next = Math.max(0, Math.min(slides.length - 1, n));
+  slides.forEach((s, i) => s.classList.toggle("active", i === next));
+  cur = next;
+}
+
+document.addEventListener("keydown", (e) => {
+  if (["ArrowRight", " ", "PageDown"].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+  if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+  if (e.key === "Home") go(0);
+  if (e.key === "End") go(slides.length - 1);
+});
+
+go(0);
+</script>
+</body>
+</html>

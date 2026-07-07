@@ -1,0 +1,549 @@
+/* 輪郭 / RINKAKU — アプリ「紙（ライト）」モード
+   DESIGN.md のトークンを CSS変数で定義。外部フォント/CDN禁止・システムフォントのみ。 */
+
+:root {
+  /* Colors（紙モード） */
+  --paper: #FAF8F3;
+  --paper-raised: #FFFFFF;
+  --ink: #1C1A17;
+  --ink-sub: #59544B;
+  --ink-faint: #8C867A;
+  --line: #E4DFD4;
+  --accent: #C2431F;
+  --accent-soft: #F7E8E1;
+  --ok: #237A57;
+  --ok-soft: #E4F0EA;
+
+  /* Rounded */
+  --r-sm: 4px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-pill: 999px;
+
+  /* Spacing（8pxグリッド） */
+  --s-xs: 4px;
+  --s-sm: 8px;
+  --s-md: 16px;
+  --s-lg: 32px;
+  --s-xl: 64px;
+  --s-xxl: 96px;
+
+  /* Type families */
+  --font-serif: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-sans: "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --font-mono: "SF Mono", ui-monospace, monospace;
+
+  /* Motion */
+  --move: 200ms;
+  --ease: ease-out;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: clamp(15px, 1.6vw, 17px);
+  font-weight: 400;
+  line-height: 1.9;
+}
+
+/* 明朝見出し */
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+}
+
+/* 等幅の数値 */
+.num {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* フォーカスリング（全操作要素） */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* main の見出しフォーカスは枠を出さない（プログラム的移動のため） */
+.screen:focus { outline: none; }
+.screen:focus-visible { outline: none; }
+
+/* ------------------------------------------------------------ ヘッダ */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.header-row {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--s-md) var(--s-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.wordmark {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  background: none;
+  border: none;
+  padding: 4px 6px;
+  cursor: pointer;
+  border-radius: var(--r-sm);
+}
+.header-pos {
+  font-size: 14px;
+  color: var(--ink-sub);
+}
+.progress {
+  height: 3px;
+  background: var(--line);
+  width: 100%;
+}
+.progress-fill {
+  height: 3px;
+  background: var(--accent);
+  width: 0%;
+  transition: width var(--move) var(--ease);
+}
+
+/* ------------------------------------------------------------ レイアウト */
+.screen {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--s-xl) var(--s-lg) var(--s-xxl);
+}
+@media (max-width: 480px) {
+  .header-row { padding: var(--s-md) 24px; }
+  .screen { padding: var(--s-lg) 24px var(--s-xl); }
+}
+
+/* 画面遷移: fade + 8px スライド */
+.view-enter {
+  animation: viewEnter var(--move) var(--ease) both;
+}
+@keyframes viewEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ------------------------------------------------------------ タイポ部品 */
+.display {
+  font-family: var(--font-serif);
+  font-size: clamp(40px, 7vw, 84px);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.35; }
+.h2 { font-size: clamp(21px, 2.6vw, 28px); line-height: 1.45; }
+.tagline {
+  font-family: var(--font-serif);
+  color: var(--ink-sub);
+  font-size: clamp(18px, 2.4vw, 24px);
+  line-height: 1.5;
+}
+.meta { color: var(--ink-sub); font-size: 14px; }
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--ink-faint);
+  text-transform: none;
+}
+.lead { color: var(--ink-sub); }
+.caption { font-size: 13px; line-height: 1.6; color: var(--ink-faint); }
+
+.stack-xs > * + * { margin-top: var(--s-xs); }
+.stack-sm > * + * { margin-top: var(--s-sm); }
+.stack-md > * + * { margin-top: var(--s-md); }
+.stack-lg > * + * { margin-top: var(--s-lg); }
+.stack-xl > * + * { margin-top: var(--s-xl); }
+
+.center { text-align: center; }
+.mono-accent { color: var(--accent); }
+.ink-faint { color: var(--ink-faint); }
+
+/* ------------------------------------------------------------ ボタン */
+.btn-primary,
+.btn-ghost {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  border-radius: var(--r-pill);
+  padding: 12px 28px;
+  cursor: pointer;
+  line-height: 1.2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #FFFFFF;
+  border: 1px solid var(--accent);
+}
+.btn-primary:hover { background: #a83817; border-color: #a83817; }
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.btn-ghost:hover { border-color: var(--ink-faint); }
+.btn-row {
+  display: flex;
+  gap: var(--s-md);
+  align-items: center;
+  flex-wrap: wrap;
+}
+.btn-row.between { justify-content: space-between; }
+
+/* ------------------------------------------------------------ カード */
+.card {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: var(--s-lg);
+}
+.card-done {
+  background: var(--ok-soft);
+  border-color: var(--ok-soft);
+}
+
+/* ------------------------------------------------------------ 章リスト（表紙） */
+.chapter-list {
+  border-top: 1px solid var(--line);
+}
+.chapter-item {
+  display: flex;
+  align-items: center;
+  gap: var(--s-md);
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  padding: var(--s-md) var(--s-sm);
+  cursor: pointer;
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+.chapter-item:hover { background: var(--paper-raised); }
+.chapter-item .ci-num {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-faint);
+  font-size: 15px;
+  flex: 0 0 auto;
+  width: 28px;
+}
+.chapter-item .ci-body { flex: 1 1 auto; min-width: 0; }
+.chapter-item .ci-title {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.chapter-item .ci-sub { font-size: 13px; color: var(--ink-faint); line-height: 1.5; }
+.chapter-item .ci-state {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+.ci-state.state-todo { color: var(--ink-faint); }
+.ci-state.state-progress { color: var(--accent); }
+.ci-state.state-done { color: var(--ok); font-family: var(--font-sans); }
+
+/* ------------------------------------------------------------ 章とびら */
+.chapter-big-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(48px, 9vw, 88px);
+  color: var(--accent);
+  line-height: 1;
+}
+.flow-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.flow-list li {
+  padding: var(--s-sm) 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-sub);
+  display: flex;
+  gap: var(--s-md);
+  align-items: baseline;
+}
+.flow-list li .fl-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-faint);
+  font-size: 13px;
+  flex: 0 0 auto;
+}
+
+/* ------------------------------------------------------------ レッスン本文ブロック */
+.block-p { color: var(--ink); }
+.block-list { padding-left: 0; list-style: none; margin: 0; }
+.block-list li {
+  position: relative;
+  padding-left: var(--s-md);
+  color: var(--ink);
+}
+.block-list li + li { margin-top: var(--s-sm); }
+.block-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.85em;
+  width: 5px;
+  height: 5px;
+  background: var(--ink-faint);
+  border-radius: 50%;
+}
+
+/* science: 罫線1px囲み */
+.block-science {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: var(--s-md) var(--s-lg);
+  background: var(--paper);
+}
+.block-science .b-label {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+}
+.block-science .b-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: var(--s-xs);
+  line-height: 1.6;
+}
+.block-science .b-text { color: var(--ink-sub); margin-top: var(--s-sm); }
+
+/* example: paper-raised 背景 */
+.block-example {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: var(--s-md) var(--s-lg);
+}
+.block-example .b-label {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+}
+.block-example .b-text { color: var(--ink-sub); margin-top: var(--s-sm); }
+
+/* key: 左に朱2px縦線・明朝やや大 */
+.block-key {
+  border-left: 2px solid var(--accent);
+  padding-left: var(--s-md);
+  margin-top: var(--s-lg);
+}
+.block-key .b-label {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+}
+.block-key .b-text {
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 2.4vw, 22px);
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--ink);
+  margin-top: var(--s-xs);
+}
+
+/* ------------------------------------------------------------ 批判と反論 */
+.critique-claim {
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 2.4vw, 22px);
+  line-height: 1.7;
+  color: var(--ink-sub);
+  border-left: 2px solid var(--line);
+  padding-left: var(--s-md);
+}
+.hr-soft {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: var(--s-lg) 0;
+}
+.counter-text { color: var(--ink); }
+
+/* ------------------------------------------------------------ 演習 */
+.exercise-steps {
+  list-style: none;
+  counter-reset: step;
+  padding: 0;
+  margin: 0;
+}
+.exercise-steps li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 40px;
+  color: var(--ink);
+}
+.exercise-steps li + li { margin-top: var(--s-md); }
+.exercise-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-sub);
+}
+.pledge {
+  display: flex;
+  align-items: center;
+  gap: var(--s-sm);
+  cursor: pointer;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: var(--s-md);
+}
+.pledge input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+.pledge.checked { border-color: var(--ok); background: var(--ok-soft); }
+
+/* ------------------------------------------------------------ クイズ */
+.quiz-counter { color: var(--ink-faint); font-size: 14px; }
+.quiz-q {
+  font-family: var(--font-serif);
+  font-size: clamp(19px, 2.6vw, 24px);
+  font-weight: 600;
+  line-height: 1.6;
+}
+.quiz-options { display: flex; flex-direction: column; gap: var(--s-sm); }
+.quiz-option {
+  display: flex;
+  gap: var(--s-md);
+  align-items: flex-start;
+  text-align: left;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: var(--s-md);
+  cursor: pointer;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.7;
+  width: 100%;
+}
+.quiz-option:hover { border-color: var(--ink-faint); }
+.quiz-option .qo-key {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-faint);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+.quiz-option.selected {
+  border: 1.5px solid var(--accent);
+  padding: calc(var(--s-md) - 0.5px);
+}
+.quiz-option.selected .qo-key { border-color: var(--accent); color: var(--accent); }
+/* 確定後 */
+.quiz-option.is-correct {
+  background: var(--ok-soft);
+  border-color: var(--ok);
+}
+.quiz-option.is-correct .qo-key {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+.quiz-option.is-wrong .qo-text {
+  text-decoration: line-through;
+  color: var(--ink-sub);
+}
+.quiz-option[disabled] { cursor: default; }
+.quiz-feedback {
+  border-left: 2px solid var(--ok);
+  padding-left: var(--s-md);
+}
+.quiz-feedback .qf-head {
+  color: var(--ok);
+  font-weight: 700;
+}
+.quiz-feedback .qf-explain { color: var(--ink-sub); margin-top: var(--s-xs); }
+
+/* 章末サマリ */
+.summary-score {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(32px, 6vw, 56px);
+  color: var(--ink);
+  line-height: 1;
+}
+.summary-score .sc-accent { color: var(--accent); }
+
+/* ------------------------------------------------------------ 修了 */
+.done-wrap {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--s-lg);
+}
+.done-message {
+  font-family: var(--font-serif);
+  font-size: clamp(40px, 7vw, 84px);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.done-date {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-faint);
+}
+
+/* ------------------------------------------------------------ エラーカード */
+.error-card {
+  max-width: 520px;
+  margin: var(--s-xxl) auto;
+}
+
+/* ------------------------------------------------------------ reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .view-enter { animation: none; }
+  .progress-fill { transition: none; }
+  * { scroll-behavior: auto; }
+}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>%%TITLE%% — 講師用スライド</title>
+<style>
+  /* ===== Design Tokens（DESIGN.md準拠・舞台=ダークモード） ===== */
+  :root {
+    --stage: #111015;
+    --stage-raised: #1B1A21;
+    --stage-ink: #F2EFE8;
+    --stage-ink-sub: #A8A296;
+    --stage-line: #2E2C35;
+    --stage-accent: #E8683C;
+    --ok: #237A57;
+    --font-display: "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --font-body: "Hiragino Sans", "Noto Sans JP", sans-serif;
+    --font-num: "SF Mono", ui-monospace, monospace;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; background: #000; }
+  body {
+    font-family: var(--font-body); color: var(--stage-ink);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+
+  /* ===== 16:9固定ステージ・letterbox中央配置 ===== */
+  .stage-wrap { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; }
+  .stage {
+    position: relative; background: var(--stage); aspect-ratio: 16 / 9;
+    width: min(100vw, 177.78vh); height: min(100vh, 56.25vw); overflow: hidden;
+  }
+
+  .slide {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    justify-content: center; padding: 6% 8%; opacity: 0; visibility: hidden;
+    transition: opacity 200ms var(--ease-out), visibility 200ms var(--ease-out);
+  }
+  .slide.active { opacity: 1; visibility: visible; }
+
+  /* ===== チャプター番号（左上・num書体） ===== */
+  .chapter-num {
+    position: absolute; top: 6%; left: 8%; font-family: var(--font-num);
+    font-size: 13px; font-weight: 500; letter-spacing: 0.08em; color: var(--stage-ink-sub);
+  }
+
+  /* ===== タイポグラフィ ===== */
+  .display { font-family: var(--font-display); font-size: clamp(40px, 7vw, 84px); font-weight: 600; line-height: 1.25; }
+  .h1 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 44px); font-weight: 600; line-height: 1.35; }
+  .h2 { font-family: var(--font-display); font-size: clamp(21px, 2.6vw, 28px); font-weight: 600; line-height: 1.45; }
+  .body-text { font-family: var(--font-body); font-size: clamp(15px, 1.6vw, 17px); font-weight: 400; line-height: 1.9; color: var(--stage-ink-sub); }
+  .caption { font-family: var(--font-body); font-size: 13px; color: var(--stage-ink-sub); }
+  .accent { color: var(--stage-accent); }
+  .num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+
+  /* ===== 個別レイアウト要素 ===== */
+  .kicker {
+    font-family: var(--font-num); font-size: 13px; font-weight: 500;
+    letter-spacing: 0.14em; color: var(--stage-ink-sub); margin-bottom: 24px;
+  }
+  .sub { margin-top: 20px; font-size: clamp(15px, 1.6vw, 18px); color: var(--stage-ink-sub); }
+
+  .meta-row { display: flex; gap: 48px; margin-top: 40px; }
+  .meta-item .k { font-family: var(--font-num); font-size: 12px; color: var(--stage-ink-sub); letter-spacing: 0.08em; }
+  .meta-item .v { font-family: var(--font-display); font-size: clamp(22px, 2.6vw, 32px); font-weight: 600; margin-top: 6px; }
+
+  ul.key-list, ol.step-list { list-style: none; margin-top: 32px; }
+  ul.key-list li, ol.step-list li {
+    position: relative; padding-left: 32px; margin-bottom: 24px;
+    font-size: clamp(17px, 2vw, 22px); line-height: 1.7;
+  }
+  ul.key-list li::before {
+    content: ""; position: absolute; left: 0; top: 0.5em;
+    width: 8px; height: 1.5px; background: var(--stage-ink-sub);
+  }
+  ol.step-list { counter-reset: step; }
+  ol.step-list li { counter-increment: step; }
+  ol.step-list li::before {
+    content: counter(step); position: absolute; left: 0; top: -0.05em;
+    font-family: var(--font-num); font-size: 14px; color: var(--stage-accent);
+    border: 1px solid var(--stage-line); width: 22px; height: 22px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .exercise-note { margin-top: 28px; font-size: 14px; color: var(--stage-ink-sub); }
+
+  /* ===== 締め画面 ===== */
+  .closing-wrap { text-align: left; }
+
+  /* ===== ページ番号（右下・num書体） ===== */
+  .page-indicator {
+    position: absolute; bottom: 5%; right: 8%; font-family: var(--font-num);
+    font-size: 13px; font-weight: 500; color: var(--stage-ink-sub); font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="stage-wrap">
+<div class="stage" id="deck">
+
+%%SLIDES%%
+
+</div>
+</div>
+
+<script>
+"use strict";
+const slides = [...document.querySelectorAll(".slide")];
+let cur = 0;
+
+function go(n) {
+  const next = Math.max(0, Math.min(slides.length - 1, n));
+  slides.forEach((s, i) => s.classList.toggle("active", i === next));
+  cur = next;
+}
+
+document.addEventListener("keydown", (e) => {
+  if (["ArrowRight", " ", "PageDown"].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+  if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+  if (e.key === "Home") go(0);
+  if (e.key === "End") go(slides.length - 1);
+});
+
+go(0);
+</script>
+</body>
+</html>

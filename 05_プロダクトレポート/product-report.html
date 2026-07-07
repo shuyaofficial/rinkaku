@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>輪郭 / RINKAKU — プロダクトレポート</title>
+<style>
+  :root {
+    --paper: #FAF8F3;
+    --paper-raised: #FFFFFF;
+    --ink: #1C1A17;
+    --ink-sub: #59544B;
+    --ink-faint: #8C867A;
+    --line: #E4DFD4;
+    --accent: #C2431F;
+    --accent-soft: #F7E8E1;
+    --ok: #237A57;
+    --ok-soft: #E4F0EA;
+
+    --font-mincho: "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --font-sans: "Hiragino Sans", "Noto Sans JP", sans-serif;
+    --font-num: "SF Mono", ui-monospace, monospace;
+
+    --radius-sm: 4px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-pill: 999px;
+
+    --sp-xs: 4px;
+    --sp-sm: 8px;
+    --sp-md: 16px;
+    --sp-lg: 32px;
+    --sp-xl: 64px;
+    --sp-xxl: 96px;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: clamp(15px, 1.6vw, 17px);
+    font-weight: 400;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container { max-width: 760px; margin: 0 auto; padding: 0 var(--sp-md); }
+  section { padding-top: var(--sp-xxl); padding-bottom: var(--sp-xxl); }
+  section + section { border-top: 1px solid var(--line); }
+  h1, h2, h3 { font-family: var(--font-mincho); font-weight: 600; margin: 0; }
+  h1 { font-size: clamp(40px, 7vw, 84px); line-height: 1.25; }
+  h2 { font-size: clamp(28px, 4vw, 44px); line-height: 1.35; }
+  h3 { font-size: clamp(21px, 2.6vw, 28px); line-height: 1.45; }
+  p { margin: 0; }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--ink-faint);
+    letter-spacing: 0.08em;
+  }
+
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; }
+  a:hover { opacity: 0.8; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .num { font-family: var(--font-num); font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+  .accent { color: var(--accent); }
+
+  /* ---------- Hero ---------- */
+  .hero { padding-top: var(--sp-xxl); padding-bottom: var(--sp-xl); text-align: center; }
+  .hero .eyebrow { display: block; margin-bottom: var(--sp-md); }
+  .hero h1 { letter-spacing: 0.02em; }
+
+  .hero .tagline {
+    margin-top: var(--sp-lg);
+    font-family: var(--font-mincho);
+    font-size: clamp(18px, 2.4vw, 24px);
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .hero .definition { margin: var(--sp-lg) auto 0; max-width: 56ch; color: var(--ink-sub); }
+
+  /* ---------- 数字の帯 ---------- */
+  .stats { padding-top: var(--sp-xl); padding-bottom: var(--sp-xl); }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--sp-md);
+    text-align: center;
+  }
+
+  .stat-value { font-size: clamp(28px, 4vw, 40px); color: var(--ink); }
+  .stat-label { margin-top: var(--sp-xs); font-size: 13px; color: var(--ink-sub); }
+
+  /* ---------- 見出しブロック共通 ---------- */
+  .section-head { margin-bottom: var(--sp-xl); }
+  .section-head .eyebrow { margin-bottom: var(--sp-sm); }
+  .section-head p { margin-top: var(--sp-md); color: var(--ink-sub); max-width: 60ch; }
+
+  /* ---------- 何を作ったか: カード ---------- */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-md); }
+
+  .card {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: var(--sp-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-sm);
+  }
+
+  .card .card-num { font-size: 13px; color: var(--ink-faint); }
+  .card h3 { font-size: clamp(19px, 2.2vw, 24px); }
+  .card p { color: var(--ink-sub); flex-grow: 1; }
+  .card .card-link { margin-top: var(--sp-sm); font-size: 15px; }
+
+  .card .card-link.disabled {
+    color: var(--ink-faint);
+    border-bottom: 1px dashed var(--line);
+    cursor: default;
+  }
+
+  /* ---------- 誰のためか: ペルソナ対比 ---------- */
+  .persona-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-md); }
+  .persona { border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--sp-lg); }
+  .persona .persona-label { font-size: 13px; color: var(--ink-faint); margin-bottom: var(--sp-sm); }
+  .persona h3 { font-size: clamp(18px, 2vw, 21px); margin-bottom: var(--sp-md); }
+  .persona dl { margin: 0; }
+  .persona dt { font-size: 13px; color: var(--ink-faint); margin-top: var(--sp-md); }
+  .persona dt:first-child { margin-top: 0; }
+  .persona dd { margin: var(--sp-xs) 0 0; color: var(--ink-sub); }
+
+  /* ---------- 何が新しいか ---------- */
+  .diff-list { display: flex; flex-direction: column; }
+
+  .diff-item {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: var(--sp-md);
+    padding: var(--sp-lg) 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .diff-item:first-child { border-top: none; padding-top: 0; }
+  .diff-item:last-child { padding-bottom: 0; }
+  .diff-item .diff-num { font-size: 24px; color: var(--accent-soft); -webkit-text-stroke: 1px var(--ink-faint); }
+  .diff-item h3 { font-size: clamp(18px, 2vw, 21px); margin-bottom: var(--sp-sm); }
+  .diff-item p { color: var(--ink-sub); }
+
+  /* ---------- 中身: 5章の流れ ---------- */
+  .flow { display: flex; flex-direction: column; }
+
+  .flow-item {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: var(--sp-md);
+    align-items: baseline;
+    padding: var(--sp-md) 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .flow-item:first-child { border-top: none; }
+  .flow-item .flow-num { font-size: 15px; color: var(--ink-faint); }
+
+  .flow-item .flow-title {
+    font-family: var(--font-mincho);
+    font-weight: 600;
+    font-size: 18px;
+    margin-right: var(--sp-sm);
+  }
+
+  .flow-item .flow-desc { color: var(--ink-sub); }
+  .flow-arrow { text-align: center; color: var(--ink-faint); font-size: 13px; padding: 0; }
+
+  /* ---------- どう作ったか ---------- */
+  .making-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-md);
+    margin-bottom: var(--sp-lg);
+  }
+
+  .making-box { border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--sp-lg); }
+  .making-box .eyebrow { margin-bottom: var(--sp-sm); }
+  .making-box p { color: var(--ink-sub); }
+  .criterion { text-align: center; padding: var(--sp-lg) 0 0; }
+
+  .criterion p {
+    font-family: var(--font-mincho);
+    font-size: clamp(17px, 2vw, 20px);
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .criterion .criterion-quote { color: var(--accent); }
+
+  /* ---------- ロードマップ ---------- */
+  .timeline { position: relative; padding-left: var(--sp-lg); }
+
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 6px;
+    bottom: 6px;
+    width: 1px;
+    background: var(--line);
+  }
+
+  .timeline-item { position: relative; padding-bottom: var(--sp-xl); }
+  .timeline-item:last-child { padding-bottom: 0; }
+
+  .timeline-item::before {
+    content: "";
+    position: absolute;
+    left: calc(-1 * var(--sp-lg) + 0px);
+    top: 6px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 1.5px solid var(--ink-faint);
+  }
+
+  .timeline-item.is-done::before {
+    background: var(--ok);
+    border-color: var(--ok);
+  }
+
+  .timeline-item.is-current::before {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .timeline-head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-sm);
+    flex-wrap: wrap;
+  }
+
+  .timeline-head h3 {
+    font-size: clamp(18px, 2.2vw, 22px);
+  }
+
+  .timeline-status {
+    font-size: 13px;
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--line);
+    color: var(--ink-sub);
+  }
+
+  .timeline-status.is-done {
+    color: var(--ok);
+    border-color: var(--ok-soft);
+    background: var(--ok-soft);
+  }
+
+  .timeline-status.is-current {
+    color: var(--accent);
+    border-color: var(--accent-soft);
+    background: var(--accent-soft);
+  }
+
+  .timeline-body {
+    margin-top: var(--sp-sm);
+    color: var(--ink-sub);
+  }
+
+  .timeline-body ul {
+    margin: var(--sp-sm) 0 0;
+    padding-left: 1.2em;
+  }
+
+  .timeline-body li {
+    margin-top: var(--sp-xs);
+  }
+
+  /* ---------- フッタ ---------- */
+  footer {
+    padding-top: var(--sp-xl);
+    padding-bottom: var(--sp-xxl);
+  }
+
+  footer .footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--sp-sm);
+    color: var(--ink-faint);
+    font-size: 13px;
+  }
+
+  footer .footer-note {
+    margin-top: var(--sp-md);
+    color: var(--ink-sub);
+    font-size: 13px;
+    padding: var(--sp-md);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+  }
+
+  /* ---------- レスポンシブ ---------- */
+  @media (max-width: 767px) {
+    .stats-grid {
+      grid-template-columns: repeat(3, 1fr);
+      row-gap: var(--sp-lg);
+    }
+    .form-grid,
+    .persona-grid,
+    .making-grid {
+      grid-template-columns: 1fr;
+    }
+    .diff-item {
+      grid-template-columns: 40px 1fr;
+    }
+    section {
+      padding-top: var(--sp-xl);
+      padding-bottom: var(--sp-xl);
+    }
+  }
+
+  /* ---------- 印刷 ---------- */
+  @media print {
+    body {
+      background: #FFFFFF;
+      color: #000000;
+    }
+    a {
+      color: #000000;
+      border-bottom: 1px solid #000000;
+    }
+    .card,
+    .persona,
+    .making-box,
+    .timeline-status {
+      border-color: #000000;
+      background: #FFFFFF;
+    }
+    section + section {
+      border-top: 1px solid #000000;
+    }
+    section {
+      padding-top: var(--sp-lg);
+      padding-bottom: var(--sp-lg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- 1. ヒーロー -->
+  <section class="hero">
+    <span class="eyebrow">PRODUCT REPORT — 2026-07-04</span>
+    <h1>輪郭</h1>
+    <p class="tagline">ぼやけた話に、輪郭を。</p>
+    <p class="definition">
+      聴く・整える・伝えるの3工程を「相手の認知」から逆算して設計し、AARループで現場に定着させる研修。
+      各種ビジネス研修シラバスと自前のシナジー分析を素材に、アプリ・スライド・冊子の3形態で提供する。
+    </p>
+  </section>
+
+  <!-- 2. 数字の帯 -->
+  <section class="stats">
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="stat-value num">5</div>
+        <div class="stat-label">章</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value num">18</div>
+        <div class="stat-label">レッスン</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value num">15</div>
+        <div class="stat-label">確認クイズ</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value num">90<span style="font-size: 0.5em;">分</span></div>
+        <div class="stat-label">所要時間目安</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value num">5</div>
+        <div class="stat-label">演習</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 何を作ったか -->
+  <section id="forms">
+    <div class="section-head">
+      <span class="eyebrow">WHAT WE BUILT</span>
+      <h2>何を作ったか</h2>
+      <p>同じ設計言語（DESIGN.md）で貫かれた3つの形態。用途に応じて使い分ける。</p>
+    </div>
+    <div class="form-grid">
+      <div class="card">
+        <span class="card-num num">01</span>
+        <h3>アプリ</h3>
+        <p>個人自習の主線。進捗保存・演習・クイズ・修了までを外部依存ゼロのSPAで一気通貫。</p>
+        <a class="card-link" href="../02_アプリ/index.html">開く →</a>
+      </div>
+      <div class="card">
+        <span class="card-num num">02</span>
+        <h3>スライド</h3>
+        <p>講師がチームに展開する時の投影資料。舞台（ダーク）モードで緊張感を持たせる。</p>
+        <a class="card-link" href="../03_スライド冊子/slides.html">開く →</a>
+      </div>
+      <div class="card">
+        <span class="card-num num">03</span>
+        <h3>冊子</h3>
+        <p>配布・印刷・読み返し用。演習シート付きで、紙（ライト）モードの落ち着きをそのまま持ち込む。</p>
+        <a class="card-link" href="../03_スライド冊子/booklet.html">開く →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 誰のためか -->
+  <section id="persona">
+    <div class="section-head">
+      <span class="eyebrow">WHO IT'S FOR</span>
+      <h2>誰のためか</h2>
+      <p>社会人2〜7年目の若手〜中堅。研修=退屈という先入観を持つ層に、上質な道具として届ける。</p>
+    </div>
+    <div class="persona-grid">
+      <div class="persona">
+        <div class="persona-label">第一ペルソナ</div>
+        <h3>IT/SES現場の2〜5年目エンジニア</h3>
+        <dl>
+          <dt>痛み</dt>
+          <dd>設計書・報連相が「正確なのに伝わらない」。顧客定例で聴いたつもりが手戻りになる。</dd>
+          <dt>研修後の状態</dt>
+          <dd>文書に想定読者と期待行動を書き、会議前に正仮説＋反仮説を持つのが習慣になる。</dd>
+        </dl>
+      </div>
+      <div class="persona">
+        <div class="persona-label">第二ペルソナ</div>
+        <h3>顧客折衝を持つ若手（営業・企画・PM補佐）</h3>
+        <dl>
+          <dt>痛み</dt>
+          <dd>ヒアリングが尋問になる。提案が仕様説明で終わり刺さらない。</dd>
+          <dt>研修後の状態</dt>
+          <dd>仮説図解を台紙に顧客と共同で課題を描き、FABで提案を組めるようになる。</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 何が新しいか -->
+  <section id="difference">
+    <div class="section-head">
+      <span class="eyebrow">WHAT'S NEW</span>
+      <h2>何が新しいか</h2>
+      <p>既製研修が別々に売る要素を、1本のプロセスとして合成し、失敗する条件まで渡す。</p>
+    </div>
+    <div class="diff-list">
+      <div class="diff-item">
+        <span class="diff-num num">01</span>
+        <div>
+          <h3>合成</h3>
+          <p>聴く・整える・伝えるを1本の直列プロセス（L→S→D）として教える唯一の構成。工程間の「やった気バイアス」の連鎖増幅を正面から扱う。</p>
+        </div>
+      </div>
+      <div class="diff-item">
+        <span class="diff-num num">02</span>
+        <div>
+          <h3>批判込み</h3>
+          <p>各章に「この章への批判」を必ず置く。方法論の使用条件と限界込みで渡す構成は研修としては異例だが、現場は例外だらけであり、これが実用性の源泉になる。</p>
+        </div>
+      </div>
+      <div class="diff-item">
+        <span class="diff-num num">03</span>
+        <div>
+          <h3>科学的根拠</h3>
+          <p>引用は分析レポートに存在する理論のみ（Rogers、Rackham、Paivio、Newell &amp; Simon、Kruglanski、Kolb、Schultz、Wason、Newton、Fogg ほか）。権威付けでなく「なぜ効くか」の説明に使う。</p>
+        </div>
+      </div>
+      <div class="diff-item">
+        <span class="diff-num num">04</span>
+        <div>
+          <h3>定着装置</h3>
+          <p>30秒AAR・3行メモ・冒頭2行という「30秒で書ける最小ツール」に全て圧縮する。意志力に頼らない設計。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 中身: 5章の流れ -->
+  <section id="contents">
+    <div class="section-head">
+      <span class="eyebrow">STRUCTURE</span>
+      <h2>中身 — 5章の流れ</h2>
+      <p>「なぜ伝わらないか」の構造理解から始め、聴く・整える・伝えるの3工程を経て、現場での反復まで設計する。</p>
+    </div>
+    <div class="flow">
+      <div class="flow-item">
+        <span class="flow-num num">01</span>
+        <div><span class="flow-title">呪い</span><span class="flow-desc">なぜ、ちゃんと話したのに伝わらないのか。知識の呪いという構造問題を知る。</span></div>
+      </div>
+      <div class="flow-item">
+        <span class="flow-num num">02</span>
+        <div><span class="flow-title">聴く</span><span class="flow-desc">「聴いた気」の正体を見極め、正仮説と反仮説を持って聴く準備をする。</span></div>
+      </div>
+      <div class="flow-item">
+        <span class="flow-num num">03</span>
+        <div><span class="flow-title">整える</span><span class="flow-desc">頭の中を机の上に。仮説図解を相手と共同で修正し、オーナーシップを渡す。</span></div>
+      </div>
+      <div class="flow-item">
+        <span class="flow-num num">04</span>
+        <div><span class="flow-title">伝える</span><span class="flow-desc">文書は行動設計である。想定読者と期待行動、FABの3層で組み立てる。</span></div>
+      </div>
+      <div class="flow-item">
+        <span class="flow-num num">05</span>
+        <div><span class="flow-title">回す</span><span class="flow-desc">研修を現場で死なせない。30秒AARで予測と振り返りの学習ループを回し続ける。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. どう作ったか -->
+  <section id="making">
+    <div class="section-head">
+      <span class="eyebrow">HOW IT WAS MADE</span>
+      <h2>どう作ったか</h2>
+    </div>
+    <div class="making-grid">
+      <div class="making-box">
+        <span class="eyebrow">素材</span>
+        <p>各種ビジネス研修シラバスと、毎朝のシナジー分析27本。方法論そのものだけでなく、方法論への批判と反論の蓄積を教材資産として使う。</p>
+      </div>
+      <div class="making-box">
+        <span class="eyebrow">判断基準</span>
+        <p>すべての成果物は同じ設計言語（DESIGN.md）で貫く。要素をひとつ削れるか、常に問い直す。</p>
+      </div>
+    </div>
+    <div class="criterion">
+      <p><span class="criterion-quote">「スティーブ・ジョブズはこれで納得するか」</span></p>
+    </div>
+  </section>
+
+  <!-- 8. ロードマップ -->
+  <section id="roadmap">
+    <div class="section-head">
+      <span class="eyebrow">ROADMAP</span>
+      <h2>ロードマップ</h2>
+      <p>旗艦研修を完璧に仕上げてから、磨き込みとラインナップ化に進む。</p>
+    </div>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-head">
+          <h3>v1.0 — 旗艦1本を完璧に</h3>
+          <span class="timeline-status">完了 2026-07-04</span>
+        </div>
+        <div class="timeline-body">
+          <p>旗艦研修「輪郭」をアプリ・スライド・冊子で完成。実機検証済み。</p>
+        </div>
+      </div>
+
+      <div class="timeline-item is-current">
+        <div class="timeline-head">
+          <h3>v2.0 — 日次自動生成で100本へ</h3>
+          <span class="timeline-status is-current">進行中</span>
+        </div>
+        <div class="timeline-body">
+          <p>毎朝7:45、当日のシナジー分析を素材に1本を自動生成（コンパクト版・3章約40分）。通算100本で自動終了。</p>
+          <ul>
+            <li>AIは中身（course.json）だけを書き、HTML3点はジェネレータが決定論的に生成</li>
+            <li>カタログトップから全研修の アプリ / 冊子 / スライド へ</li>
+            <li>冊子の演習シートを書き込み式PDFとして出力（磨き込み枠）</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-head">
+          <h3>v3.0 — 公開・拡張の検討</h3>
+        </div>
+        <div class="timeline-body">
+          <p>意思決定が必要な段階。公開する場合は出典の全面サニタイズと可視性の事前確認を経る。</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 9. フッタ -->
+  <footer>
+    <div class="footer-row">
+      <span>制作日 2026-07-04</span>
+      <span>輪郭 / RINKAKU</span>
+    </div>
+    <p class="footer-note">
+      出典への配慮として、素材元シラバスの社名・出典名・要約は含めていません（公開版はサニタイズ済み）。教材本文・アプリ・スライドはすべて自作です。
+    </p>
+  </footer>
+
+</div>
+
+</body>
+</html>

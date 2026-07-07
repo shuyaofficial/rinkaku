@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>負荷設計研修「加減」 — 配布冊子</title>
+<style>
+  /* ===== Design Tokens（DESIGN.md準拠・紙=ライトモード） ===== */
+  :root {
+    --paper: #FAF8F3;
+    --paper-raised: #FFFFFF;
+    --ink: #1C1A17;
+    --ink-sub: #59544B;
+    --ink-faint: #8C867A;
+    --line: #E4DFD4;
+    --accent: #C2431F;
+    --accent-soft: #F7E8E1;
+    --ok: #237A57;
+    --ok-soft: #E4F0EA;
+    --font-display: "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --font-body: "Hiragino Sans", "Noto Sans JP", sans-serif;
+    --font-num: "SF Mono", ui-monospace, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: clamp(15px, 1.6vw, 17px);
+    font-weight: 400;
+    line-height: 1.9;
+  }
+  .container { max-width: 760px; margin: 0 auto; padding: 0 24px 96px; }
+
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; }
+  a { color: var(--accent); }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ===== 表紙 ===== */
+  .cover { padding: 96px 0 64px; border-bottom: 1px solid var(--line); }
+  .cover .kicker {
+    font-family: var(--font-num); font-size: 13px; letter-spacing: 0.14em;
+    color: var(--ink-sub); margin-bottom: 20px;
+  }
+  .cover h1 { font-size: clamp(40px, 7vw, 64px); line-height: 1.25; }
+  .cover .tagline { margin-top: 16px; font-size: clamp(18px, 2vw, 22px); color: var(--ink-sub); }
+  .cover .meta-list { margin-top: 32px; display: flex; gap: 40px; flex-wrap: wrap; }
+  .cover .meta-item .k {
+    font-family: var(--font-num); font-size: 12px; color: var(--ink-faint); letter-spacing: 0.08em;
+  }
+  .cover .meta-item .v { margin-top: 4px; font-size: 17px; font-weight: 600; }
+
+  /* ===== 目次 ===== */
+  .toc { padding: 48px 0; border-bottom: 1px solid var(--line); }
+  .toc h2 { font-size: 21px; margin-bottom: 24px; }
+  .toc ol { list-style: none; counter-reset: toc; }
+  .toc li {
+    counter-increment: toc; padding: 12px 0; border-bottom: 1px solid var(--line);
+    display: flex; align-items: baseline; gap: 16px;
+  }
+  .toc li:last-child { border-bottom: none; }
+  .toc li::before {
+    content: "第" counter(toc) "章"; font-family: var(--font-num);
+    font-size: 13px; color: var(--ink-faint); flex: 0 0 auto;
+  }
+  .toc a { text-decoration: none; font-weight: 600; font-size: 17px; }
+  .toc a:hover { text-decoration: underline; }
+  .toc .sub-appendix { margin-top: 8px; }
+  .toc .sub-appendix a { font-weight: 400; font-size: 15px; }
+
+  /* ===== 章 ===== */
+  .chapter { padding: 80px 0 40px; border-bottom: 1px solid var(--line); }
+  .chapter-head .num {
+    font-family: var(--font-num); font-size: 13px; letter-spacing: 0.12em; color: var(--accent);
+  }
+  .chapter-head h1 { margin-top: 12px; font-size: clamp(28px, 4vw, 44px); line-height: 1.35; }
+  .chapter-head .subtitle { margin-top: 8px; font-size: 18px; color: var(--ink-sub); }
+  .chapter-intro { margin-top: 28px; font-size: 16px; color: var(--ink-sub); }
+
+  /* ===== レッスン ===== */
+  .lesson { margin-top: 56px; }
+  .lesson-head { display: flex; align-items: baseline; gap: 12px; }
+  .lesson-head .lid { font-family: var(--font-num); font-size: 13px; color: var(--ink-faint); }
+  .lesson h2 { font-size: clamp(21px, 2.6vw, 28px); line-height: 1.45; }
+  .lesson .minutes { font-family: var(--font-num); font-size: 12px; color: var(--ink-faint); margin-left: auto; }
+  .lesson p { margin-top: 20px; }
+
+  /* ===== 科学的根拠の囲み ===== */
+  .science {
+    margin-top: 24px; padding: 20px 24px; border: 1px solid var(--line);
+    border-radius: 4px; break-inside: avoid;
+  }
+  .science .label {
+    font-family: var(--font-num); font-size: 11px; letter-spacing: 0.1em;
+    color: var(--ink-faint); text-transform: uppercase;
+  }
+  .science .title { margin-top: 6px; font-weight: 600; font-size: 15px; }
+  .science .text { margin-top: 10px; font-size: 15px; color: var(--ink-sub); }
+
+  /* ===== 現場の例 ===== */
+  .example { margin-top: 20px; padding-left: 20px; border-left: 2px solid var(--line); }
+  .example .label { font-family: var(--font-num); font-size: 11px; letter-spacing: 0.1em; color: var(--ink-faint); }
+  .example p { margin-top: 6px; }
+
+  /* ===== 箇条書き ===== */
+  .lesson ul { margin-top: 20px; padding-left: 0; list-style: none; }
+  .lesson ul li { position: relative; padding-left: 24px; margin-bottom: 12px; }
+  .lesson ul li::before { content: "—"; position: absolute; left: 0; color: var(--ink-faint); }
+
+  /* ===== この1行 ===== */
+  .key-line { margin-top: 28px; padding-left: 20px; border-left: 2px solid var(--accent); }
+  .key-line .label { font-family: var(--font-num); font-size: 11px; letter-spacing: 0.1em; color: var(--accent); }
+  .key-line p {
+    margin-top: 4px; font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--ink);
+  }
+
+  /* ===== 批判と反論 ===== */
+  .critique {
+    margin-top: 56px; padding: 32px; background: var(--paper-raised);
+    border: 1px solid var(--line); border-radius: 10px; break-inside: avoid;
+  }
+  .critique h3 { font-size: 19px; margin-bottom: 16px; }
+  .critique .claim, .critique .counter { margin-top: 16px; }
+  .critique .tag { font-family: var(--font-num); font-size: 11px; letter-spacing: 0.1em; color: var(--ink-faint); }
+  .critique .claim .tag { color: var(--ink-faint); }
+  .critique .counter .tag { color: var(--accent); }
+  .critique p { margin-top: 6px; color: var(--ink-sub); }
+
+  /* ===== 演習 ===== */
+  .exercise { margin-top: 40px; padding: 32px; border: 1px solid var(--line); border-radius: 10px; break-inside: avoid; }
+  .exercise .tag { font-family: var(--font-num); font-size: 11px; letter-spacing: 0.1em; color: var(--ink-faint); }
+  .exercise h3 { margin-top: 8px; font-size: 19px; }
+  .exercise ol { margin-top: 20px; padding-left: 0; list-style: none; counter-reset: ex; }
+  .exercise ol li { counter-increment: ex; position: relative; padding-left: 32px; margin-bottom: 14px; }
+  .exercise ol li::before {
+    content: counter(ex); position: absolute; left: 0; top: 0;
+    font-family: var(--font-num); font-size: 12px; color: var(--accent);
+    border: 1px solid var(--line); width: 20px; height: 20px;
+    display: flex; align-items: center; justify-content: center; border-radius: 999px;
+  }
+  .exercise .note { margin-top: 16px; font-size: 14px; color: var(--ink-faint); }
+
+  /* ===== クイズ（本文中: 設問と選択肢のみ） ===== */
+  .quiz-section { margin-top: 56px; }
+  .quiz-section h3 { font-size: 19px; margin-bottom: 8px; }
+  .quiz-item {
+    margin-top: 28px; padding: 24px; background: var(--paper-raised);
+    border: 1px solid var(--line); border-radius: 10px; break-inside: avoid;
+  }
+  .quiz-item .qnum { font-family: var(--font-num); font-size: 12px; color: var(--ink-faint); }
+  .quiz-item .qtext { margin-top: 8px; font-weight: 600; font-size: 16px; }
+  .quiz-item .options { margin-top: 16px; padding-left: 0; list-style: none; }
+  .quiz-item .options li {
+    position: relative; padding: 10px 12px 10px 36px; border: 1px solid var(--line);
+    border-radius: 4px; margin-bottom: 8px; font-size: 15px;
+  }
+  .quiz-item .options li::before {
+    content: attr(data-letter); position: absolute; left: 10px; top: 10px;
+    font-family: var(--font-num); font-size: 12px; color: var(--ink-faint);
+  }
+  .quiz-item .answer-link { margin-top: 12px; font-size: 13px; text-align: right; }
+  .quiz-item .answer-link a { text-decoration: none; }
+  .quiz-item .answer-link a:hover { text-decoration: underline; }
+
+  /* ===== 巻末付録 ===== */
+  .appendix { padding: 80px 0 40px; }
+  .appendix-head .num { font-family: var(--font-num); font-size: 13px; letter-spacing: 0.12em; color: var(--accent); }
+  .appendix-head h1 { margin-top: 12px; font-size: clamp(28px, 4vw, 40px); }
+  .appendix-chapter { margin-top: 48px; }
+  .appendix-chapter h2 { font-size: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .answer-item { margin-top: 28px; padding-bottom: 28px; border-bottom: 1px solid var(--line); break-inside: avoid; }
+  .answer-item:last-child { border-bottom: none; }
+  .answer-item .qnum { font-family: var(--font-num); font-size: 12px; color: var(--ink-faint); }
+  .answer-item .qtext { margin-top: 6px; font-weight: 600; font-size: 15px; color: var(--ink-sub); }
+  .answer-item .correct {
+    margin-top: 12px; display: inline-flex; align-items: baseline; gap: 8px;
+    padding: 6px 14px; background: var(--ok-soft); color: var(--ok);
+    border-radius: 999px; font-weight: 600; font-size: 14px;
+  }
+  .answer-item .explain { margin-top: 12px; font-size: 15px; color: var(--ink-sub); }
+  .back-to-top { display: inline-block; margin-top: 16px; font-size: 13px; }
+
+  /* ===== 印刷 ===== */
+  @media print {
+    body { background: #fff; }
+    .container { max-width: none; padding: 0 32px; }
+    .cover { page-break-after: always; border-bottom: none; }
+    .toc { page-break-after: always; border-bottom: none; }
+    .toc a { text-decoration: none; color: var(--ink); }
+    .chapter { page-break-before: always; border-bottom: none; padding-top: 24px; }
+    .appendix { page-break-before: always; }
+    .science, .critique, .exercise, .quiz-item, .answer-item {
+      break-inside: avoid; page-break-inside: avoid;
+    }
+    .quiz-item .answer-link { display: none; }
+    .back-to-top { display: none; }
+    a { color: var(--ink); }
+    .critique, .exercise, .quiz-item { background: #fff; }
+  }
+
+  @media (max-width: 480px) { .cover .meta-list { gap: 24px; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- 表紙ブロック -->
+  <section class="cover" id="top">
+    <div class="kicker">負荷設計研修</div>
+    <h1>加減 <span style="font-size:0.55em; font-weight:400;">KAGEN</span></h1>
+    <p class="tagline">伸ばす熱意に、加減を。</p>
+    <div class="meta-list">
+      <div class="meta-item"><div class="k">対象</div><div class="v">社会人2〜7年目の若手〜中堅</div></div>
+      <div class="meta-item"><div class="k">所要</div><div class="v">アプリ自習 約39分</div></div>
+      <div class="meta-item"><div class="k">構成</div><div class="v">3章9レッスン・演習3本・確認クイズ9問</div></div>
+    </div>
+  </section>
+
+  <!-- 目次 -->
+  <nav class="toc" aria-label="目次">
+    <h2>目次</h2>
+    <ol>
+      <li><a href="#c1">混線 — 同じ負荷が、育成にも過重労働にもなる</a></li>
+      <li><a href="#c2">処方 — 負荷は下げず、裁量と支援を足す</a></li>
+      <li><a href="#c3">運用 — 現場で回し、法的な床を守る</a></li>
+    </ol>
+    <div class="sub-appendix"><a href="#appendix">巻末付録: 確認クイズ 解答と解説</a></div>
+  </nav>
+
+  <!-- ===================== 第1章 混線 ===================== -->
+  <section class="chapter" id="c1">
+    <div class="chapter-head">
+      <div class="num">第1章</div>
+      <h1>混線</h1>
+      <p class="subtitle">同じ負荷が、育成にも過重労働にもなる</p>
+    </div>
+    <p class="chapter-intro">成長機会の約7割は、仕事の直接経験から生まれます。しかし同じ高負荷の仕事は、育成にも過重労働にもなり得ます。本章では、その分かれ目がどこにあるかを確認します。</p>
+
+    <article class="lesson" id="c1l1">
+      <div class="lesson-head"><span class="lid">L1-1</span><h2>伸びしろの正体</h2><span class="minutes">4分</span></div>
+      <p>経営幹部の成長源は約7割が挑戦的な仕事経験、2割が他者からの学び、1割が研修だと言われています。研修だけでは人は育ちません。</p>
+      <ul>
+        <li>初めての設計を任される</li>
+        <li>未知の構成で障害試験を担当する</li>
+        <li>夜間切替の主担当になる</li>
+      </ul>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">70:20:10モデル（McCall, Lombardo, Eichinger, Center for Creative Leadership, 1980〜90年代）</div>
+        <p class="text">経営幹部の成長源を調査した結果、挑戦的な仕事経験の比重が突出して高いことが分かりました。</p>
+      </div>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>初めてのL3設計、未知構成の障害試験、夜間切替の主担当は、いずれも成長の主戦場になり得ます。</p>
+      </div>
+      <div class="key-line"><div class="label">この1行</div><p>研修より先に、目の前の仕事の任され方が育成の大半を決めます。</p></div>
+    </article>
+    <article class="lesson" id="c1l2">
+      <div class="lesson-head"><span class="lid">L1-2</span><h2>需要と制御</h2><span class="minutes">5分</span></div>
+      <p>同じ「高い要求」の仕事でも、裁量と支援が伴えば成長の場になり、伴わなければ心身を壊す場になります。</p>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">需要-制御-支援モデル（Karasek, 1979／Johnson &amp; Hall, 1988）</div>
+        <p class="text">高い要求に高い裁量と高い支援が伴う仕事を「アクティブジョブ」、裁量も支援も乏しい仕事を「高ストレイン」と呼びます。</p>
+      </div>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">ヤーキーズ・ドッドソンの法則（1908）／最近接発達領域（Vygotsky）</div>
+        <p class="text">負荷とパフォーマンスの関係は逆U字で、実力の少し上に支援を添えたときに学びが最大化します。</p>
+      </div>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>同じ「初めてのL3設計」でも、レビュー担当と相談窓口がある案件と、ない案件では結果が違います。</p>
+      </div>
+      <div class="key-line"><div class="label">この1行</div><p>負荷の大きさではなく、裁量と支援の有無が、成長と過重労働を分けます。</p></div>
+    </article>
+    <article class="lesson" id="c1l3">
+      <div class="lesson-head"><span class="lid">L1-3</span><h2>育成というアリバイ</h2><span class="minutes">4分</span></div>
+      <p>育成機会を「魅力的に打ち出す」という発想は、マーケティングでは正しくても、労働に向けると危険な効果を持ちます。</p>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>「君の成長のため」「裁量を任せる」という言葉が、実質的な丸投げの言い換えになっている依頼文があります。</p>
+      </div>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">やりがいの搾取（本田由紀）</div>
+        <p class="text">やりがいを強調して、不当な労働条件を受け入れさせる構図を指します。</p>
+      </div>
+      <ul>
+        <li>成長機会として打ち出された仕事の中身を確認する</li>
+        <li>本人の裁量が実質あるかを確認する</li>
+        <li>支援窓口が実際に機能しているかを確認する</li>
+      </ul>
+      <div class="key-line"><div class="label">この1行</div><p>「成長機会」という打ち出し文句は、負荷の実体を隠すことがあります。</p></div>
+    </article>
+
+    <div class="critique">
+      <h3>批判と反論</h3>
+      <div class="claim"><div class="tag">批判</div><p>コンフォートゾーン脱却という理屈は、管理職が過大な要求を「成長機会」と呼び替えるための便利なアリバイになり得ます。</p></div>
+      <div class="counter"><div class="tag">反論</div><p>ただし成立するのは、負荷を下げず裁量と支援を実際に足した場合に限ります。言葉だけ変えて中身が伴わなければ、アリバイという指摘はそのまま有効です。</p></div>
+    </div>
+
+    <div class="exercise">
+      <div class="tag">演習1</div>
+      <h3>混線チェック</h3>
+      <ol>
+        <li>直近で振った「成長機会」の依頼文を1つ思い出す</li>
+        <li>その依頼に本人の裁量と相談先が実在するか30秒で書き出す</li>
+      </ol>
+      <p class="note">書けなければ、それは育成ではなく丸投げです。</p>
+    </div>
+
+    <div class="quiz-section">
+      <h3>確認クイズ</h3>
+      <div class="quiz-item" id="q1-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">新人に「初めてのL3設計を任せる。成長のチャンスだ」と伝え、期限だけを提示した。次に確認すべきことは。</p>
+        <ul class="options">
+          <li data-letter="A">期限を早められないか再検討する</li>
+          <li data-letter="B">本人に裁量と相談先が実際にあるかを確認する</li>
+          <li data-letter="C">本人のやる気を数値で評価する</li>
+          <li data-letter="D">過去の類似案件の資料を渡して終える</li>
+        </ul>
+        <p class="answer-link"><a href="#a1-1">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q1-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">障害試験の担当を若手に振る際、「メンタル不調の経歴がある人には荷が重いだろう」と外して別の人に任せた。この判断の問題は。</p>
+        <ul class="options">
+          <li data-letter="A">特に問題はない、配慮として適切</li>
+          <li data-letter="B">属性で機会を奪う「過小な要求」型のパワハラになり得る</li>
+          <li data-letter="C">本人に確認せず判断した点だけが問題</li>
+          <li data-letter="D">負荷が下がるので育成上望ましい</li>
+        </ul>
+        <p class="answer-link"><a href="#a1-2">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q1-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">依頼文に「裁量を与えるので自由にやってほしい」とだけ書いてある。これをどう扱うべきか。</p>
+        <ul class="options">
+          <li data-letter="A">裁量の言葉があるので問題なしと判断する</li>
+          <li data-letter="B">実際に相談先や撤退条件があるか確認してから判断する</li>
+          <li data-letter="C">本人のやる気次第だと考える</li>
+          <li data-letter="D">打ち出し方が良いのでそのまま使う</li>
+        </ul>
+        <p class="answer-link"><a href="#a1-3">解答と解説を見る →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 第2章 処方 ===================== -->
+  <section class="chapter" id="c2">
+    <div class="chapter-head">
+      <div class="num">第2章</div>
+      <h1>処方</h1>
+      <p class="subtitle">負荷は下げず、裁量と支援を足す</p>
+    </div>
+    <p class="chapter-intro">負荷を下げることは成長を止め、それ自体が「過小な要求」にもなり得ます。ここでは需要を保ったまま、裁量・支援・合意を処方する方法を扱います。</p>
+
+    <article class="lesson" id="c2l1">
+      <div class="lesson-head"><span class="lid">L2-1</span><h2>下げずに足す</h2><span class="minutes">4分</span></div>
+      <p>高い負荷への対処は「減らす」ことではなく、裁量と支援を「足す」ことです。負荷を一律に下げることも、機会の剥奪になり得ます。</p>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>夜間切替の主担当を外すのではなく、副担当とロールバック手順を付けて任せます。</p>
+      </div>
+      <ul>
+        <li>本人に判断の余地を残す</li>
+        <li>相談できる相手を明示する</li>
+        <li>戻れる条件を先に決める</li>
+      </ul>
+      <div class="key-line"><div class="label">この1行</div><p>処方すべきは、負荷を減らす引き算ではなく、裁量と支援を足す足し算です。</p></div>
+    </article>
+    <article class="lesson" id="c2l2">
+      <div class="lesson-head"><span class="lid">L2-2</span><h2>撤退ライン</h2><span class="minutes">5分</span></div>
+      <p>未知の作業には、始める前に「ここまでで撤退する」という条件を決めておきます。</p>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>夜間切替では、切り戻し所要時間と判断基準を事前合意してから着手します。</p>
+      </div>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">経験学習サイクル（David Kolb, 1984）</div>
+        <p class="text">具体的経験を省察し概念化して次に活かす循環が、経験を教訓に変えます。撤退ラインは、この循環を安全に回すための装置です。</p>
+      </div>
+      <div class="key-line"><div class="label">この1行</div><p>撤退ラインは、経験学習を安全に一周させるための装置です。</p></div>
+    </article>
+    <article class="lesson" id="c2l3">
+      <div class="lesson-head"><span class="lid">L2-3</span><h2>人ではなく型を選ばせる</h2><span class="minutes">4分</span></div>
+      <p>育成機会を人にターゲティングすると差別に転落します。人ではなく「経験の型」を並べ、本人に選ばせます。</p>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>「L3設計デビュー枠」「夜間切替の副担当枠」を並べて掲示し、希望者が手を挙げる形にします。</p>
+      </div>
+      <ul>
+        <li>機会を型として並べる</li>
+        <li>応募は本人の意思に委ねる</li>
+        <li>選ばれなかった人にも次の型を示す</li>
+      </ul>
+      <div class="key-line"><div class="label">この1行</div><p>機会は人に配るのではなく、型を並べて選んでもらいます。</p></div>
+    </article>
+
+    <div class="critique">
+      <h3>批判と反論</h3>
+      <div class="claim"><div class="tag">批判</div><p>STPの発想を人に適用すれば、属性による選別・差別、そして「振り返りができるのは恵まれた人だけ」という格差の固定化を招きます。</p></div>
+      <div class="counter"><div class="tag">反論</div><p>ただしセグメントの対象を人から「経験の型」に移し、応募を本人のopt-inに委ね、振り返りを個人の美徳ではなく業務としてスケジュール化すれば、この逆進性は緩和できます。</p></div>
+    </div>
+
+    <div class="exercise">
+      <div class="tag">演習2</div>
+      <h3>型の棚卸し</h3>
+      <ol>
+        <li>今ある育成機会を3つ、人ではなく型として書き出す</li>
+        <li>それぞれに撤退ラインを1行添える</li>
+      </ol>
+      <p class="note">型に撤退ラインが書けない機会は、まだ処方が未完成です。</p>
+    </div>
+
+    <div class="quiz-section">
+      <h3>確認クイズ</h3>
+      <div class="quiz-item" id="q2-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">育成担当が「メンタルが弱そうだから今回は外す」と個人名で判断した。代わりにすべきことは。</p>
+        <ul class="options">
+          <li data-letter="A">その判断のまま進める</li>
+          <li data-letter="B">経験の型を掲示し、本人の応募に委ねる</li>
+          <li data-letter="C">本人に理由を伝えず配置転換する</li>
+          <li data-letter="D">負荷をゼロにして様子を見る</li>
+        </ul>
+        <p class="answer-link"><a href="#a2-1">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q2-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">夜間切替の作業前、撤退ラインを決めずに「何かあったら判断する」とだけ伝えた。何が足りないか。</p>
+        <ul class="options">
+          <li data-letter="A">特に問題ない、現場判断で十分</li>
+          <li data-letter="B">事前に切り戻し条件と所要時間を合意しておくこと</li>
+          <li data-letter="C">作業者の人数を増やすこと</li>
+          <li data-letter="D">作業時間を短縮すること</li>
+        </ul>
+        <p class="answer-link"><a href="#a2-2">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q2-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">負荷が高い案件について「大変そうだから今回は簡単な作業に回そう」と一律に下げた。この対応の問題は。</p>
+        <ul class="options">
+          <li data-letter="A">育成として最も望ましい対応である</li>
+          <li data-letter="B">一律に機会を奪うことも過小な要求型のハラスメントになり得る</li>
+          <li data-letter="C">本人の希望を聞いていない点だけが問題</li>
+          <li data-letter="D">負荷を下げたので安全配慮義務を果たしている</li>
+        </ul>
+        <p class="answer-link"><a href="#a2-3">解答と解説を見る →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 第3章 運用 ===================== -->
+  <section class="chapter" id="c3">
+    <div class="chapter-head">
+      <div class="num">第3章</div>
+      <h1>運用</h1>
+      <p class="subtitle">現場で回し、法的な床を守る</p>
+    </div>
+    <p class="chapter-intro">処方した仕組みを日々の現場でどう回すか、そして本人の同意があっても譲れない法的な床を確認します。</p>
+
+    <article class="lesson" id="c3l1">
+      <div class="lesson-head"><span class="lid">L3-1</span><h2>1行の明示</h2><span class="minutes">4分</span></div>
+      <p>アサインを伝える際は「ストレッチ度・本人の裁量・支援の有無」を1行で明示します。</p>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>「初めてのL3設計、判断は都度相談可、レビュー担当あり」と1行に書いて渡します。</p>
+      </div>
+      <ul>
+        <li>ストレッチ度を1行で書く</li>
+        <li>相談先を明示する</li>
+        <li>撤退条件を添える</li>
+      </ul>
+      <div class="key-line"><div class="label">この1行</div><p>曖昧な「成長機会」という言葉を、具体的な1行に置き換えます。</p></div>
+    </article>
+    <article class="lesson" id="c3l2">
+      <div class="lesson-head"><span class="lid">L3-2</span><h2>30秒の概念化</h2><span class="minutes">5分</span></div>
+      <p>作業の直後に「予想・実際・次」を30秒で言語化させると、経験がその場限りで終わりません。</p>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">経験学習サイクル（David Kolb, 1984）</div>
+        <p class="text">省察と概念化を経ないと、経験は教訓にならず消費されるだけになります。</p>
+      </div>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>障害試験の直後に「予想と違った点」「次に変える1点」を本人に書かせます。</p>
+      </div>
+      <div class="key-line"><div class="label">この1行</div><p>振り返りは美徳ではなく、業務としてスケジュールに組み込みます。</p></div>
+    </article>
+    <article class="lesson" id="c3l3">
+      <div class="lesson-head"><span class="lid">L3-3</span><h2>譲れない床</h2><span class="minutes">4分</span></div>
+      <p>本人が同意していても、免除されない制約があります。安全配慮義務と労働時間の上限、パワハラ6類型はその床です。</p>
+      <ul>
+        <li>安全配慮義務（労働契約法第5条）</li>
+        <li>パワハラ6類型のうち過大な要求・過小な要求</li>
+        <li>労働時間の上限規制</li>
+      </ul>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>「本人が納得しているから」という理由だけで、夜間作業の連続や際限ない裁量放任を正当化しません。</p>
+      </div>
+      <div class="key-line"><div class="label">この1行</div><p>合意は処方の条件であって、法的な床を上書きする免罪符ではありません。</p></div>
+    </article>
+
+    <div class="critique">
+      <h3>批判と反論</h3>
+      <div class="claim"><div class="tag">批判</div><p>本人が同意（opt-in）した以上、その負荷は本人の選択であり育成として成立する、という考え方は魅力的です。</p></div>
+      <div class="counter"><div class="tag">反論</div><p>しかし安全配慮義務やパワハラ6類型、労働時間の上限規制は本人の同意があっても免除されない法的な床であり、opt-inはその床の内側でしか有効に機能しません。</p></div>
+    </div>
+
+    <div class="exercise">
+      <div class="tag">演習3</div>
+      <h3>床の確認</h3>
+      <ol>
+        <li>直近の高負荷アサインを1つ選ぶ</li>
+        <li>安全配慮義務・労働時間上限に触れていないか30秒で確認する</li>
+      </ol>
+      <p class="note">床に触れていれば、どれほど本人が同意していても設計をやり直します。</p>
+    </div>
+
+    <div class="quiz-section">
+      <h3>確認クイズ</h3>
+      <div class="quiz-item" id="q3-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">本人が「大丈夫です、やります」と同意した夜間作業が、連日深夜まで続いている。この状況の扱いは。</p>
+        <ul class="options">
+          <li data-letter="A">本人の同意があるので問題ない</li>
+          <li data-letter="B">同意があっても労働時間上限規制に抵触していないか確認する</li>
+          <li data-letter="C">同意を書面で残せば十分</li>
+          <li data-letter="D">裁量労働なので確認不要</li>
+        </ul>
+        <p class="answer-link"><a href="#a3-1">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q3-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">障害試験を終えた直後、次の作業に追われて振り返りの時間を取らなかった。この運用の問題は。</p>
+        <ul class="options">
+          <li data-letter="A">試験が終われば振り返りは不要</li>
+          <li data-letter="B">振り返りを個人の裁量任せにせず、業務として時間を確保すべき</li>
+          <li data-letter="C">振り返りは余裕がある人だけがすればよい</li>
+          <li data-letter="D">次の作業を優先するのが正しい</li>
+        </ul>
+        <p class="answer-link"><a href="#a3-2">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q3-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">顧客に体制を説明する際、「メンバーに無理をさせているので早いです」と伝えそうになった。言い換えるべき表現は。</p>
+        <ul class="options">
+          <li data-letter="A">そのまま正直に伝える</li>
+          <li data-letter="B">制御と支援を添えているので安全に速い、と伝える</li>
+          <li data-letter="C">説明を避けて工程だけ示す</li>
+          <li data-letter="D">無理はさせていないと否定するだけにする</li>
+        </ul>
+        <p class="answer-link"><a href="#a3-3">解答と解説を見る →</a></p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== 巻末付録 ===================== -->
+  <section class="appendix" id="appendix">
+    <div class="appendix-head">
+      <div class="num">巻末付録</div>
+      <h1>確認クイズ 解答と解説</h1>
+      <p class="subtitle" style="margin-top:8px; font-size:15px; color:var(--ink-sub);">全3章9問。本文中の設問番号と対応しています。</p>
+    </div>
+
+    <div class="appendix-chapter">
+      <h2>第1章 混線</h2>
+      <div class="answer-item" id="a1-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">新人に「初めてのL3設計を任せる。成長のチャンスだ」と伝え、期限だけを提示した。次に確認すべきことは。</p>
+        <span class="correct">正解 B — 本人に裁量と相談先が実際にあるかを確認する</span>
+        <p class="explain">需要-制御-支援モデルでは、高い要求に裁量と支援が伴わなければ育成ではなく高ストレインになります。期限短縮ややる気評価は負荷の実体を変えません。</p>
+        <a class="back-to-top" href="#q1-1">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a1-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">障害試験の担当を若手に振る際、「メンタル不調の経歴がある人には荷が重いだろう」と外して別の人に任せた。この判断の問題は。</p>
+        <span class="correct">正解 B — 属性で機会を奪う「過小な要求」型のパワハラになり得る</span>
+        <p class="explain">属性や状態を理由に機会を一方的に外すことは、配慮ではなく育成機会の剥奪＝過小な要求型のハラスメントになり得ます。本人抜きの判断がまさにその典型です。</p>
+        <a class="back-to-top" href="#q1-2">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a1-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">依頼文に「裁量を与えるので自由にやってほしい」とだけ書いてある。これをどう扱うべきか。</p>
+        <span class="correct">正解 B — 実際に相談先や撤退条件があるか確認してから判断する</span>
+        <p class="explain">「裁量」という言葉は実体を保証しません。相談先や後戻りできる条件が実在するかを確認しない限り、丸投げの言い換えである可能性が残ります。</p>
+        <a class="back-to-top" href="#q1-3">本文の設問に戻る ↑</a>
+      </div>
+    </div>
+    <div class="appendix-chapter">
+      <h2>第2章 処方</h2>
+      <div class="answer-item" id="a2-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">育成担当が「メンタルが弱そうだから今回は外す」と個人名で判断した。代わりにすべきことは。</p>
+        <span class="correct">正解 B — 経験の型を掲示し、本人の応募に委ねる</span>
+        <p class="explain">属性や様子で個人を選別すると差別・過小な要求に転落します。型を並べて本人の意思に委ねる設計に切り替える必要があります。</p>
+        <a class="back-to-top" href="#q2-1">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a2-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">夜間切替の作業前、撤退ラインを決めずに「何かあったら判断する」とだけ伝えた。何が足りないか。</p>
+        <span class="correct">正解 B — 事前に切り戻し条件と所要時間を合意しておくこと</span>
+        <p class="explain">撤退ラインは事前合意があって初めて機能します。現場判断任せでは、後戻りできない圧力の中で機能しません。</p>
+        <a class="back-to-top" href="#q2-2">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a2-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">負荷が高い案件について「大変そうだから今回は簡単な作業に回そう」と一律に下げた。この対応の問題は。</p>
+        <span class="correct">正解 B — 一律に機会を奪うことも過小な要求型のハラスメントになり得る</span>
+        <p class="explain">負荷を一律に下げることは、機会の一方的な剥奪であり過小な要求型のパワハラになり得ます。解は負荷を下げることではなく裁量と支援を足すことです。</p>
+        <a class="back-to-top" href="#q2-3">本文の設問に戻る ↑</a>
+      </div>
+    </div>
+    <div class="appendix-chapter">
+      <h2>第3章 運用</h2>
+      <div class="answer-item" id="a3-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">本人が「大丈夫です、やります」と同意した夜間作業が、連日深夜まで続いている。この状況の扱いは。</p>
+        <span class="correct">正解 B — 同意があっても労働時間上限規制に抵触していないか確認する</span>
+        <p class="explain">本人の同意は法的な床を上書きしません。労働時間の上限規制や安全配慮義務に照らして、同意とは別に確認する必要があります。</p>
+        <a class="back-to-top" href="#q3-1">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a3-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">障害試験を終えた直後、次の作業に追われて振り返りの時間を取らなかった。この運用の問題は。</p>
+        <span class="correct">正解 B — 振り返りを個人の裁量任せにせず、業務として時間を確保すべき</span>
+        <p class="explain">振り返りを個人の美徳や余力任せにすると、最も学びが必要な多忙な人ほど機会を失います。業務としてスケジュール化する必要があります。</p>
+        <a class="back-to-top" href="#q3-2">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a3-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">顧客に体制を説明する際、「メンバーに無理をさせているので早いです」と伝えそうになった。言い換えるべき表現は。</p>
+        <span class="correct">正解 B — 制御と支援を添えているので安全に速い、と伝える</span>
+        <p class="explain">無理をさせて速いという説明は労務リスクを顧客に晒す上に本質的でもありません。制御と支援によって安全に速いという論理に翻訳します。</p>
+        <a class="back-to-top" href="#q3-3">本文の設問に戻る ↑</a>
+      </div>
+    </div>
+
+    <p style="margin-top:56px; padding-top:32px; border-top:1px solid var(--line); font-family:var(--font-display); font-size:19px;">同じ負荷は、裁量と支援の加減ひとつで、育成にも過重労働にもなります。</p>
+    <p style="margin-top:8px; color:var(--ink-sub); font-size:15px;">打ち出し方ではなく、加減を設計してください。</p>
+    <a class="back-to-top" href="#top" style="margin-top:24px;">冊子の先頭に戻る ↑</a>
+  </section>
+
+</div>
+</body>
+</html>

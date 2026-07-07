@@ -1,0 +1,5 @@
+.DS_Store
+.claude/
+*.local
+.env
+.env.local

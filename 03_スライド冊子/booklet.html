@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>構造化コミュニケーション研修「輪郭」— 配布冊子</title>
+<style>
+  /* ===== Design Tokens（DESIGN.md準拠・紙=ライトモード） ===== */
+  :root {
+    --paper: #FAF8F3;
+    --paper-raised: #FFFFFF;
+    --ink: #1C1A17;
+    --ink-sub: #59544B;
+    --ink-faint: #8C867A;
+    --line: #E4DFD4;
+    --accent: #C2431F;
+    --accent-soft: #F7E8E1;
+    --ok: #237A57;
+    --ok-soft: #E4F0EA;
+    --font-display: "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --font-body: "Hiragino Sans", "Noto Sans JP", sans-serif;
+    --font-num: "SF Mono", ui-monospace, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: clamp(15px, 1.6vw, 17px);
+    font-weight: 400;
+    line-height: 1.9;
+  }
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px 96px;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+  a { color: var(--accent); }
+
+  /* ===== 表紙 ===== */
+  .cover {
+    padding: 96px 0 64px;
+    border-bottom: 1px solid var(--line);
+  }
+  .cover .kicker {
+    font-family: var(--font-num);
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    color: var(--ink-sub);
+    margin-bottom: 20px;
+  }
+  .cover h1 {
+    font-size: clamp(40px, 7vw, 64px);
+    line-height: 1.25;
+  }
+  .cover .tagline {
+    margin-top: 16px;
+    font-size: clamp(18px, 2vw, 22px);
+    color: var(--ink-sub);
+  }
+  .cover .meta-list {
+    margin-top: 32px;
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .cover .meta-item .k {
+    font-family: var(--font-num);
+    font-size: 12px;
+    color: var(--ink-faint);
+    letter-spacing: 0.08em;
+  }
+  .cover .meta-item .v {
+    margin-top: 4px;
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  /* ===== 目次 ===== */
+  .toc {
+    padding: 48px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .toc h2 { font-size: 21px; margin-bottom: 24px; }
+  .toc ol {
+    list-style: none;
+    counter-reset: toc;
+  }
+  .toc li {
+    counter-increment: toc;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .toc li:last-child { border-bottom: none; }
+  .toc li::before {
+    content: "第" counter(toc) "章";
+    font-family: var(--font-num);
+    font-size: 13px;
+    color: var(--ink-faint);
+    flex: 0 0 auto;
+  }
+  .toc a {
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 17px;
+  }
+  .toc a:hover { text-decoration: underline; }
+  .toc .sub-appendix {
+    margin-top: 8px;
+  }
+  .toc .sub-appendix a { font-weight: 400; font-size: 15px; }
+
+  /* ===== 章 ===== */
+  .chapter {
+    padding: 80px 0 40px;
+    border-bottom: 1px solid var(--line);
+  }
+  .chapter-head .num {
+    font-family: var(--font-num);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+  }
+  .chapter-head h1 {
+    margin-top: 12px;
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.35;
+  }
+  .chapter-head .subtitle {
+    margin-top: 8px;
+    font-size: 18px;
+    color: var(--ink-sub);
+  }
+  .chapter-intro {
+    margin-top: 28px;
+    font-size: 16px;
+    color: var(--ink-sub);
+  }
+
+  /* ===== レッスン ===== */
+  .lesson { margin-top: 56px; }
+  .lesson-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .lesson-head .lid {
+    font-family: var(--font-num);
+    font-size: 13px;
+    color: var(--ink-faint);
+  }
+  .lesson h2 {
+    font-size: clamp(21px, 2.6vw, 28px);
+    line-height: 1.45;
+  }
+  .lesson .minutes {
+    font-family: var(--font-num);
+    font-size: 12px;
+    color: var(--ink-faint);
+    margin-left: auto;
+  }
+  .lesson p { margin-top: 20px; }
+
+  /* ===== 科学的根拠の囲み ===== */
+  .science {
+    margin-top: 24px;
+    padding: 20px 24px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    break-inside: avoid;
+  }
+  .science .label {
+    font-family: var(--font-num);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+  }
+  .science .title {
+    margin-top: 6px;
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .science .text {
+    margin-top: 10px;
+    font-size: 15px;
+    color: var(--ink-sub);
+  }
+
+  /* ===== 現場の例 ===== */
+  .example {
+    margin-top: 20px;
+    padding-left: 20px;
+    border-left: 2px solid var(--line);
+  }
+  .example .label {
+    font-family: var(--font-num);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+  }
+  .example p { margin-top: 6px; }
+
+  /* ===== 箇条書き ===== */
+  .lesson ul {
+    margin-top: 20px;
+    padding-left: 0;
+    list-style: none;
+  }
+  .lesson ul li {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 12px;
+  }
+  .lesson ul li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--ink-faint);
+  }
+
+  /* ===== この1行 ===== */
+  .key-line {
+    margin-top: 28px;
+    padding-left: 20px;
+    border-left: 2px solid var(--accent);
+  }
+  .key-line .label {
+    font-family: var(--font-num);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+  .key-line p {
+    margin-top: 4px;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* ===== 批判と反論 ===== */
+  .critique {
+    margin-top: 56px;
+    padding: 32px;
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    break-inside: avoid;
+  }
+  .critique h3 { font-size: 19px; margin-bottom: 16px; }
+  .critique .claim, .critique .counter { margin-top: 16px; }
+  .critique .tag {
+    font-family: var(--font-num);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+  }
+  .critique .claim .tag { color: var(--ink-faint); }
+  .critique .counter .tag { color: var(--accent); }
+  .critique p { margin-top: 6px; color: var(--ink-sub); }
+
+  /* ===== 演習 ===== */
+  .exercise {
+    margin-top: 40px;
+    padding: 32px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    break-inside: avoid;
+  }
+  .exercise .tag {
+    font-family: var(--font-num);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+  }
+  .exercise h3 { margin-top: 8px; font-size: 19px; }
+  .exercise ol {
+    margin-top: 20px;
+    padding-left: 0;
+    list-style: none;
+    counter-reset: ex;
+  }
+  .exercise ol li {
+    counter-increment: ex;
+    position: relative;
+    padding-left: 32px;
+    margin-bottom: 14px;
+  }
+  .exercise ol li::before {
+    content: counter(ex);
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: var(--font-num);
+    font-size: 12px;
+    color: var(--accent);
+    border: 1px solid var(--line);
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+  }
+  .exercise .note {
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--ink-faint);
+  }
+
+  /* ===== クイズ（本文中: 設問と選択肢のみ） ===== */
+  .quiz-section { margin-top: 56px; }
+  .quiz-section h3 { font-size: 19px; margin-bottom: 8px; }
+  .quiz-item {
+    margin-top: 28px;
+    padding: 24px;
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    break-inside: avoid;
+  }
+  .quiz-item .qnum {
+    font-family: var(--font-num);
+    font-size: 12px;
+    color: var(--ink-faint);
+  }
+  .quiz-item .qtext {
+    margin-top: 8px;
+    font-weight: 600;
+    font-size: 16px;
+  }
+  .quiz-item .options {
+    margin-top: 16px;
+    padding-left: 0;
+    list-style: none;
+  }
+  .quiz-item .options li {
+    position: relative;
+    padding: 10px 12px 10px 36px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    margin-bottom: 8px;
+    font-size: 15px;
+  }
+  .quiz-item .options li::before {
+    content: attr(data-letter);
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    font-family: var(--font-num);
+    font-size: 12px;
+    color: var(--ink-faint);
+  }
+  .quiz-item .answer-link {
+    margin-top: 12px;
+    font-size: 13px;
+    text-align: right;
+  }
+  .quiz-item .answer-link a { text-decoration: none; }
+  .quiz-item .answer-link a:hover { text-decoration: underline; }
+
+  /* ===== 巻末付録 ===== */
+  .appendix {
+    padding: 80px 0 40px;
+  }
+  .appendix-head .num {
+    font-family: var(--font-num);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+  }
+  .appendix-head h1 {
+    margin-top: 12px;
+    font-size: clamp(28px, 4vw, 40px);
+  }
+  .appendix-chapter { margin-top: 48px; }
+  .appendix-chapter h2 {
+    font-size: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .answer-item {
+    margin-top: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--line);
+    break-inside: avoid;
+  }
+  .answer-item:last-child { border-bottom: none; }
+  .answer-item .qnum {
+    font-family: var(--font-num);
+    font-size: 12px;
+    color: var(--ink-faint);
+  }
+  .answer-item .qtext {
+    margin-top: 6px;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--ink-sub);
+  }
+  .answer-item .correct {
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 6px 14px;
+    background: var(--ok-soft);
+    color: var(--ok);
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .answer-item .explain {
+    margin-top: 12px;
+    font-size: 15px;
+    color: var(--ink-sub);
+  }
+  .back-to-top {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 13px;
+  }
+
+  /* ===== 印刷 ===== */
+  @media print {
+    body { background: #fff; }
+    .container { max-width: none; padding: 0 32px; }
+    .cover { page-break-after: always; border-bottom: none; }
+    .toc { page-break-after: always; border-bottom: none; }
+    .toc a { text-decoration: none; color: var(--ink); }
+    .chapter { page-break-before: always; border-bottom: none; padding-top: 24px; }
+    .appendix { page-break-before: always; }
+    .science, .critique, .exercise, .quiz-item, .answer-item {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .quiz-item .answer-link { display: none; }
+    .back-to-top { display: none; }
+    a { color: var(--ink); }
+    .critique, .exercise, .quiz-item {
+      background: #fff;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .cover .meta-list { gap: 24px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- 表紙ブロック -->
+  <section class="cover" id="top">
+    <div class="kicker">構造化コミュニケーション研修</div>
+    <h1>輪郭 <span style="font-size:0.55em; font-weight:400;">RINKAKU</span></h1>
+    <p class="tagline">ぼやけた話に、輪郭を。</p>
+    <div class="meta-list">
+      <div class="meta-item"><div class="k">対象</div><div class="v">社会人2〜7年目の若手〜中堅</div></div>
+      <div class="meta-item"><div class="k">所要</div><div class="v">アプリ自習 約90分</div></div>
+      <div class="meta-item"><div class="k">構成</div><div class="v">5章18レッスン・演習5本・確認クイズ15問</div></div>
+    </div>
+  </section>
+
+  <!-- 目次 -->
+  <nav class="toc" aria-label="目次">
+    <h2>目次</h2>
+    <ol>
+      <li><a href="#c1">呪い — なぜ、ちゃんと話したのに伝わらないのか</a></li>
+      <li><a href="#c2">聴く — 「聴いた気」の正体</a></li>
+      <li><a href="#c3">整える — 頭の中を、机の上に</a></li>
+      <li><a href="#c4">伝える — 文書は「行動設計」である</a></li>
+      <li><a href="#c5">回す — 研修を現場で死なせない</a></li>
+    </ol>
+    <div class="sub-appendix"><a href="#appendix">巻末付録: 確認クイズ 解答と解説</a></div>
+  </nav>
+
+  <!-- ===================== 第1章 呪い ===================== -->
+  <section class="chapter" id="c1">
+    <div class="chapter-head">
+      <div class="num">第1章</div>
+      <h1>呪い</h1>
+      <p class="subtitle">なぜ、ちゃんと話したのに伝わらないのか</p>
+    </div>
+    <p class="chapter-intro">あなたが書いた設計書は正確でした。後輩は最後まで読みました。それでも別のものが出来上がる。この章では、その原因があなたの説明不足でも後輩の理解力でもなく、知識を持った人間の脳の作りにあることを見ます。原因の名前がわかれば、次章からの対策が効きます。</p>
+
+    <article class="lesson" id="c1l1">
+      <div class="lesson-head"><span class="lid">L1-1</span><h2>「わかるはず」が事故を起こす</h2><span class="minutes">4分</span></div>
+      <p>設計書を渡した後輩が、別のものを作ってきた。文書に誤りはなく、後輩もサボっていない。それでも認識はずれる。この食い違いを、あなたは能力か誠意の問題として処理してきたはずです。</p>
+      <p>でも、まじめな人が正確な文書を読んでも齟齬は起きます。とすると、原因は個人の資質ではなく、伝える側と受ける側の頭の中の差そのものにあります。ここを見誤ると、対策の方向を間違えます。</p>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>パラメータシートに「VLAN 10 は管理用」とだけ書いた。書いた本人は運用中の全体像が頭にあるので一目でわかる。受け取った構築担当は、なぜ管理用なのか、他とどう分けるのかを知らないまま作業し、別セグメントに寄せてしまう。</p>
+      </div>
+      <p>起きているのは、書き手には見えていて受け手には見えていない前提の、受け渡し漏れです。文章の丁寧さの問題ではありません。前提そのものが渡っていません。</p>
+      <div class="key-line"><div class="label">この1行</div><p>伝わらない事故の多くは、能力でも誠意でもなく、前提の差から起きる。</p></div>
+    </article>
+
+    <article class="lesson" id="c1l2">
+      <div class="lesson-head"><span class="lid">L1-2</span><h2>知識の呪い</h2><span class="minutes">5分</span></div>
+      <p>一度知ってしまうと、知らなかった状態に自分を戻せません。これを知識の呪いと呼びます。専門知識を積むほど、相手に何が見えていないかへの感度が下がっていきます。</p>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">タッピング実験（Elizabeth Newton, 1990）</div>
+        <p class="text">スタンフォードの博士論文の実験。ある曲を指で机に叩いて伝える側は、聞き手の正答率を約50%と予測した。実際に伝わったのは2.5%だった。叩く側の頭には曲が鳴っているが、聞き手にはただの打音しか届かない。</p>
+      </div>
+      <p>叩く側にとって、その曲は明らかに聞こえています。だから伝わって当然だと感じます。この「明らかだ」という感覚が、20倍の見積もり違いを生みます。設計書を書くあなたも、同じ側に立っています。</p>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">System 1（Kahneman, 2011）</div>
+        <p class="text">人間の通常モードは速く自動的なパターン処理（System 1）です。前提の受け渡し漏れは、努力不足ではなく、この自動処理が「相手も同じ絵を見ている」と即断するために起きます。</p>
+      </div>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>顧客定例で「例の件、進めておきます」と言って通じたと感じた。自分の中では対象も期限も確定している。相手の頭ではどの件かすら確定していない。一週間後に別の件が進んでいて手戻りになる。</p>
+      </div>
+      <div class="key-line"><div class="label">この1行</div><p>知識を得た脳は「相手にも見えている」と自動で錯覚する。これが知識の呪い。</p></div>
+    </article>
+
+    <article class="lesson" id="c1l3">
+      <div class="lesson-head"><span class="lid">L1-3</span><h2>解毒剤は共感ではなく設計</h2><span class="minutes">4分</span></div>
+      <p>呪いに気づいた人はまず「もっと丁寧に説明しよう」と考えます。これはほとんど効きません。丁寧さを増やしても、あなたは呪われた側のままだからです。何が相手に見えていないかは、あなたの頭からは見えません。</p>
+      <p>「相手の気持ちになる」も同じ罠にはまります。相手になったつもりの想像は、結局あなたの知識で描いた代理の像です。精度を上げようとするほど、実際の相手から離れることがあります。</p>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">誤りの発見速度（本研修の設計思想）</div>
+        <p class="text">呪いは解けません。だから狙うのは、共感の精度ではなく、自分の想定が外れたと気づく速さです。想像を正確にするのではなく、ずれを早く見つける仕掛けを持つ。これが以降の全章を貫く方針です。</p>
+      </div>
+      <p>そのための道具が、聴く（Listen）・整える（Structure）・伝える（Deliver）の3工程です。頭の中の前提を机の上に外に出し、相手と一緒に直せる形にします。次章から順に組み立てます。</p>
+      <div class="key-line"><div class="label">この1行</div><p>呪いは解けない。狙うのは共感の精度ではなく、ずれに気づく速さである。</p></div>
+    </article>
+
+    <div class="critique">
+      <h3>批判と反論</h3>
+      <div class="claim"><div class="tag">批判</div><p>ペルソナ設計もユーザー理解も、結局は専門家が自分の知識で描いた代理の認識にすぎない。相手を正確に想像しようとする努力は、想像の主体が呪われている以上、呪いを解かない。むしろ「ターゲットはこう思っている」という確信が強まるほど、実際の相手から離れる。プロの市場調査者ほど購買行動の予測を外すという皮肉がこれを示す。</p></div>
+      <div class="counter"><div class="tag">反論</div><p>その批判は正しい。だから本研修は共感の精度を上げにいかない。方針を「自分のモデルが間違っていたと証明される機会を増やす」に振り替える。想像を当てにするのをやめ、想定を外に出して相手に直接ずれを指摘してもらう。狙いは正確な予測ではなく、誤りの発見速度である。</p></div>
+    </div>
+
+    <div class="exercise">
+      <div class="tag">演習1</div>
+      <h3>呪いの一件を掘り起こす</h3>
+      <ol>
+        <li>最近「伝えたのに伝わらなかった」一件を思い出す。</li>
+        <li>そのとき相手が知らなかった前提を1行で書く。</li>
+        <li>その前提を、自分がなぜ「言わなくてもわかる」と思ったかを1行添える。</li>
+      </ol>
+      <p class="note">分析は要りません。前提1行と、省いた理由1行。30秒で書けます。</p>
+    </div>
+
+    <div class="quiz-section">
+      <h3>確認クイズ</h3>
+      <div class="quiz-item" id="q1-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">レビューで自分の設計書を後輩が誤読していた。「読めばわかるはずなのに」と感じる。この場面でまずどうしますか。</p>
+        <ul class="options">
+          <li data-letter="A">誤読した箇所の前提を、自分がどこで省いたかを探す</li>
+          <li data-letter="B">後輩に理解力を上げるよう指導する</li>
+          <li data-letter="C">文書全体をもっと丁寧な言葉で書き直す</li>
+          <li data-letter="D">口頭で補足して次から気をつけるよう伝える</li>
+        </ul>
+        <p class="answer-link"><a href="#a1-1">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q1-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">顧客定例の直後、あなたは「合意できた」と感じています。この確信を最も疑うべき理由はどれですか。</p>
+        <ul class="options">
+          <li data-letter="A">顧客が笑顔だったのは社交辞令かもしれないから</li>
+          <li data-letter="B">自分の頭では明確でも、相手の頭で同じ絵が確定した保証はないから</li>
+          <li data-letter="C">議事録をまだ取っていないから</li>
+          <li data-letter="D">上司の承認をまだもらっていないから</li>
+        </ul>
+        <p class="answer-link"><a href="#a1-2">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q1-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">自分の説明が伝わらないと悩む同僚に助言します。呪いの観点から最も適切なのはどれですか。</p>
+        <ul class="options">
+          <li data-letter="A">説明の言葉をもっと増やして丁寧にするよう勧める</li>
+          <li data-letter="B">相手の気持ちになって想像するよう勧める</li>
+          <li data-letter="C">説明した内容を相手に一度描き直してもらい、ずれを見るよう勧める</li>
+          <li data-letter="D">専門用語を減らして平易にするよう勧める</li>
+        </ul>
+        <p class="answer-link"><a href="#a1-3">解答と解説を見る →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 第2章 聴く ===================== -->
+  <section class="chapter" id="c2">
+    <div class="chapter-head">
+      <div class="num">第2章</div>
+      <h1>聴く</h1>
+      <p class="subtitle">「聴いた気」の正体</p>
+    </div>
+    <p class="chapter-intro">聴くのは受け身の作業に見えて、実際はいちばん先に事故が起きる工程です。人は話の途中で答えを決め、残りを確認作業に使います。この章では、聴いた気になる仕組みと、それを外す聴き方を組み立てます。仮説を持って聴くと、白紙で聴くより速く深く届きます。</p>
+
+    <article class="lesson" id="c2l1">
+      <div class="lesson-head"><span class="lid">L2-1</span><h2>聴いた気バイアス</h2><span class="minutes">4分</span></div>
+      <p>相手が話している途中で「ああ、要はこういうことか」と腑に落ちた経験があるはずです。その瞬間、あなたは聴くのをやめています。残りの発言は、決めた答えの裏付け探しに変わります。</p>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">認知的閉鎖欲求（Kruglanski, 1989）</div>
+        <p class="text">人は曖昧な状態を嫌い、早く答えを確定したがります。この欲求が高いと、傾聴の途中で結論を固め、残りの発言を証拠集めに使うだけになります。これが聴いた気バイアスの正体です。</p>
+      </div>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>顧客が「最近アクセスが不安定で」と言った瞬間、頭が回線障害の切り分け手順に走る。相手はその後「特定の時間帯だけ」と言っているのに、もう聴いていない。実際はバッチ処理の輻輳が原因で、切り分けは空振りに終わる。</p>
+      </div>
+      <p>早く答えを出すこと自体は悪くありません。問題は、答えを出した瞬間に受信を止めてしまうことです。最後まで聴き切れば拾えた情報を、自分で捨てています。</p>
+      <div class="key-line"><div class="label">この1行</div><p>人は途中で答えを固め、残りを裏付け探しに使う。聴いた気はここで生まれる。</p></div>
+    </article>
+
+    <article class="lesson" id="c2l2">
+      <div class="lesson-head"><span class="lid">L2-2</span><h2>受信を全チャンネルにする</h2><span class="minutes">4分</span></div>
+      <p>聴くは言葉だけを受け取る作業ではありません。沈黙、言い淀み、語調の変化に、本音が乗ります。表面の言葉に飛びつくと、その下の情報を落とします。</p>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">アクティブ・リスニング（Carl Rogers, 1951）</div>
+        <p class="text">傾聴の核は、評価せず、共感し、一致した態度で聴くことです。Rogers はこれを共感・受容・一致の3条件として示しました。相手の言葉を評価する前に、まず受け取り切る姿勢です。</p>
+      </div>
+      <ul>
+        <li>反映: 相手の言葉をそのまま返し、受け取ったことを示す</li>
+        <li>明確化: わからない点を「それは◯◯という意味ですか」と確かめる</li>
+        <li>要約: ここまでの話を短くまとめ、認識のずれをその場で拾う</li>
+      </ul>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>報連相の1on1で、後輩が「一応、動いてはいます」と言う。この「一応」を流さず「一応というのは、どこか不安な箇所がありますか」と明確化する。ここで試験の抜けが出てくる。</p>
+      </div>
+      <p>行動の目安は一つです。自分が話す時間より、相手が話す時間を長くする。あなたが話している間、新しい情報は入ってきません。</p>
+      <div class="key-line"><div class="label">この1行</div><p>言葉だけでなく沈黙や言い淀みも受け取り、話すより聴く時間を長くする。</p></div>
+    </article>
+
+    <article class="lesson" id="c2l3">
+      <div class="lesson-head"><span class="lid">L2-3</span><h2>仮説を持って聴く</h2><span class="minutes">5分</span></div>
+      <p>「先入観なく白紙で聴くべきだ」とよく言われます。でも白紙で臨むと、相手の言葉を受け取っても情報として整理できず、結局は聴いた気で終わります。かといって仮説に執着すれば、それは誘導尋問になります。</p>
+      <p>答えは、仮説を持つかどうかではなく、執着の度合いを設計することです。正しそうな仮説を1本、それを裏切る反仮説を1本、両方を同時に持って臨みます。</p>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">SPIN Selling（Neil Rackham, 1988）</div>
+        <p class="text">3万5000件の商談分析から、成果を上げる質問は、問題が将来どう発展するかを問う示唆質問だと実証されました。この質問は、相手の問題が先でどうなるかを事前に仮説化していないと、その場では出てきません。</p>
+      </div>
+      <p>反仮説を持つ目的は、当てることではありません。どこが外れたかを取りに行くためです。外れが見つかった瞬間が、いちばん学びの多い瞬間になります。</p>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>定例前に「正仮説: 遅延の原因は回線帯域」「反仮説: 実はアプリ側のクエリ設計」の2本を用意する。聴きながら、どちらが崩れるかを見る。帯域の話が出ない時点で正仮説が揺らぎ、質問の狙いを切り替えられる。</p>
+      </div>
+      <div class="key-line"><div class="label">この1行</div><p>正仮説と反仮説を1本ずつ持ち、どこが外れたかを取りに行く聴き方をする。</p></div>
+    </article>
+
+    <article class="lesson" id="c2l4">
+      <div class="lesson-head"><span class="lid">L2-4</span><h2>会議前の3行メモ</h2><span class="minutes">4分</span></div>
+      <p>前レッスンの聴き方は、その場の集中力では回りません。会議中は情報収集と仮説検証と言語化を同時にやることになり、頭が持ちません。だから事前に外に出しておきます。</p>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">認知負荷の先行投資（Sweller, 1988）</div>
+        <p class="text">作業記憶が一度に扱える要素は7±2（Miller, 1956）が上限です。事前に仮説を構造化しておくと、会議中に使える余力が増えます。準備は手間を増やすのではなく、本番の負荷を減らす先行投資です。</p>
+      </div>
+      <ul>
+        <li>正仮説を1行: 相手の課題はおそらくこれ</li>
+        <li>反仮説を1行: 実はこちらかもしれない</li>
+        <li>負荷のピーク予測を1行: この場で最も頭が回らなくなる瞬間はどこか</li>
+      </ul>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>顧客定例の前、付箋に3行だけ書いて画面の端に貼る。「正: 更改の動機はEOL不安」「反: 実はコスト削減が本音」「負荷ピーク: 見積の根拠を突かれた瞬間」。この一枚で、当日の聴く余力が変わる。</p>
+      </div>
+      <p>会議が終わったら1行だけ足します。実際に外れた仮説はどれだったか。この追記が、次の準備の精度を上げます。</p>
+      <div class="key-line"><div class="label">この1行</div><p>会議前に正仮説・反仮説・負荷ピークの3行を書き、終了後に外れた仮説を1行足す。</p></div>
+    </article>
+
+    <div class="critique">
+      <h3>批判と反論</h3>
+      <div class="claim"><div class="tag">批判</div><p>仮説を持って聴けというが、仮説は確証バイアスの培養装置だ。強い仮説を持った人間は、相手の発言を仮説の裏付けとして処理する。準備に力を入れた営業ほど、外れた仮説を捨てられず「顧客がわかっていない」という解釈に逃げる。これはコンサルの「開始前から答えが決まっているプロジェクト」と同じ構造で、現場で実際に観察される。</p></div>
+      <div class="counter"><div class="tag">反論</div><p>問題は仮説の有無ではなく、執着度の設計にある。仮説なしで臨む人間は情報を受け取っても整理できず聴いた気で終わる。対策は、正仮説と同時に反仮説を必ず1本立て、外れの認識そのものを成果物にすること。「この仮説が外れたらどの発言に現れるか」を先に決めておけば、強い仮説が強い適応力を同時に生む。仮説保持と柔軟さは排他ではない。</p></div>
+    </div>
+
+    <div class="exercise">
+      <div class="tag">演習2</div>
+      <h3>3行メモを1本回す</h3>
+      <ol>
+        <li>今週の会議か商談を1つ選ぶ。</li>
+        <li>前日に正仮説・反仮説・負荷ピークを各1行書く。</li>
+        <li>終了後、実際に外れた仮説を1行追記する。</li>
+      </ol>
+      <p class="note">外れて構いません。外れの1行が学習信号です。30秒で足せます。</p>
+    </div>
+
+    <div class="quiz-section">
+      <h3>確認クイズ</h3>
+      <div class="quiz-item" id="q2-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">障害対応の定例で、顧客が症状を話している途中で原因の見当がつきました。この場面でまずどうしますか。</p>
+        <ul class="options">
+          <li data-letter="A">見当がついた原因の切り分け手順にすぐ着手する</li>
+          <li data-letter="B">見当は仮の1本として保留し、相手の話を最後まで聴き切る</li>
+          <li data-letter="C">自分の見立てを相手に伝えて合っているか確認する</li>
+          <li data-letter="D">念のため別の原因も口に出して候補を広げる</li>
+        </ul>
+        <p class="answer-link"><a href="#a2-1">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q2-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">重要な顧客ヒアリングを明日に控えています。準備として最も効くのはどれですか。</p>
+        <ul class="options">
+          <li data-letter="A">白紙の気持ちで臨めるよう、あえて何も準備しない</li>
+          <li data-letter="B">想定される課題を漏れなく網羅したリストを作り込む</li>
+          <li data-letter="C">正仮説1行と、それを裏切る反仮説1行を用意する</li>
+          <li data-letter="D">こちらの提案内容を先に固めて持っていく</li>
+        </ul>
+        <p class="answer-link"><a href="#a2-2">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q2-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">後輩が進捗報告で「一応、動いてはいます」と言いました。聴く工程として最も適切な次の一手はどれですか。</p>
+        <ul class="options">
+          <li data-letter="A">「よかった、では次のタスクに進もう」と受ける</li>
+          <li data-letter="B">「一応というのは、不安な箇所がありますか」と明確化する</li>
+          <li data-letter="C">「動いているなら問題ないね」と要約して締める</li>
+          <li data-letter="D">「ちゃんと試験した?」と詰める</li>
+        </ul>
+        <p class="answer-link"><a href="#a2-3">解答と解説を見る →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 第3章 整える ===================== -->
+  <section class="chapter" id="c3">
+    <div class="chapter-head">
+      <div class="num">第3章</div>
+      <h1>整える</h1>
+      <p class="subtitle">頭の中を、机の上に</p>
+    </div>
+    <p class="chapter-intro">聴いて得た話は、言葉のままでは食い違いが見えません。この章では、要素を箱、関係を線にして紙の上に出します。上手な絵は要りません。狙いは、完成した図を見せることではなく、相手と一緒に書き換えることです。図解が精密になるほど、押しつけの力も強くなるという逆説をここで扱います。</p>
+
+    <article class="lesson" id="c3l1">
+      <div class="lesson-head"><span class="lid">L3-1</span><h2>言葉のままでは齟齬が見えない</h2><span class="minutes">4分</span></div>
+      <p>会話で合意した気になっても、言葉は解釈の幅を持ちます。「連携する」「柔軟に」「なるべく早く」は、双方が別の絵を描いたまま通り過ぎます。言葉の上では一致していても、頭の中はずれています。</p>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">問題空間理論（Newell &amp; Simon, 1972）</div>
+        <p class="text">問題解決の質は、問題をどう表現できているかに依存します。問題を外に正しく表現できなければ、解き方の探索すら始まりません。図解はこの表現を外に出す操作そのものです。</p>
+      </div>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>顧客が「基幹システムと連携したい」と言う。頭の中の「連携」はAPI連携かもしれず、日次バッチかもしれず、画面リンクだけかもしれない。言葉で頷き合っている間は、この3つの差が見えないまま設計に進んでしまう。</p>
+      </div>
+      <p>表現できない問題は解けません。だから、まず相手の話を目に見える形に置き換えます。図にした瞬間、どこがぼやけているかが浮きます。</p>
+      <div class="key-line"><div class="label">この1行</div><p>言葉は解釈の幅を持つ。図にして初めて、どこがずれているかが見える。</p></div>
+    </article>
+
+    <article class="lesson" id="c3l2">
+      <div class="lesson-head"><span class="lid">L3-2</span><h2>線画で描く</h2><span class="minutes">4分</span></div>
+      <p>整える道具は、絵の才能ではありません。要素を箱で書き、関係を線でつなぐ。それだけです。A4とペンがあれば5分で足ります。</p>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">デュアルコーディング理論（Allan Paivio, 1971）</div>
+        <p class="text">情報を言語と視覚の両方で処理すると、記憶と理解が強まります。口頭で聴いた話を図に変えることは、言語チャンネルしか使っていない状態に視覚チャンネルを足す行為です。提案書が言葉だけで届かないのも、視覚が使われていないからです。</p>
+      </div>
+      <ul>
+        <li>要素は箱にする: 登場する人・システム・工程を四角で囲む</li>
+        <li>関係は線にする: 箱と箱を線でつなぎ、向きと種類を一言添える</li>
+        <li>曖昧な箇所に印を置く: はっきりしない線には「?」を打つ</li>
+      </ul>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>打ち合わせの話を聴きながら、その場で「顧客DB」「連携基盤」「新システム」の3箱を書き、間を線でつなぐ。線に「日次? リアルタイム?」と書いて、更新頻度が未確定であることを見える化する。</p>
+      </div>
+      <p>きれいに描こうとしないでください。目的は美しさではなく、ずれを可視化することです。歪んだ手書きの箱で十分に機能します。</p>
+      <div class="key-line"><div class="label">この1行</div><p>要素は箱、関係は線。A4とペンで5分。きれいさより、ずれの可視化を狙う。</p></div>
+    </article>
+
+    <article class="lesson" id="c3l3">
+      <div class="lesson-head"><span class="lid">L3-3</span><h2>完成図は押しつけになる</h2><span class="minutes">4分</span></div>
+      <p>図解には落とし穴があります。精度が上がるほど、相手に解釈を押しつける力も上がります。あなたが持ち込んだ完成図は、相手の頭の中ではなく、あなたの頭の中の絵です。</p>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">図解の逆説（原典の批判②）</div>
+        <p class="text">営業が「ヒアリングをまとめました」と完成図を持参すると、それは顧客の問題空間ではなく提案者の考えの提示になります。顧客が「なんか違うけど、まあいいか」と受け入れた瞬間、認識がずれたまま提案に進みます。図が精密なほど、この押しつけの力は強まります。</p>
+      </div>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>構成図をきれいに清書して定例に持参する。顧客はその完成度に気圧されて「これでお願いします」と言う。だが本当は運用フローが違っていて、稼働後に「そういうつもりじゃなかった」となる。清書したことが、かえって指摘を封じてしまった。</p>
+      </div>
+      <p>だから、図は完成させて見せるものではありません。相手が手を入れられる余白を残した、書きかけの状態で出します。次のレッスンで、その渡し方を組み立てます。</p>
+      <div class="key-line"><div class="label">この1行</div><p>図が精密なほど押しつけが強まる。完成図は指摘を封じ、ずれを隠す。</p></div>
+    </article>
+
+    <article class="lesson" id="c3l4">
+      <div class="lesson-head"><span class="lid">L3-4</span><h2>赤入れ台紙と、描く手を渡す</h2><span class="minutes">4分</span></div>
+      <p>解は、図解の手を相手に渡すことです。自分の仮説図を完成品としてではなく、一緒に書き換える台紙として出します。相手が線を引き直した瞬間、それは相手の問題の絵に変わります。</p>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">オーナーシップの逆転（原典の反論②）</div>
+        <p class="text">「今の状況を描いてみてもらえますか」とファシリテートすると、相手は自分の問題空間を外に出します。あなたは聴きながら補う立場に回ります。自分で描いた図から導かれた提案は、売られた提案ではなく、自分の課題への答えとして受け取られます。</p>
+      </div>
+      <p>速さは事前の仮説図で確保します。深さは席上の共同修正で担保します。聴き終えてから整えるのでは遅い。整えながら聴く形に組み替えます。</p>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>定例で自分の仮説図をあえて薄く鉛筆で描いて出し、「ここ、実際どうなってます?」とペンを相手に渡す。相手が矢印を書き足し、1つの箱を消す。この修正で、こちらの最大の思い込みが1つ崩れ、設計の手戻りが1本消える。</p>
+      </div>
+      <div class="key-line"><div class="label">この1行</div><p>仮説図は台紙として出し、描く手を相手に渡す。速さは準備、深さは共同修正で。</p></div>
+    </article>
+
+    <div class="critique">
+      <h3>批判と反論</h3>
+      <div class="claim"><div class="tag">批判</div><p>丁寧に聴いて図解を作り込む直列プロセスは、時間がかかりすぎる。競合が提案要請の翌日にカタログ提案を出してくる環境では、こちらがヒアリングを重ねて図を練っている間に、意思決定者はもう競合に傾いている。正しい提案が速い提案に負けるなら、この方法は「正しいが負ける」やり方になる。顧客の購買の時間軸を無視した理想論ではないか。</p></div>
+      <div class="counter"><div class="tag">反論</div><p>逐次処理を前提にするのが誤解の元だ。速い相手は、初回の前に仮説図を作り、その場で相手と赤ペンで直す。ゼロから聴く非効率を避けつつ、図を押しつけではなく一緒に書き換える台紙にする。速さは準備の質で確保し、深さは共同修正で担保する。聴き終えてから整えるのをやめ、整えながら聴けば、速さと深さは両立する。</p></div>
+    </div>
+
+    <div class="exercise">
+      <div class="tag">演習3</div>
+      <h3>仮説図を席上で赤入れする</h3>
+      <ol>
+        <li>次の打ち合わせ前に、相手の課題構造をA4に5分で仮説図解する。</li>
+        <li>席上でペンを相手に渡し、一緒に赤入れする。</li>
+        <li>終了後、最も外れていた箱か線を1つ特定する。</li>
+      </ol>
+      <p class="note">きれいに描かないこと。外れた1ノードの特定が成果です。</p>
+    </div>
+
+    <div class="quiz-section">
+      <h3>確認クイズ</h3>
+      <div class="quiz-item" id="q3-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">顧客が「基幹システムと連携したい」と言い、あなたは頷いて設計に入ろうとしています。整える工程として最も適切な一手はどれですか。</p>
+        <ul class="options">
+          <li data-letter="A">連携方式を自分の経験から決めて設計に着手する</li>
+          <li data-letter="B">その場で3箱を描き、連携の向きと頻度を線にして未確定点に印を置く</li>
+          <li data-letter="C">「連携ですね、承知しました」と要約して次の議題に移る</li>
+          <li data-letter="D">後で正式な構成図を清書して次回持参する</li>
+        </ul>
+        <p class="answer-link"><a href="#a3-1">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q3-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">ヒアリング結果をきれいな構成図に清書して定例に持参し、顧客が「これでお願いします」と即答しました。この状況で最も警戒すべきことはどれですか。</p>
+        <ul class="options">
+          <li data-letter="A">図の完成度が高く、顧客が指摘しづらくなってずれが隠れた可能性</li>
+          <li data-letter="B">清書に時間をかけすぎてコストが膨らんだこと</li>
+          <li data-letter="C">顧客が即答したので合意形成が早すぎること</li>
+          <li data-letter="D">図に自社ロゴを入れ忘れたこと</li>
+        </ul>
+        <p class="answer-link"><a href="#a3-2">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q3-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">自分の課題仮説図を打ち合わせで使うとき、押しつけを避ける最も有効な出し方はどれですか。</p>
+        <ul class="options">
+          <li data-letter="A">完成度を高めて説得力を最大化してから見せる</li>
+          <li data-letter="B">薄い書きかけの状態で出し、ペンを相手に渡して直してもらう</li>
+          <li data-letter="C">図は見せず、口頭で丁寧に説明する</li>
+          <li data-letter="D">複数案を用意して相手に選ばせる</li>
+        </ul>
+        <p class="answer-link"><a href="#a3-3">解答と解説を見る →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 第4章 伝える ===================== -->
+  <section class="chapter" id="c4">
+    <div class="chapter-head">
+      <div class="num">第4章</div>
+      <h1>伝える</h1>
+      <p class="subtitle">文書は「行動設計」である</p>
+    </div>
+    <p class="chapter-intro">正確な文書と、読んだ人が動ける文書は別物です。この章では、文書の品質を網羅性や正確さから、読んだ後の行動達成率へ置き換えます。冒頭の2行、FABの3層、理由の明記。どれも読み手を動かすための設計です。使われない原因が組織文化にある、という反論もここで正面から扱います。</p>
+
+    <article class="lesson" id="c4l1">
+      <div class="lesson-head"><span class="lid">L4-1</span><h2>正確な文書≠動ける文書</h2><span class="minutes">4分</span></div>
+      <p>きれいに整った手順書を書いた。項目に漏れはなく、数値も正確。それでも構築担当がミスをする。文書が正しいことと、読んだ人が正しく動けることは、別の問題です。</p>
+      <p>品質の定義を変えます。網羅性や正確さではなく、読んだ後に読者が正しく動けたかで測ります。フォーマットの完成度は、真の目標ではありません。</p>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>パラメータシートは全項目が埋まっていて誤りもない。だが構築担当は、なぜその値なのかを知らないまま作業し、環境差を吸収できずに1台だけ設定を外す。文書は正確だったが、担当者を正しく動かせなかった。</p>
+      </div>
+      <p>同じ問題が設計書、手順書、報告書、顧客説明資料のすべてにあります。読み手が動けたかを基準にすると、書くべき中身が変わります。</p>
+      <div class="key-line"><div class="label">この1行</div><p>文書の品質は、網羅性や正確さでなく、読後の行動達成率で測る。</p></div>
+    </article>
+
+    <article class="lesson" id="c4l2">
+      <div class="lesson-head"><span class="lid">L4-2</span><h2>冒頭の2行</h2><span class="minutes">4分</span></div>
+      <p>文書の頭に2行だけ足します。想定読者は誰か。読んだ後にしてほしいことは何か。この2行が、文書を情報の集まりから行動のきっかけに変えます。</p>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">行動のプロンプト（BJ Fogg, 2019）</div>
+        <p class="text">人が行動するには、動機・能力・きっかけの3つが要ります。文書は「何をすべきかを示すきっかけ」として設計すると、行動率が上がります。情報を積むのではなく、きっかけを設計するという捉え方に変わります。</p>
+      </div>
+      <ul>
+        <li>1行目: 想定読者はこの文書を誰に向けているか</li>
+        <li>2行目: 読み終えた読者に、次に何をしてほしいか</li>
+      </ul>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>手順書の冒頭に「想定読者: 現地作業の構築担当」「読後の行動: この手順どおり設定し、試験項目を上から実施」と2行置く。書き手が読者を1人に絞る効果もあり、以降の記述の粒度が自然にそろう。</p>
+      </div>
+      <p>この2行は読者のためだけではありません。書くあなた自身が、誰に何をさせたいかを先に決めることになります。曖昧なまま書き始める事故を防ぎます。</p>
+      <div class="key-line"><div class="label">この1行</div><p>文書の冒頭に「想定読者」と「読後の期待行動」を1行ずつ置く。</p></div>
+    </article>
+
+    <article class="lesson" id="c4l3">
+      <div class="lesson-head"><span class="lid">L4-3</span><h2>FABの3層</h2><span class="minutes">5分</span></div>
+      <p>仕様をそのまま並べても相手は動きません。仕様は書き手の言語であって、読み手の関心ではないからです。仕様から相手の価値まで、3層で橋を架けます。</p>
+      <ul>
+        <li>Feature（仕様）: 何であるか。例、冗長構成でVRRPを組む</li>
+        <li>Advantage（比較優位）: だから何が良いか。例、片系故障でも通信が切れない</li>
+        <li>Benefit（相手の価値）: 相手にとって何が嬉しいか。例、夜間の障害でも顧客業務が止まらず、呼び出しが減る</li>
+      </ul>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">物語による同期（Uri Hasson, 2010）</div>
+        <p class="text">物語の構造を持つ説明は、聞き手の脳が話し手の脳と同期する現象が確認されています。FABのBenefit層は論理より感情的な共鳴を起こしやすく、意思決定を後押しします。仕様の羅列にこの効果はありません。</p>
+      </div>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>更改提案で「機器をEOL品から最新世代へ」（Feature）だけを語ると、顧客はコスト増としか受け取らない。「サポート切れの故障リスクが消え」（Advantage）「深夜の緊急対応と信頼失墜を避けられる」（Benefit）まで繋いで、初めて更改の動機に届く。</p>
+      </div>
+      <div class="key-line"><div class="label">この1行</div><p>仕様（F）→比較優位（A）→相手の価値（B）の3層で、仕様と関心の間に橋を架ける。</p></div>
+    </article>
+
+    <article class="lesson" id="c4l4">
+      <div class="lesson-head"><span class="lid">L4-4</span><h2>Whyを書く</h2><span class="minutes">4分</span></div>
+      <p>手順に「なぜそうするのか」を書き添えます。理由のない手順は、意味のわからないまま実行される呪文になります。呪文は、状況が少し変わると簡単に破綻します。</p>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">エラボレーション尋問（Woloshyn et al., 1992）</div>
+        <p class="text">「なぜそうするのか」の理由を文中に明記すると、手順の暗記率と現場での応用率が上がるという知見です。理由を省くと、担当者は手順を意味のない儀式として実行し、想定外の場面で対応できなくなります。</p>
+      </div>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>手順に「投入前に config を退避」とだけ書くと、急ぐ現場では飛ばされる。「投入前に config を退避（切り戻し時にこの断面が唯一の復旧点になるため）」と理由を添えると、その一手間の重みが伝わり、飛ばされにくくなる。</p>
+      </div>
+      <p>理由は長く書く必要はありません。かっこ書き一行で足ります。手順の隣に理由があると、読み手は自分で判断できるようになります。</p>
+      <div class="key-line"><div class="label">この1行</div><p>手順に理由を一行添える。理由なき手順は呪文化し、状況が変わると壊れる。</p></div>
+    </article>
+
+    <div class="critique">
+      <h3>批判と反論</h3>
+      <div class="claim"><div class="tag">批判</div><p>設計が美しい文書と、現場で使われる文書は別問題で、冒頭2行もFABも先行指標もその差を埋めない。使われない原因の多くは設計品質ではなく組織文化だ。「マニュアル通りにやると暗黙ルール違反でベテランに怒られる」「参照すること自体がデキない証明になる」環境では、どれだけ精巧に設計しても棚で埃をかぶる。設計で解こうとするのは、心理的安全性や権力構造という本質を飛ばした技術屋の過信ではないか。</p></div>
+      <div class="counter"><div class="tag">反論</div><p>文化の壁を設計で完全には解けない。その指摘は正しい。だが定着プロセスそのものを設計に含めれば、壁は下げられる。初回に現場リーダーと一緒に文書を開く時間を作り権力者を巻き込む。更新の主体を現場に委ね自分事にする。例外や暗黙知は欄外に書く運用を許す。完璧な死んだ文書より、不完全でも更新され続ける生きた文書の方が使われる。</p></div>
+    </div>
+
+    <div class="exercise">
+      <div class="tag">演習4</div>
+      <h3>自分の文書に2行とFABを入れる</h3>
+      <ol>
+        <li>直近に自分が書いた文書を1本開く。</li>
+        <li>冒頭に「想定読者」と「読後の期待行動」を1行ずつ足す。</li>
+        <li>主要な1主張を、Feature→Advantage→Benefitの3層に書き換える。</li>
+      </ol>
+      <p class="note">全文を直さないこと。冒頭2行と、1主張のFAB変換だけで足ります。</p>
+    </div>
+
+    <div class="quiz-section">
+      <h3>確認クイズ</h3>
+      <div class="quiz-item" id="q4-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">全項目が正確に埋まったパラメータシートを渡したのに、構築担当が1台だけ設定を外しました。伝える工程の観点で、まず見直すべきはどこですか。</p>
+        <ul class="options">
+          <li data-letter="A">担当者の注意力が足りないので再教育する</li>
+          <li data-letter="B">各値の理由と、環境差をどう吸収するかが書かれているかを見直す</li>
+          <li data-letter="C">シートの項目をさらに増やして網羅性を上げる</li>
+          <li data-letter="D">ダブルチェック体制を追加する</li>
+        </ul>
+        <p class="answer-link"><a href="#a4-1">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q4-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">機器更改を顧客に提案します。決裁者に最も響く伝え方はどれですか。</p>
+        <ul class="options">
+          <li data-letter="A">現行機がEOLで最新世代へ交換する、と仕様を正確に説明する</li>
+          <li data-letter="B">サポート切れで故障時に復旧できない、と技術的リスクだけ強調する</li>
+          <li data-letter="C">深夜障害での緊急対応と信頼失墜を避けられる、と相手の価値まで繋ぐ</li>
+          <li data-letter="D">他社も更改しているという横並びの事例を並べる</li>
+        </ul>
+        <p class="answer-link"><a href="#a4-2">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q4-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">急ぎの現場で作業手順が飛ばされがちです。手順書の書き方として最も効くのはどれですか。</p>
+        <ul class="options">
+          <li data-letter="A">重要な手順を太字と赤色で目立たせる</li>
+          <li data-letter="B">各手順の脇に、なぜそれが必要かを一行で添える</li>
+          <li data-letter="C">手順を細かく分割して番号を増やす</li>
+          <li data-letter="D">冒頭に「手順を飛ばさないこと」と注意書きを置く</li>
+        </ul>
+        <p class="answer-link"><a href="#a4-3">解答と解説を見る →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 第5章 回す ===================== -->
+  <section class="chapter" id="c5">
+    <div class="chapter-head">
+      <div class="num">第5章</div>
+      <h1>回す</h1>
+      <p class="subtitle">研修を現場で死なせない</p>
+    </div>
+    <p class="chapter-intro">研修は受けた瞬間から薄れていきます。現場で回す仕掛けがなければ、聴く・整える・伝えるも1週間で消えます。この章では、予想を先に置く30秒の振り返りで学習を閉じます。振り返る余裕なんてない、という反論も扱います。要るのは時間ではなく、事前の予想です。</p>
+
+    <article class="lesson" id="c5l1">
+      <div class="lesson-head"><span class="lid">L5-1</span><h2>予想がなければ学べない</h2><span class="minutes">4分</span></div>
+      <p>振り返りをしても学びが薄いことがあります。原因は、予想を置かずに振り返るからです。予想がなければ、振り返りは都合のいい物語の作り直しになります。</p>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">報酬予測誤差（Schultz ら, 1997）</div>
+        <p class="text">脳は予測を立て、現実とのずれを学習信号として使います。予測がなければ、ずれが定義できず、振り返りから引き出せる学習量はほぼゼロになります。先に予想を明示することが効くのは、これが理由です。</p>
+      </div>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">確証バイアス（Wason の2-4-6課題, 1960）</div>
+        <p class="text">人は自分の考えを反証する情報より、確証する情報を集めてしまいます。予想を置かない振り返りは、この偏りに丸ごと食われ、「最初からこう思っていた」という後付けの物語になります。</p>
+      </div>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>リリース後に「うまくいった」と振り返る。だが着手前に何も予想していないので、何が想定通りで何が想定外だったか区別できない。結局「まあ問題なかった」で終わり、次に活きる学びが1つも残らない。</p>
+      </div>
+      <div class="key-line"><div class="label">この1行</div><p>予想を置かない振り返りは、確証バイアスに食われた物語の作り直しになる。</p></div>
+    </article>
+
+    <article class="lesson" id="c5l2">
+      <div class="lesson-head"><span class="lid">L5-2</span><h2>30秒AAR</h2><span class="minutes">4分</span></div>
+      <p>振り返りに長い内省は要りません。米軍由来のAARを最小版にして、タスクの終わりに3行だけ書きます。何を予想したか、実際どうだったか、次どうするか。各1行です。</p>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">経験学習の最小サイクル（David Kolb, 1984）</div>
+        <p class="text">学習は、具体的経験・省察・概念化・実験の循環で起きます。これを長い反省会でなく、タスク単位の30秒で1周ずつ閉じます。狙うのは深い内省ではなく、習慣として回し続けることです。</p>
+      </div>
+      <ul>
+        <li>①予想: 着手前に何が起きると思っていたか</li>
+        <li>②実際: 実際にどうだったか、予想とどこがずれたか</li>
+        <li>③次: 次に同じ場面で何を変えるか</li>
+      </ul>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>設定変更の着手前に「30分で終わり、指摘は体裁系が中心」と1行予想する。実際は権限設計で1時間かかった。「次は権限まわりを見積もりに含める」と1行。この3行で、見積もりの癖が1つ矯正される。</p>
+      </div>
+      <p>長さで学ぶのではありません。事前に予想を置いたかどうかで学びます。3行でも、予想さえあれば学習信号は生まれます。</p>
+      <div class="key-line"><div class="label">この1行</div><p>予想・実際・次を各1行。30秒で経験学習を1周閉じ、習慣として回す。</p></div>
+    </article>
+
+    <article class="lesson" id="c5l3">
+      <div class="lesson-head"><span class="lid">L5-3</span><h2>ブレーキの使いどころ</h2><span class="minutes">4分</span></div>
+      <p>何でも反証し、全件を疑うと、動けなくなります。分析麻痺です。批判の重い砲弾は、撃つ場所を選びます。全部に均等に配るのは間違いです。</p>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">決定の可逆性で出し分ける（Type 1 / Type 2）</div>
+        <p class="text">元に戻せる決定（Type 2）は、仮説思考で即断・即実験し、振り返りで回収します。元に戻せない・高コストな決定（Type 1）にだけ、批判を集中投下します。9割は速さを保ち、本当に効く1割でブレーキを踏みます。</p>
+      </div>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">認知の負荷計画（PFC は有限資源）</div>
+        <p class="text">論理的に考える作業は前頭前皮質を大量に消費します。慢性的なストレス下では推論そのものが劣化します。負荷の高い構造化は、頭が最も働く午前などの元気な時間帯に置きます。疲れた時間に重い思考を積まないのも設計です。</p>
+      </div>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>設定値の微調整（戻せるType 2）は迷わず試して結果で判断する。切り戻し不能な本番の構成変更（Type 1）にだけ、事前に失敗の理由を挙げる時間を取る。この出し分けで、慎重さと速さが両立する。</p>
+      </div>
+      <div class="key-line"><div class="label">この1行</div><p>戻せる決定は即実験、戻せない決定にだけ批判を集中。重い思考は元気な時間に置く。</p></div>
+    </article>
+
+    <div class="critique">
+      <h3>批判と反論</h3>
+      <div class="claim"><div class="tag">批判</div><p>予想を置いて振り返れというが、それは振り返る余裕がある人の理想論だ。多忙な現場で最初に削られるのが振り返りで、仮説から行動までは回っても、振り返りは「やった気」で省かれる。結果、ループは検証されない誤った仮説を高速で量産する、やりっぱなしの空回りに劣化する。むしろ無策より危険になりうる。</p></div>
+      <div class="counter"><div class="tag">反論</div><p>リフレクションに長い内省時間が要る、という前提こそが誤りだ。要るのは時間ではなく、事前の予想である。解は、ループの粒度を小さくし、振り返りを30秒の3行に圧縮すること。着手前に予想を1行置いておけば、完了後の30秒で学習信号が生まれる。時間がないから振り返れないのではなく、予想を置いていないから学べない。</p></div>
+    </div>
+
+    <div class="exercise">
+      <div class="tag">演習5</div>
+      <h3>今日のタスクで30秒AARを1周する</h3>
+      <ol>
+        <li>今日のタスクを1つ選ぶ。</li>
+        <li>着手前に、予想を1行書く（所要時間や躓きそうな箇所）。</li>
+        <li>完了後に、予想と実際のずれを1行書く。</li>
+      </ol>
+      <p class="note">予想が外れて構いません。外れの1行が、次に効く学習信号です。</p>
+    </div>
+
+    <div class="quiz-section">
+      <h3>確認クイズ</h3>
+      <div class="quiz-item" id="q5-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">設定変更が無事に終わり、「うまくいった」と感じています。学習を残すために最も有効なのはどれですか。</p>
+        <ul class="options">
+          <li data-letter="A">着手前に置いた予想と、実際のずれを1行で書き出す</li>
+          <li data-letter="B">成功した手順を詳細な作業ログとして清書する</li>
+          <li data-letter="C">問題なく終わったので次のタスクにすぐ移る</li>
+          <li data-letter="D">うまくいった要因をチームに共有する</li>
+        </ul>
+        <p class="answer-link"><a href="#a5-1">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q5-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">着手前に予想を書く習慣がなく、振り返っても学びが薄いと感じています。改善の一手として最も効くのはどれですか。</p>
+        <ul class="options">
+          <li data-letter="A">振り返りの時間を30分確保して深く内省する</li>
+          <li data-letter="B">タスク着手前に予想を1行だけ置くようにする</li>
+          <li data-letter="C">うまくいった事例を集めて成功パターンを作る</li>
+          <li data-letter="D">振り返りシートの項目を増やして網羅的にする</li>
+        </ul>
+        <p class="answer-link"><a href="#a5-2">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q5-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">本番の構成変更（切り戻し困難）と、設定値の微調整（すぐ戻せる）の両方を今日やります。批判的思考の配分として最も適切なのはどれですか。</p>
+        <ul class="options">
+          <li data-letter="A">両方に同じだけ時間をかけ、全項目を慎重に検証する</li>
+          <li data-letter="B">戻せる微調整は即試し、戻せない構成変更にだけ事前の失敗想定を集中する</li>
+          <li data-letter="C">急ぐので両方とも勢いで進め、問題が出たら対処する</li>
+          <li data-letter="D">戻せる微調整の方を先に完璧に固めてから本番に進む</li>
+        </ul>
+        <p class="answer-link"><a href="#a5-3">解答と解説を見る →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 巻末付録 ===================== -->
+  <section class="appendix" id="appendix">
+    <div class="appendix-head">
+      <div class="num">巻末付録</div>
+      <h1>確認クイズ 解答と解説</h1>
+      <p class="subtitle" style="margin-top:8px; font-size:15px; color:var(--ink-sub);">全5章15問。本文中の設問番号と対応しています。</p>
+    </div>
+
+    <div class="appendix-chapter">
+      <h2>第1章 呪い</h2>
+      <div class="answer-item" id="a1-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">レビューで自分の設計書を後輩が誤読していた。「読めばわかるはずなのに」と感じる。この場面でまずどうしますか。</p>
+        <span class="correct">正解 A — 誤読した箇所の前提を、自分がどこで省いたかを探す</span>
+        <p class="explain">誤読は後輩の能力ではなく、書き手が省いた前提から起きます。まず自分が何を「言わなくてもわかる」と思って省いたかを特定するのが最短です。指導や丁寧な書き直しは、あなたが呪われたまま説明を増やすだけで、抜けている前提には届きません。</p>
+        <a class="back-to-top" href="#q1-1">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a1-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">顧客定例の直後、あなたは「合意できた」と感じています。この確信を最も疑うべき理由はどれですか。</p>
+        <span class="correct">正解 B — 自分の頭では明確でも、相手の頭で同じ絵が確定した保証はないから</span>
+        <p class="explain">知識の呪いは「自分に見えているものは相手にも見えている」と自動で錯覚させます。合意の感覚は、あなたの頭の中の明確さから来ているだけかもしれません。議事録や承認は手続きの話で、認識が本当にそろったかという核心には触れていません。</p>
+        <a class="back-to-top" href="#q1-2">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a1-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">自分の説明が伝わらないと悩む同僚に助言します。呪いの観点から最も適切なのはどれですか。</p>
+        <span class="correct">正解 C — 説明した内容を相手に一度描き直してもらい、ずれを見るよう勧める</span>
+        <p class="explain">丁寧さも想像も、説明する本人が呪われている限り抜けた前提には届きません。相手に描き直してもらえば、想定のずれがその場で外に出ます。用語の平易化は有効な場面もありますが、前提の受け渡し漏れという本丸には触れません。</p>
+        <a class="back-to-top" href="#q1-3">本文の設問に戻る ↑</a>
+      </div>
+    </div>
+
+    <div class="appendix-chapter">
+      <h2>第2章 聴く</h2>
+      <div class="answer-item" id="a2-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">障害対応の定例で、顧客が症状を話している途中で原因の見当がつきました。この場面でまずどうしますか。</p>
+        <span class="correct">正解 B — 見当は仮の1本として保留し、相手の話を最後まで聴き切る</span>
+        <p class="explain">途中で答えを固めると、残りの発言が裏付け探しに変わり、聴いた気で終わります。見当は仮のまま置き、最後まで受信を続けるのが正解です。すぐ着手や早い確認は受信を止めてしまい、崩れる仮説を拾えません。候補を広げるのも、聴くより自分が話す方向で、順序が逆です。</p>
+        <a class="back-to-top" href="#q2-1">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a2-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">重要な顧客ヒアリングを明日に控えています。準備として最も効くのはどれですか。</p>
+        <span class="correct">正解 C — 正仮説1行と、それを裏切る反仮説1行を用意する</span>
+        <p class="explain">白紙は情報を整理できず聴いた気で終わり、網羅リストは会議中に使い切れず本番の余力を奪います。正仮説と反仮説を1本ずつ持つと、どこが外れたかを取りに行けます。提案を先に固めるのは、聴く前に答えを決める確証バイアスそのものです。</p>
+        <a class="back-to-top" href="#q2-2">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a2-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">後輩が進捗報告で「一応、動いてはいます」と言いました。聴く工程として最も適切な次の一手はどれですか。</p>
+        <span class="correct">正解 B — 「一応というのは、不安な箇所がありますか」と明確化する</span>
+        <p class="explain">「一応」という言い淀みには、本人がまだ言語化していない不安が乗っています。明確化で開くと、試験の抜けが出てきます。すぐ次に進むのはその情報を捨てる行為、締めるのは早すぎる要約、詰めるのは相手を防御に回らせて本音を閉じさせます。</p>
+        <a class="back-to-top" href="#q2-3">本文の設問に戻る ↑</a>
+      </div>
+    </div>
+
+    <div class="appendix-chapter">
+      <h2>第3章 整える</h2>
+      <div class="answer-item" id="a3-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">顧客が「基幹システムと連携したい」と言い、あなたは頷いて設計に入ろうとしています。整える工程として最も適切な一手はどれですか。</p>
+        <span class="correct">正解 B — その場で3箱を描き、連携の向きと頻度を線にして未確定点に印を置く</span>
+        <p class="explain">「連携」は複数の解釈を含み、言葉で頷き合う限りずれは見えません。その場で図にすると、方式や頻度の未確定点が浮きます。経験で決めるのは思い込みの固定化、要約だけでは幅が残ったまま、清書した完成図は次回に押しつけとして働きます。</p>
+        <a class="back-to-top" href="#q3-1">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a3-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">ヒアリング結果をきれいな構成図に清書して定例に持参し、顧客が「これでお願いします」と即答しました。この状況で最も警戒すべきことはどれですか。</p>
+        <span class="correct">正解 A — 図の完成度が高く、顧客が指摘しづらくなってずれが隠れた可能性</span>
+        <p class="explain">完成図は精度が上がるほど押しつけの力が増し、顧客の「なんか違うけど、まあいいか」を誘発します。即答は合意ではなく、指摘を封じられた沈黙かもしれません。コストやロゴは本質ではなく、稼働後の手戻りという実害を見落とします。</p>
+        <a class="back-to-top" href="#q3-2">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a3-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">自分の課題仮説図を打ち合わせで使うとき、押しつけを避ける最も有効な出し方はどれですか。</p>
+        <span class="correct">正解 B — 薄い書きかけの状態で出し、ペンを相手に渡して直してもらう</span>
+        <p class="explain">書きかけの台紙を相手に赤入れしてもらうと、図が相手の問題の絵に変わり、提案へのオーナーシップが相手側に生まれます。完成度を上げるのは押しつけを強め、口頭に戻すのは図の利点を捨て、複数案を選ばせるのは相手の問題空間を外に出す共同修正にはなりません。</p>
+        <a class="back-to-top" href="#q3-3">本文の設問に戻る ↑</a>
+      </div>
+    </div>
+
+    <div class="appendix-chapter">
+      <h2>第4章 伝える</h2>
+      <div class="answer-item" id="a4-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">全項目が正確に埋まったパラメータシートを渡したのに、構築担当が1台だけ設定を外しました。伝える工程の観点で、まず見直すべきはどこですか。</p>
+        <span class="correct">正解 B — 各値の理由と、環境差をどう吸収するかが書かれているかを見直す</span>
+        <p class="explain">正確なだけの文書は、担当者を正しく動かせません。なぜその値かという理由が抜けていると、環境差の前で判断できず事故ります。再教育やダブルチェックは対症療法で、項目を増やすのは呪文を長くするだけです。読後の行動達成率を上げる方向が本筋です。</p>
+        <a class="back-to-top" href="#q4-1">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a4-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">機器更改を顧客に提案します。決裁者に最も響く伝え方はどれですか。</p>
+        <span class="correct">正解 C — 深夜障害での緊急対応と信頼失墜を避けられる、と相手の価値まで繋ぐ</span>
+        <p class="explain">仕様（Feature）だけでは決裁者にはコスト増にしか見えません。技術リスク（Advantage）で止めても、自分ごとの価値に届きません。相手にとって何が嬉しいか（Benefit）まで繋いで初めて意思決定を後押しできます。横並び事例は、相手固有の価値を語らない代替にはなりません。</p>
+        <a class="back-to-top" href="#q4-2">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a4-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">急ぎの現場で作業手順が飛ばされがちです。手順書の書き方として最も効くのはどれですか。</p>
+        <span class="correct">正解 B — 各手順の脇に、なぜそれが必要かを一行で添える</span>
+        <p class="explain">理由のない手順は呪文になり、急ぐ現場で真っ先に飛ばされます。なぜ必要かを一行添えると、その一手間の重みが伝わり、飛ばされにくくなります。装飾や注意書きは意味を伝えず、分割は手数を増やすだけで、飛ばす動機には届きません。</p>
+        <a class="back-to-top" href="#q4-3">本文の設問に戻る ↑</a>
+      </div>
+    </div>
+
+    <div class="appendix-chapter">
+      <h2>第5章 回す</h2>
+      <div class="answer-item" id="a5-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">設定変更が無事に終わり、「うまくいった」と感じています。学習を残すために最も有効なのはどれですか。</p>
+        <span class="correct">正解 A — 着手前に置いた予想と、実際のずれを1行で書き出す</span>
+        <p class="explain">予想と現実のずれこそが学習信号です。予想を置いていれば、30秒で次に効く1行が残ります。詳細ログは記録であって学びではなく、すぐ次に移ると信号が消え、要因共有も予想との照合がなければ後付けの物語になりがちです。</p>
+        <a class="back-to-top" href="#q5-1">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a5-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">着手前に予想を書く習慣がなく、振り返っても学びが薄いと感じています。改善の一手として最も効くのはどれですか。</p>
+        <span class="correct">正解 B — タスク着手前に予想を1行だけ置くようにする</span>
+        <p class="explain">学びを生むのは内省の長さではなく、事前に予想を置いたかどうかです。予想がなければ、時間をかけてもずれを定義できず確証バイアスに食われます。成功事例集めは反証を欠き、項目を増やすのは負荷を上げるだけで、予想の欠如という核心に触れません。</p>
+        <a class="back-to-top" href="#q5-2">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a5-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">本番の構成変更（切り戻し困難）と、設定値の微調整（すぐ戻せる）の両方を今日やります。批判的思考の配分として最も適切なのはどれですか。</p>
+        <span class="correct">正解 B — 戻せる微調整は即試し、戻せない構成変更にだけ事前の失敗想定を集中する</span>
+        <p class="explain">全件を均等に疑うと分析麻痺で動けなくなります。戻せる決定は即実験して結果で判断し、戻せない高コストな決定にだけ批判を集中させるのが正解です。両方に全力も、勢いだけも、優先順位を取り違えており、限られた思考資源を効かない場所で浪費します。</p>
+        <a class="back-to-top" href="#q5-3">本文の設問に戻る ↑</a>
+      </div>
+    </div>
+
+    <p style="margin-top:56px; padding-top:32px; border-top:1px solid var(--line); font-family:var(--font-display); font-size:19px;">あなたの話には、輪郭がある。</p>
+    <p style="margin-top:8px; color:var(--ink-sub); font-size:15px;">聴いて、整えて、伝えて、回す。5章の道具は、現場で1つずつ使うたびに効きます。</p>
+    <a class="back-to-top" href="#top" style="margin-top:24px;">冊子の先頭に戻る ↑</a>
+  </section>
+
+</div>
+</body>
+</html>

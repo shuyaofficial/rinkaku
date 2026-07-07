@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>耐性設計研修「余白」 — 講師用スライド</title>
+<style>
+  /* ===== Design Tokens（DESIGN.md準拠・舞台=ダークモード） ===== */
+  :root {
+    --stage: #111015;
+    --stage-raised: #1B1A21;
+    --stage-ink: #F2EFE8;
+    --stage-ink-sub: #A8A296;
+    --stage-line: #2E2C35;
+    --stage-accent: #E8683C;
+    --ok: #237A57;
+    --font-display: "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --font-body: "Hiragino Sans", "Noto Sans JP", sans-serif;
+    --font-num: "SF Mono", ui-monospace, monospace;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; background: #000; }
+  body {
+    font-family: var(--font-body); color: var(--stage-ink);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+
+  /* ===== 16:9固定ステージ・letterbox中央配置 ===== */
+  .stage-wrap { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; }
+  .stage {
+    position: relative; background: var(--stage); aspect-ratio: 16 / 9;
+    width: min(100vw, 177.78vh); height: min(100vh, 56.25vw); overflow: hidden;
+  }
+
+  .slide {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    justify-content: center; padding: 6% 8%; opacity: 0; visibility: hidden;
+    transition: opacity 200ms var(--ease-out), visibility 200ms var(--ease-out);
+  }
+  .slide.active { opacity: 1; visibility: visible; }
+
+  /* ===== チャプター番号（左上・num書体） ===== */
+  .chapter-num {
+    position: absolute; top: 6%; left: 8%; font-family: var(--font-num);
+    font-size: 13px; font-weight: 500; letter-spacing: 0.08em; color: var(--stage-ink-sub);
+  }
+
+  /* ===== タイポグラフィ ===== */
+  .display { font-family: var(--font-display); font-size: clamp(40px, 7vw, 84px); font-weight: 600; line-height: 1.25; }
+  .h1 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 44px); font-weight: 600; line-height: 1.35; }
+  .h2 { font-family: var(--font-display); font-size: clamp(21px, 2.6vw, 28px); font-weight: 600; line-height: 1.45; }
+  .body-text { font-family: var(--font-body); font-size: clamp(15px, 1.6vw, 17px); font-weight: 400; line-height: 1.9; color: var(--stage-ink-sub); }
+  .caption { font-family: var(--font-body); font-size: 13px; color: var(--stage-ink-sub); }
+  .accent { color: var(--stage-accent); }
+  .num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+
+  /* ===== 個別レイアウト要素 ===== */
+  .kicker {
+    font-family: var(--font-num); font-size: 13px; font-weight: 500;
+    letter-spacing: 0.14em; color: var(--stage-ink-sub); margin-bottom: 24px;
+  }
+  .sub { margin-top: 20px; font-size: clamp(15px, 1.6vw, 18px); color: var(--stage-ink-sub); }
+
+  .meta-row { display: flex; gap: 48px; margin-top: 40px; }
+  .meta-item .k { font-family: var(--font-num); font-size: 12px; color: var(--stage-ink-sub); letter-spacing: 0.08em; }
+  .meta-item .v { font-family: var(--font-display); font-size: clamp(22px, 2.6vw, 32px); font-weight: 600; margin-top: 6px; }
+
+  ul.key-list, ol.step-list { list-style: none; margin-top: 32px; }
+  ul.key-list li, ol.step-list li {
+    position: relative; padding-left: 32px; margin-bottom: 24px;
+    font-size: clamp(17px, 2vw, 22px); line-height: 1.7;
+  }
+  ul.key-list li::before {
+    content: ""; position: absolute; left: 0; top: 0.5em;
+    width: 8px; height: 1.5px; background: var(--stage-ink-sub);
+  }
+  ol.step-list { counter-reset: step; }
+  ol.step-list li { counter-increment: step; }
+  ol.step-list li::before {
+    content: counter(step); position: absolute; left: 0; top: -0.05em;
+    font-family: var(--font-num); font-size: 14px; color: var(--stage-accent);
+    border: 1px solid var(--stage-line); width: 22px; height: 22px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .exercise-note { margin-top: 28px; font-size: 14px; color: var(--stage-ink-sub); }
+
+  /* ===== 締め画面 ===== */
+  .closing-wrap { text-align: left; }
+
+  /* ===== ページ番号（右下・num書体） ===== */
+  .page-indicator {
+    position: absolute; bottom: 5%; right: 8%; font-family: var(--font-num);
+    font-size: 13px; font-weight: 500; color: var(--stage-ink-sub); font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="stage-wrap">
+<div class="stage" id="deck">
+
+  <section class="slide">
+    <div class="kicker">耐性設計研修</div>
+    <h1 class="display">余白</h1>
+    <p class="sub">測れない怖さに、余白を。</p>
+    <div class="page-indicator num">01 / 12</div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">この研修について</div>
+    <h2 class="h1">測れない怖さに、余白を。</h2>
+    <div class="meta-row">
+      <div class="meta-item"><div class="k num">対象</div><div class="v">社会人2〜7年目</div></div>
+      <div class="meta-item"><div class="k num">所要</div><div class="v">約40分</div></div>
+      <div class="meta-item"><div class="k num">構成</div><div class="v">3章9レッスン</div></div>
+    </div>
+    <div class="page-indicator num">02 / 12</div>
+  </section>
+
+  <section class="slide">
+    <div class="chapter-num num">CHAPTER 01</div>
+    <h1 class="display">霧</h1>
+    <p class="sub">恐怖の正体は「わからなさ」</p>
+    <div class="page-indicator num">03 / 12</div>
+  </section>
+
+  <section class="slide">
+    <div class="chapter-num num">CHAPTER 01 — 要点</div>
+    <h2 class="h1">霧</h2>
+    <ul class="key-list">
+      <li>怖さは結果の悪さでなく、わからなさの大きさで決まります。</li>
+      <li>怖さを測るとは、一次評価で終わらず二次評価まで進むことです。</li>
+      <li>怖さをSystem2に渡すには、数字と言葉への翻訳が要ります。</li>
+    </ul>
+    <div class="page-indicator num">04 / 12</div>
+  </section>
+
+  <section class="slide">
+    <div class="chapter-num num">CHAPTER 01 — 演習1</div>
+    <h2 class="h1">わからなさを1つ選ぶ</h2>
+    <ol class="step-list">
+      <li>今なんとなく不安なことを1つ書く</li>
+      <li>結果の悪さの不安か、わからなさの不安かを選ぶ</li>
+      <li>わからない部分だけを1行で書き出す</li>
+    </ol>
+    <p class="exercise-note">書き出した時点で、怖さはすでに少し縮んでいます。</p>
+    <div class="page-indicator num">05 / 12</div>
+  </section>
+
+  <section class="slide">
+    <div class="chapter-num num">CHAPTER 02</div>
+    <h1 class="display">計</h1>
+    <p class="sub">怖さを数字に翻訳する道具</p>
+    <div class="page-indicator num">06 / 12</div>
+  </section>
+
+  <section class="slide">
+    <div class="chapter-num num">CHAPTER 02 — 要点</div>
+    <h2 class="h1">計</h2>
+    <ul class="key-list">
+      <li>感じる怖さは、確率×影響度のマスに置くと測れる脅威に変わります。</li>
+      <li>数字で自分の状態を把握すること自体が、不安への処方箋になります。</li>
+      <li>怖さの計量は、対象が変わっても同じ一つの操作です。</li>
+    </ul>
+    <div class="page-indicator num">07 / 12</div>
+  </section>
+
+  <section class="slide">
+    <div class="chapter-num num">CHAPTER 02 — 演習2</div>
+    <h2 class="h1">9マスに置く</h2>
+    <ol class="step-list">
+      <li>今なんとなく不安な件を1つ選ぶ</li>
+      <li>発生確率を高・中・低で仮決めする</li>
+      <li>影響度を大・中・小で仮決めする</li>
+      <li>右上のマスなら対策を1行だけ書く</li>
+    </ol>
+    <p class="exercise-note">対策が思いつかなくても、マスに置けた時点で目的の半分は達成です。</p>
+    <div class="page-indicator num">08 / 12</div>
+  </section>
+
+  <section class="slide">
+    <div class="chapter-num num">CHAPTER 03</div>
+    <h1 class="display">際</h1>
+    <p class="sub">測れない部分への備え方</p>
+    <div class="page-indicator num">09 / 12</div>
+  </section>
+
+  <section class="slide">
+    <div class="chapter-num num">CHAPTER 03 — 要点</div>
+    <h2 class="h1">際</h2>
+    <ul class="key-list">
+      <li>認知の再評価は根治の代わりではなく、根治に進むための応急処置です。</li>
+      <li>既知の対策と、未知への余白は、別枠で同時に持つものです。</li>
+      <li>受け止め方で済ませてよい問題か、環境を変えるべき問題かを、まず仕分けます。</li>
+    </ul>
+    <div class="page-indicator num">10 / 12</div>
+  </section>
+
+  <section class="slide">
+    <div class="chapter-num num">CHAPTER 03 — 演習3</div>
+    <h2 class="h1">1分で仕分ける</h2>
+    <ol class="step-list">
+      <li>今ストレスに感じていることを1つ書く</li>
+      <li>受け止め方の問題か、環境の問題かを選ぶ</li>
+      <li>環境の問題なら伝える相手を1人決める</li>
+    </ol>
+    <p class="exercise-note">受け止め方の問題だとしても、後で環境側の原因がないか見直す時間を別途取ります。</p>
+    <div class="page-indicator num">11 / 12</div>
+  </section>
+
+  <section class="slide">
+    <div class="closing-wrap">
+      <h1 class="display">怖さは、測った瞬間に半分になります。測れない分は、余白で受け止めます。</h1>
+      <p class="sub">今日から、なんとなく不安の1つを、確率×影響度のマスか、受け止め方と環境の仕分けに、置いてみてください。</p>
+    </div>
+    <div class="page-indicator num">12 / 12</div>
+  </section>
+
+</div>
+</div>
+
+<script>
+"use strict";
+const slides = [...document.querySelectorAll(".slide")];
+let cur = 0;
+
+function go(n) {
+  const next = Math.max(0, Math.min(slides.length - 1, n));
+  slides.forEach((s, i) => s.classList.toggle("active", i === next));
+  cur = next;
+}
+
+document.addEventListener("keydown", (e) => {
+  if (["ArrowRight", " ", "PageDown"].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+  if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+  if (e.key === "Home") go(0);
+  if (e.key === "End") go(slides.length - 1);
+});
+
+go(0);
+</script>
+</body>
+</html>

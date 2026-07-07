@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>課題発見研修「視差」 — 配布冊子</title>
+<style>
+  /* ===== Design Tokens（DESIGN.md準拠・紙=ライトモード） ===== */
+  :root {
+    --paper: #FAF8F3;
+    --paper-raised: #FFFFFF;
+    --ink: #1C1A17;
+    --ink-sub: #59544B;
+    --ink-faint: #8C867A;
+    --line: #E4DFD4;
+    --accent: #C2431F;
+    --accent-soft: #F7E8E1;
+    --ok: #237A57;
+    --ok-soft: #E4F0EA;
+    --font-display: "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --font-body: "Hiragino Sans", "Noto Sans JP", sans-serif;
+    --font-num: "SF Mono", ui-monospace, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: clamp(15px, 1.6vw, 17px);
+    font-weight: 400;
+    line-height: 1.9;
+  }
+  .container { max-width: 760px; margin: 0 auto; padding: 0 24px 96px; }
+
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; }
+  a { color: var(--accent); }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ===== 表紙 ===== */
+  .cover { padding: 96px 0 64px; border-bottom: 1px solid var(--line); }
+  .cover .kicker {
+    font-family: var(--font-num); font-size: 13px; letter-spacing: 0.14em;
+    color: var(--ink-sub); margin-bottom: 20px;
+  }
+  .cover h1 { font-size: clamp(40px, 7vw, 64px); line-height: 1.25; }
+  .cover .tagline { margin-top: 16px; font-size: clamp(18px, 2vw, 22px); color: var(--ink-sub); }
+  .cover .meta-list { margin-top: 32px; display: flex; gap: 40px; flex-wrap: wrap; }
+  .cover .meta-item .k {
+    font-family: var(--font-num); font-size: 12px; color: var(--ink-faint); letter-spacing: 0.08em;
+  }
+  .cover .meta-item .v { margin-top: 4px; font-size: 17px; font-weight: 600; }
+
+  /* ===== 目次 ===== */
+  .toc { padding: 48px 0; border-bottom: 1px solid var(--line); }
+  .toc h2 { font-size: 21px; margin-bottom: 24px; }
+  .toc ol { list-style: none; counter-reset: toc; }
+  .toc li {
+    counter-increment: toc; padding: 12px 0; border-bottom: 1px solid var(--line);
+    display: flex; align-items: baseline; gap: 16px;
+  }
+  .toc li:last-child { border-bottom: none; }
+  .toc li::before {
+    content: "第" counter(toc) "章"; font-family: var(--font-num);
+    font-size: 13px; color: var(--ink-faint); flex: 0 0 auto;
+  }
+  .toc a { text-decoration: none; font-weight: 600; font-size: 17px; }
+  .toc a:hover { text-decoration: underline; }
+  .toc .sub-appendix { margin-top: 8px; }
+  .toc .sub-appendix a { font-weight: 400; font-size: 15px; }
+
+  /* ===== 章 ===== */
+  .chapter { padding: 80px 0 40px; border-bottom: 1px solid var(--line); }
+  .chapter-head .num {
+    font-family: var(--font-num); font-size: 13px; letter-spacing: 0.12em; color: var(--accent);
+  }
+  .chapter-head h1 { margin-top: 12px; font-size: clamp(28px, 4vw, 44px); line-height: 1.35; }
+  .chapter-head .subtitle { margin-top: 8px; font-size: 18px; color: var(--ink-sub); }
+  .chapter-intro { margin-top: 28px; font-size: 16px; color: var(--ink-sub); }
+
+  /* ===== レッスン ===== */
+  .lesson { margin-top: 56px; }
+  .lesson-head { display: flex; align-items: baseline; gap: 12px; }
+  .lesson-head .lid { font-family: var(--font-num); font-size: 13px; color: var(--ink-faint); }
+  .lesson h2 { font-size: clamp(21px, 2.6vw, 28px); line-height: 1.45; }
+  .lesson .minutes { font-family: var(--font-num); font-size: 12px; color: var(--ink-faint); margin-left: auto; }
+  .lesson p { margin-top: 20px; }
+
+  /* ===== 科学的根拠の囲み ===== */
+  .science {
+    margin-top: 24px; padding: 20px 24px; border: 1px solid var(--line);
+    border-radius: 4px; break-inside: avoid;
+  }
+  .science .label {
+    font-family: var(--font-num); font-size: 11px; letter-spacing: 0.1em;
+    color: var(--ink-faint); text-transform: uppercase;
+  }
+  .science .title { margin-top: 6px; font-weight: 600; font-size: 15px; }
+  .science .text { margin-top: 10px; font-size: 15px; color: var(--ink-sub); }
+
+  /* ===== 現場の例 ===== */
+  .example { margin-top: 20px; padding-left: 20px; border-left: 2px solid var(--line); }
+  .example .label { font-family: var(--font-num); font-size: 11px; letter-spacing: 0.1em; color: var(--ink-faint); }
+  .example p { margin-top: 6px; }
+
+  /* ===== 箇条書き ===== */
+  .lesson ul { margin-top: 20px; padding-left: 0; list-style: none; }
+  .lesson ul li { position: relative; padding-left: 24px; margin-bottom: 12px; }
+  .lesson ul li::before { content: "—"; position: absolute; left: 0; color: var(--ink-faint); }
+
+  /* ===== この1行 ===== */
+  .key-line { margin-top: 28px; padding-left: 20px; border-left: 2px solid var(--accent); }
+  .key-line .label { font-family: var(--font-num); font-size: 11px; letter-spacing: 0.1em; color: var(--accent); }
+  .key-line p {
+    margin-top: 4px; font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--ink);
+  }
+
+  /* ===== 批判と反論 ===== */
+  .critique {
+    margin-top: 56px; padding: 32px; background: var(--paper-raised);
+    border: 1px solid var(--line); border-radius: 10px; break-inside: avoid;
+  }
+  .critique h3 { font-size: 19px; margin-bottom: 16px; }
+  .critique .claim, .critique .counter { margin-top: 16px; }
+  .critique .tag { font-family: var(--font-num); font-size: 11px; letter-spacing: 0.1em; color: var(--ink-faint); }
+  .critique .claim .tag { color: var(--ink-faint); }
+  .critique .counter .tag { color: var(--accent); }
+  .critique p { margin-top: 6px; color: var(--ink-sub); }
+
+  /* ===== 演習 ===== */
+  .exercise { margin-top: 40px; padding: 32px; border: 1px solid var(--line); border-radius: 10px; break-inside: avoid; }
+  .exercise .tag { font-family: var(--font-num); font-size: 11px; letter-spacing: 0.1em; color: var(--ink-faint); }
+  .exercise h3 { margin-top: 8px; font-size: 19px; }
+  .exercise ol { margin-top: 20px; padding-left: 0; list-style: none; counter-reset: ex; }
+  .exercise ol li { counter-increment: ex; position: relative; padding-left: 32px; margin-bottom: 14px; }
+  .exercise ol li::before {
+    content: counter(ex); position: absolute; left: 0; top: 0;
+    font-family: var(--font-num); font-size: 12px; color: var(--accent);
+    border: 1px solid var(--line); width: 20px; height: 20px;
+    display: flex; align-items: center; justify-content: center; border-radius: 999px;
+  }
+  .exercise .note { margin-top: 16px; font-size: 14px; color: var(--ink-faint); }
+
+  /* ===== クイズ（本文中: 設問と選択肢のみ） ===== */
+  .quiz-section { margin-top: 56px; }
+  .quiz-section h3 { font-size: 19px; margin-bottom: 8px; }
+  .quiz-item {
+    margin-top: 28px; padding: 24px; background: var(--paper-raised);
+    border: 1px solid var(--line); border-radius: 10px; break-inside: avoid;
+  }
+  .quiz-item .qnum { font-family: var(--font-num); font-size: 12px; color: var(--ink-faint); }
+  .quiz-item .qtext { margin-top: 8px; font-weight: 600; font-size: 16px; }
+  .quiz-item .options { margin-top: 16px; padding-left: 0; list-style: none; }
+  .quiz-item .options li {
+    position: relative; padding: 10px 12px 10px 36px; border: 1px solid var(--line);
+    border-radius: 4px; margin-bottom: 8px; font-size: 15px;
+  }
+  .quiz-item .options li::before {
+    content: attr(data-letter); position: absolute; left: 10px; top: 10px;
+    font-family: var(--font-num); font-size: 12px; color: var(--ink-faint);
+  }
+  .quiz-item .answer-link { margin-top: 12px; font-size: 13px; text-align: right; }
+  .quiz-item .answer-link a { text-decoration: none; }
+  .quiz-item .answer-link a:hover { text-decoration: underline; }
+
+  /* ===== 巻末付録 ===== */
+  .appendix { padding: 80px 0 40px; }
+  .appendix-head .num { font-family: var(--font-num); font-size: 13px; letter-spacing: 0.12em; color: var(--accent); }
+  .appendix-head h1 { margin-top: 12px; font-size: clamp(28px, 4vw, 40px); }
+  .appendix-chapter { margin-top: 48px; }
+  .appendix-chapter h2 { font-size: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .answer-item { margin-top: 28px; padding-bottom: 28px; border-bottom: 1px solid var(--line); break-inside: avoid; }
+  .answer-item:last-child { border-bottom: none; }
+  .answer-item .qnum { font-family: var(--font-num); font-size: 12px; color: var(--ink-faint); }
+  .answer-item .qtext { margin-top: 6px; font-weight: 600; font-size: 15px; color: var(--ink-sub); }
+  .answer-item .correct {
+    margin-top: 12px; display: inline-flex; align-items: baseline; gap: 8px;
+    padding: 6px 14px; background: var(--ok-soft); color: var(--ok);
+    border-radius: 999px; font-weight: 600; font-size: 14px;
+  }
+  .answer-item .explain { margin-top: 12px; font-size: 15px; color: var(--ink-sub); }
+  .back-to-top { display: inline-block; margin-top: 16px; font-size: 13px; }
+
+  /* ===== 印刷 ===== */
+  @media print {
+    body { background: #fff; }
+    .container { max-width: none; padding: 0 32px; }
+    .cover { page-break-after: always; border-bottom: none; }
+    .toc { page-break-after: always; border-bottom: none; }
+    .toc a { text-decoration: none; color: var(--ink); }
+    .chapter { page-break-before: always; border-bottom: none; padding-top: 24px; }
+    .appendix { page-break-before: always; }
+    .science, .critique, .exercise, .quiz-item, .answer-item {
+      break-inside: avoid; page-break-inside: avoid;
+    }
+    .quiz-item .answer-link { display: none; }
+    .back-to-top { display: none; }
+    a { color: var(--ink); }
+    .critique, .exercise, .quiz-item { background: #fff; }
+  }
+
+  @media (max-width: 480px) { .cover .meta-list { gap: 24px; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- 表紙ブロック -->
+  <section class="cover" id="top">
+    <div class="kicker">課題発見研修</div>
+    <h1>視差 <span style="font-size:0.55em; font-weight:400;">SHISA</span></h1>
+    <p class="tagline">食い違う本音と数字に、視差を。</p>
+    <div class="meta-list">
+      <div class="meta-item"><div class="k">対象</div><div class="v">社会人2〜7年目の若手〜中堅</div></div>
+      <div class="meta-item"><div class="k">所要</div><div class="v">アプリ自習 約40分</div></div>
+      <div class="meta-item"><div class="k">構成</div><div class="v">3章9レッスン・演習3本・確認クイズ9問</div></div>
+    </div>
+  </section>
+
+  <!-- 目次 -->
+  <nav class="toc" aria-label="目次">
+    <h2>目次</h2>
+    <ol>
+      <li><a href="#c1">乖離 — 語りと数字が割れる場所</a></li>
+      <li><a href="#c2">三角 — 二つの視点から真の位置を出す</a></li>
+      <li><a href="#c3">実測 — 現場で確かめ、顧客に返す</a></li>
+    </ol>
+    <div class="sub-appendix"><a href="#appendix">巻末付録: 確認クイズ 解答と解説</a></div>
+  </nav>
+
+  <!-- ===================== 第1章 乖離 ===================== -->
+  <section class="chapter" id="c1">
+    <div class="chapter-head">
+      <div class="num">第1章</div>
+      <h1>乖離</h1>
+      <p class="subtitle">語りと数字が割れる場所</p>
+    </div>
+    <p class="chapter-intro">課題発見の入口は、顧客の語りとデータという二つしかありません。この章では、両者がなぜ食い違うのか、片方だけに寄るとどんな失敗に陥るのかを見ます。読み終える頃には、食い違いは異常ではなく、隠れた前提を教える合図だと分かります。</p>
+
+    <article class="lesson" id="c1l1">
+      <div class="lesson-head"><span class="lid">L1-1</span><h2>課題発見、二つの入口</h2><span class="minutes">4分</span></div>
+      <p>要件定義や提案営業の核心は、顧客も気づいていない本当の課題を見つけることです。その入口は二つしかありません。</p>
+      <ul>
+        <li>顧客が語る言葉（要望・体感）</li>
+        <li>データが示す事実（トラフィック・エラーログ・実績）</li>
+      </ul>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">積極的傾聴（Carl Rogers）</div>
+        <p class="text">無条件の肯定的関心・共感的理解・自己一致という3条件が、顧客に本音を語らせる土台になります。</p>
+      </div>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>SESの現場で、顧客が「最近遅い」と言う一方、監視ログの利用率は50%を切っている、という食い違いはよくあります。</p>
+      </div>
+      <div class="key-line"><div class="label">この1行</div><p>課題発見は、語りとデータという異なる入口を両方使って初めて成立します。</p></div>
+    </article>
+    <article class="lesson" id="c1l2">
+      <div class="lesson-head"><span class="lid">L1-2</span><h2>語りと数字が割れる理由</h2><span class="minutes">4分</span></div>
+      <p>顧客の語りとデータはしばしば食い違います。それ自体は異常ではなく、当然起こることです。</p>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">WYSIATI（Daniel Kahneman, 2011）</div>
+        <p class="text">人は目の前の情報だけで結論を急ぐ傾向があります。語りだけ、データだけを見れば、どちらも「これが全てだ」という錯覚に陥ります。</p>
+      </div>
+      <ul>
+        <li>データは過去の実績しか語らない</li>
+        <li>顧客の語りには未来の意図や現場の政治が含まれる</li>
+        <li>顧客自身、本当の課題を言語化できていないことがある</li>
+      </ul>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>「帯域は足りている」という監視データに対し、顧客が「来期に拠点を倍増する」と語れば、前提が変わり結論も変わります。</p>
+      </div>
+      <div class="key-line"><div class="label">この1行</div><p>食い違いは異常ではなく、顧客のまだ語られていない前提が隠れている合図です。</p></div>
+    </article>
+    <article class="lesson" id="c1l3">
+      <div class="lesson-head"><span class="lid">L1-3</span><h2>御用聞きとデータ暴走</h2><span class="minutes">4分</span></div>
+      <p>語りとデータ、どちらかだけに寄ると、課題発見は両極に振れて失敗します。</p>
+      <ul>
+        <li>語りだけに寄る：言われた通りに組む御用聞き設計（オーバースペック）</li>
+        <li>データだけに寄る：顧客の文脈を無視した数字の押し売り（データ暴走）</li>
+      </ul>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>顧客の「速くしてほしい」だけを聞いて帯域を積み増す設計も、監視データだけを根拠に顧客の体感を切り捨てる説明も、同じ失敗の裏表です。</p>
+      </div>
+      <div class="key-line"><div class="label">この1行</div><p>御用聞きとデータ暴走は対立する失敗に見えて、どちらも、もう一方の入口を閉じている点で同じです。</p></div>
+    </article>
+
+    <div class="critique">
+      <h3>批判と反論</h3>
+      <div class="claim"><div class="tag">批判</div><p>食い違ったら、実績に基づくデータを信じるほうが合理的である。</p></div>
+      <div class="counter"><div class="tag">反論</div><p>データは過去の実績しか語らず、拠点倍増など顧客だけが知る未来の文脈を映さない。データ優先が有効なのは、その前提が将来も変わらないと顧客自身が言明した場合に限られる。</p></div>
+    </div>
+
+    <div class="exercise">
+      <div class="tag">演習1</div>
+      <h3>二つの入口を書き出す</h3>
+      <ol>
+        <li>直近の案件で、顧客が語った言葉を1つ書く</li>
+        <li>同じ案件のデータ・実績を1つ書く</li>
+        <li>両者が一致しているか、ずれているかを○×で記す</li>
+      </ol>
+      <p class="note">ずれがあれば、それは失敗ではなく次章で使う手がかりです。</p>
+    </div>
+
+    <div class="quiz-section">
+      <h3>確認クイズ</h3>
+      <div class="quiz-item" id="q1-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">顧客が「もっと速くしてほしい」と語る一方、監視データでは帯域利用率が50%未満だった。まずどうするか。</p>
+        <ul class="options">
+          <li data-letter="A">データを優先し、帯域増強は不要と顧客に伝える</li>
+          <li data-letter="B">顧客の体感を優先し、直ちに帯域を増強する</li>
+          <li data-letter="C">食い違いをそのまま顧客に伝え、来期の計画など前提の変化がないか確認する</li>
+          <li data-letter="D">どちらの情報も参考程度とし、標準構成をそのまま提案する</li>
+        </ul>
+        <p class="answer-link"><a href="#a1-1">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q1-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">御用聞き設計とデータ暴走設計に共通する原因は何か。</p>
+        <ul class="options">
+          <li data-letter="A">顧客とのコミュニケーション不足</li>
+          <li data-letter="B">語りとデータ、どちらか一方の入口を閉じていること</li>
+          <li data-letter="C">提案の準備時間が足りないこと</li>
+          <li data-letter="D">顧客の要望が曖昧であること</li>
+        </ul>
+        <p class="answer-link"><a href="#a1-2">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q1-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">データが「顧客の語りより正しい」と単純に言い切れないのはなぜか。</p>
+        <ul class="options">
+          <li data-letter="A">データは常に誤差を含み、信頼性が低いから</li>
+          <li data-letter="B">データは過去の実績しか語らず、顧客だけが知る未来の意図を映さないから</li>
+          <li data-letter="C">顧客は自社のデータを信用していないから</li>
+          <li data-letter="D">データの収集にはコストがかかるから</li>
+        </ul>
+        <p class="answer-link"><a href="#a1-3">解答と解説を見る →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 第2章 三角 ===================== -->
+  <section class="chapter" id="c2">
+    <div class="chapter-head">
+      <div class="num">第2章</div>
+      <h1>三角</h1>
+      <p class="subtitle">二つの視点から真の位置を出す</p>
+    </div>
+    <p class="chapter-intro">語りとデータの食い違いを、放置せず活かす道具を渡します。中心にあるのは、ギャップそのものを顧客に返し、自分で気づいてもらうという発想です。SPINの質問法と、性質の異なる証拠を組み合わせる考え方を、要件定義の実務に落とし込みます。</p>
+
+    <article class="lesson" id="c2l1">
+      <div class="lesson-head"><span class="lid">L2-1</span><h2>ギャップを顧客に返す</h2><span class="minutes">4分</span></div>
+      <p>語りとデータが食い違ったとき、どちらか一方を選ぶ必要はありません。ギャップそのものを顧客に返せば、判断は顧客の手に戻ります。</p>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>「データ上は帯域に余裕がありますが、来期の拠点倍増を見込まれていますよね。その前提だと余裕は逆転します。どちらの前提で設計しましょうか」と問い返します。</p>
+      </div>
+      <ul>
+        <li>ギャップを埋める対象ではなく問いの起点として扱う</li>
+        <li>結論ではなく前提を確認する形にする</li>
+        <li>顧客の自律性（未来を握る当事者としての立場）を守る</li>
+      </ul>
+      <div class="key-line"><div class="label">この1行</div><p>ギャップは埋めるものではなく、顧客に返して確認するための材料です。</p></div>
+    </article>
+    <article class="lesson" id="c2l2">
+      <div class="lesson-head"><span class="lid">L2-2</span><h2>SPINで気づかせる質問</h2><span class="minutes">5分</span></div>
+      <p>課題を教えるのではなく、顧客自身に気づかせる問いの形があります。</p>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">SPINセールス（Neil Rackham, 1988）</div>
+        <p class="text">Situation→Problem→Implication→Need-payoffの順で問いを重ねると、顧客は自分で課題とその影響に気づきます。売り手が説くのではなく、顧客が語る形を作ります。</p>
+      </div>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>「その遅延が続くと、月次の締め処理にどれくらい影響しますか」とImplicationを問えば、顧客は自分で課題の重さに気づきます。</p>
+      </div>
+      <ul>
+        <li>Situation：現状を確認する質問</li>
+        <li>Problem：困りごとを引き出す質問</li>
+        <li>Implication：その困りごとの影響を広げる質問</li>
+      </ul>
+      <div class="key-line"><div class="label">この1行</div><p>教えるのではなく、顧客が自分で気づく問いを重ねることが、提案を支援に変えます。</p></div>
+    </article>
+    <article class="lesson" id="c2l3">
+      <div class="lesson-head"><span class="lid">L2-3</span><h2>定量と定性を掛け合わせる</h2><span class="minutes">4分</span></div>
+      <p>語り（定性）とデータ（定量）は、性質が違うからこそ組み合わせる価値があります。</p>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">トライアンギュレーション（Norman Denzin）</div>
+        <p class="text">性質の異なる証拠を突き合わせる混合研究法の考え方です。語りは仮説の幅を広げ、データは仮説の確からしさを絞り込みます。</p>
+      </div>
+      <ul>
+        <li>語り：仮説の幅を広げる</li>
+        <li>データ：仮説の確からしさを絞る</li>
+        <li>両方使って初めて課題発見が成立する</li>
+      </ul>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>顧客の「なんとなく重い」という語りから複数の仮説を立て、監視データで絞り込むと、真因の候補が絞れます。</p>
+      </div>
+      <div class="key-line"><div class="label">この1行</div><p>語りとデータは、片方が仮説を広げ、片方が仮説を絞る、別の役割を持つ道具です。</p></div>
+    </article>
+
+    <div class="critique">
+      <h3>批判と反論</h3>
+      <div class="claim"><div class="tag">批判</div><p>顧客がまだ言語化できていない課題を先回りして提示するのは、傾聴の非指示的な理念に反し、心理操作に等しい。</p></div>
+      <div class="counter"><div class="tag">反論</div><p>操作と支援の分岐点は、顧客が自分で気づくプロセスを経て腹落ちしたかどうかにある。反証可能性（違ったら言ってください、と言えるか）を開いている場合に限り、提案は支援として成立する。</p></div>
+    </div>
+
+    <div class="exercise">
+      <div class="tag">演習2</div>
+      <h3>ギャップを問いに変える</h3>
+      <ol>
+        <li>直近のギャップを1つ選ぶ</li>
+        <li>「データ上は◯◯ですが、御社は◯◯ですよね」の型で一文を作る</li>
+        <li>文末に「どちらの前提で進めましょうか」を添える</li>
+      </ol>
+      <p class="note">結論ではなく、前提を確認する一文になっているか見直します。</p>
+    </div>
+
+    <div class="quiz-section">
+      <h3>確認クイズ</h3>
+      <div class="quiz-item" id="q2-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">帯域データと顧客の未来計画が食い違うとき、顧客への伝え方として適切なのはどれか。</p>
+        <ul class="options">
+          <li data-letter="A">「データ上問題ないので、ご要望には対応できません」と断る</li>
+          <li data-letter="B">「データ上は余裕がありますが、来期の計画次第で前提が変わります。どちらの前提で進めましょうか」と問い返す</li>
+          <li data-letter="C">顧客の要望をそのまま受け入れ、根拠は説明しない</li>
+          <li data-letter="D">データの詳細を全て見せ、判断を丸ごと顧客に委ねる</li>
+        </ul>
+        <p class="answer-link"><a href="#a2-1">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q2-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">SPINのImplication質問の目的として最も適切なものはどれか。</p>
+        <ul class="options">
+          <li data-letter="A">現状の事実関係を淡々と確認すること</li>
+          <li data-letter="B">顧客に困りごとの影響の大きさを自分で語らせ、気づかせること</li>
+          <li data-letter="C">解決策の価格を早い段階で提示すること</li>
+          <li data-letter="D">商談の時間を短縮すること</li>
+        </ul>
+        <p class="answer-link"><a href="#a2-2">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q2-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">語り（定性）とデータ（定量）を組み合わせる理由として適切なものはどれか。</p>
+        <ul class="options">
+          <li data-letter="A">両方使えば必ず正解が一つに定まるから</li>
+          <li data-letter="B">性質が異なるからこそ、仮説の幅を広げる役割と絞り込む役割を分担できるから</li>
+          <li data-letter="C">データだけでは説明資料として見栄えが悪いから</li>
+          <li data-letter="D">顧客が定性的な説明を嫌うから</li>
+        </ul>
+        <p class="answer-link"><a href="#a2-3">解答と解説を見る →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 第3章 実測 ===================== -->
+  <section class="chapter" id="c3">
+    <div class="chapter-head">
+      <div class="num">第3章</div>
+      <h1>実測</h1>
+      <p class="subtitle">現場で確かめ、顧客に返す</p>
+    </div>
+    <p class="chapter-intro">道具を知っただけでは現場は変わりません。この章では、語り・データ・ギャップ・確認質問を並べた一枚の表を軸に、レビューと顧客説明の型を作ります。儀式で終わらせないための運用条件も押さえます。</p>
+
+    <article class="lesson" id="c3l1">
+      <div class="lesson-head"><span class="lid">L3-1</span><h2>4列表で差分を可視化</h2><span class="minutes">4分</span></div>
+      <p>語り・データ・ギャップ・確認質問を、四列の表に並べます。要件定義書のレビューは、この一枚から始めます。</p>
+      <ul>
+        <li>顧客の言葉ベースの要件</li>
+        <li>データで裏取りした要件</li>
+        <li>両者の差分（設計判断ポイント）</li>
+        <li>顧客に返す確認質問</li>
+      </ul>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>設計書レビューで「顧客要件」と「データ事実」を並べた列を見るだけで、詰め切れていない前提が一目で分かります。</p>
+      </div>
+      <div class="key-line"><div class="label">この1行</div><p>四列表は要約のための資料ではなく、詰め切れていない前提を可視化するための道具です。</p></div>
+    </article>
+    <article class="lesson" id="c3l2">
+      <div class="lesson-head"><span class="lid">L3-2</span><h2>ギャップ行をレビューの必須項目に</h2><span class="minutes">4分</span></div>
+      <p>表を作るだけでは、儀式で終わります。ギャップ行を、設計レビューで必ず確認する項目にして初めて運用になります。</p>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>レビュー会議で、ギャップ行が空欄のまま通っていないか、確認質問への回答が記録されているかをチェックします。</p>
+      </div>
+      <ul>
+        <li>ギャップ行の空欄を許可しない</li>
+        <li>確認質問への回答を設計判断として記録する</li>
+        <li>データは結論ではなく問いの起点として扱う</li>
+      </ul>
+      <div class="key-line"><div class="label">この1行</div><p>ギャップを可視化するだけでなく、確認を運用の必須項目にして初めて効果が出ます。</p></div>
+    </article>
+    <article class="lesson" id="c3l3">
+      <div class="lesson-head"><span class="lid">L3-3</span><h2>腹落ちを確かめて終える</h2><span class="minutes">4分</span></div>
+      <p>提案が支援になるか操作になるかは、顧客が自分で気づいて腹落ちしたかどうかで決まります。</p>
+      <ul>
+        <li>「もし違ったら言ってください」と言えるか</li>
+        <li>顧客が自分の言葉で課題を語り直せるか</li>
+        <li>データの相関を因果と決めつけていないか</li>
+      </ul>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>提案の最後に「この前提が違ったら、遠慮なく言ってください」と一言添えると、顧客は安心して訂正できます。</p>
+      </div>
+      <div class="key-line"><div class="label">この1行</div><p>反証可能性を開いたときだけ、提案は操作ではなく支援になります。</p></div>
+    </article>
+
+    <div class="critique">
+      <h3>批判と反論</h3>
+      <div class="claim"><div class="tag">批判</div><p>ギャップを表にまとめて顧客に問いを返す運用は、結局のところ体裁を整えるだけの儀式に陥りやすい。</p></div>
+      <div class="counter"><div class="tag">反論</div><p>儀式化を防げるのは、ギャップ行を設計レビューの必須確認項目にし、確認質問への回答を設計判断として記録に残す運用に限られる。表を作るだけでは効果は担保されない。</p></div>
+    </div>
+
+    <div class="exercise">
+      <div class="tag">演習3</div>
+      <h3>4列表を1件分だけ埋める</h3>
+      <ol>
+        <li>直近案件で、語り・データ・ギャップ・確認質問の4列を1行だけ埋める</li>
+        <li>ギャップ行が空欄でないか確認する</li>
+        <li>次のレビューで、この1行を必須確認項目として提示する</li>
+      </ol>
+      <p class="note">全案件を埋め直す必要はなく、まず1行の型を体に入れます。</p>
+    </div>
+
+    <div class="quiz-section">
+      <h3>確認クイズ</h3>
+      <div class="quiz-item" id="q3-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">4列表（語り・データ・ギャップ・確認質問）を設計レビューで使う際、最も重要な運用ルールはどれか。</p>
+        <ul class="options">
+          <li data-letter="A">表はレビュー後に清書して提出資料にする</li>
+          <li data-letter="B">ギャップ行を空欄のまま通過させず、必ず確認する項目にする</li>
+          <li data-letter="C">データ列だけを重点的にチェックする</li>
+          <li data-letter="D">顧客に見せる前に語り列を削除する</li>
+        </ul>
+        <p class="answer-link"><a href="#a3-1">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q3-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">提案が「操作」ではなく「支援」だと判断できる根拠はどれか。</p>
+        <ul class="options">
+          <li data-letter="A">顧客が反論せず、提案書に即座に合意したこと</li>
+          <li data-letter="B">顧客が自分の言葉で課題を語り直し、違っていれば訂正できる余地が開かれていること</li>
+          <li data-letter="C">提案の資料が詳細で分量が多いこと</li>
+          <li data-letter="D">データの分析に時間をかけたこと</li>
+        </ul>
+        <p class="answer-link"><a href="#a3-2">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q3-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">相関と因果の取り違えが起きやすい場面として最も適切なのはどれか。</p>
+        <ul class="options">
+          <li data-letter="A">顧客に直接ヒアリングを行っている場面</li>
+          <li data-letter="B">監視データ上の見かけの相関を、そのまま真因だと断定して顧客に提示する場面</li>
+          <li data-letter="C">確認質問を顧客に投げかけている場面</li>
+          <li data-letter="D">ギャップ行を空欄のまま放置している場面</li>
+        </ul>
+        <p class="answer-link"><a href="#a3-3">解答と解説を見る →</a></p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== 巻末付録 ===================== -->
+  <section class="appendix" id="appendix">
+    <div class="appendix-head">
+      <div class="num">巻末付録</div>
+      <h1>確認クイズ 解答と解説</h1>
+      <p class="subtitle" style="margin-top:8px; font-size:15px; color:var(--ink-sub);">全3章9問。本文中の設問番号と対応しています。</p>
+    </div>
+
+    <div class="appendix-chapter">
+      <h2>第1章 乖離</h2>
+      <div class="answer-item" id="a1-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">顧客が「もっと速くしてほしい」と語る一方、監視データでは帯域利用率が50%未満だった。まずどうするか。</p>
+        <span class="correct">正解 C — 食い違いをそのまま顧客に伝え、来期の計画など前提の変化がないか確認する</span>
+        <p class="explain">食い違いは、顧客だけが知る前提（拠点計画など）のシグナルです。どちらかを一方的に選ぶと、データ主義か御用聞きかの失敗に偏ります。</p>
+        <a class="back-to-top" href="#q1-1">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a1-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">御用聞き設計とデータ暴走設計に共通する原因は何か。</p>
+        <span class="correct">正解 B — 語りとデータ、どちらか一方の入口を閉じていること</span>
+        <p class="explain">御用聞きは語りだけ、データ暴走はデータだけに寄っており、原因はどちらも入口を一つに絞っていることです。</p>
+        <a class="back-to-top" href="#q1-2">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a1-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">データが「顧客の語りより正しい」と単純に言い切れないのはなぜか。</p>
+        <span class="correct">正解 B — データは過去の実績しか語らず、顧客だけが知る未来の意図を映さないから</span>
+        <p class="explain">データは過去の実績が中心です。拠点倍増など、顧客しか知らない未来の文脈を無視すると、正しいデータでも結論を外します。</p>
+        <a class="back-to-top" href="#q1-3">本文の設問に戻る ↑</a>
+      </div>
+    </div>
+    <div class="appendix-chapter">
+      <h2>第2章 三角</h2>
+      <div class="answer-item" id="a2-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">帯域データと顧客の未来計画が食い違うとき、顧客への伝え方として適切なのはどれか。</p>
+        <span class="correct">正解 B — 「データ上は余裕がありますが、来期の計画次第で前提が変わります。どちらの前提で進めましょうか」と問い返す</span>
+        <p class="explain">ギャップを問いとして返すことで、データの客観性を活かしながら、前提を握る顧客の当事者性も守れます。</p>
+        <a class="back-to-top" href="#q2-1">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a2-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">SPINのImplication質問の目的として最も適切なものはどれか。</p>
+        <span class="correct">正解 B — 顧客に困りごとの影響の大きさを自分で語らせ、気づかせること</span>
+        <p class="explain">Implication質問は、困りごとが放置された場合の影響を顧客自身に語らせ、課題の重さに気づかせるためのものです。</p>
+        <a class="back-to-top" href="#q2-2">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a2-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">語り（定性）とデータ（定量）を組み合わせる理由として適切なものはどれか。</p>
+        <span class="correct">正解 B — 性質が異なるからこそ、仮説の幅を広げる役割と絞り込む役割を分担できるから</span>
+        <p class="explain">語りは仮説の幅を広げ、データは仮説の確からしさを絞ります。役割が違うからこそ組み合わせる価値があります。</p>
+        <a class="back-to-top" href="#q2-3">本文の設問に戻る ↑</a>
+      </div>
+    </div>
+    <div class="appendix-chapter">
+      <h2>第3章 実測</h2>
+      <div class="answer-item" id="a3-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">4列表（語り・データ・ギャップ・確認質問）を設計レビューで使う際、最も重要な運用ルールはどれか。</p>
+        <span class="correct">正解 B — ギャップ行を空欄のまま通過させず、必ず確認する項目にする</span>
+        <p class="explain">表を作るだけでは儀式に終わります。ギャップ行を必須確認項目にして初めて、詰め切れていない前提を運用の中で潰せます。</p>
+        <a class="back-to-top" href="#q3-1">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a3-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">提案が「操作」ではなく「支援」だと判断できる根拠はどれか。</p>
+        <span class="correct">正解 B — 顧客が自分の言葉で課題を語り直し、違っていれば訂正できる余地が開かれていること</span>
+        <p class="explain">操作と支援の分岐点は、顧客が自分で気づき腹落ちしたか、そして反証可能性が開かれているかです。合意の速さや資料の量では判断できません。</p>
+        <a class="back-to-top" href="#q3-2">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a3-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">相関と因果の取り違えが起きやすい場面として最も適切なのはどれか。</p>
+        <span class="correct">正解 B — 監視データ上の見かけの相関を、そのまま真因だと断定して顧客に提示する場面</span>
+        <p class="explain">データが示す相関は真因とは限りません。見かけの相関を因果と決めつけると、真因を取り違えます。</p>
+        <a class="back-to-top" href="#q3-3">本文の設問に戻る ↑</a>
+      </div>
+    </div>
+
+    <p style="margin-top:56px; padding-top:32px; border-top:1px solid var(--line); font-family:var(--font-display); font-size:19px;">語りとデータ、その視差から本当の課題は見えてきます。</p>
+    <p style="margin-top:8px; color:var(--ink-sub); font-size:15px;">次にギャップに出会ったら、選ぶのではなく、問いにして返してください。</p>
+    <a class="back-to-top" href="#top" style="margin-top:24px;">冊子の先頭に戻る ↑</a>
+  </section>
+
+</div>
+</body>
+</html>

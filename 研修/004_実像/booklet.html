@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>推論監査研修「実像」 — 配布冊子</title>
+<style>
+  /* ===== Design Tokens（DESIGN.md準拠・紙=ライトモード） ===== */
+  :root {
+    --paper: #FAF8F3;
+    --paper-raised: #FFFFFF;
+    --ink: #1C1A17;
+    --ink-sub: #59544B;
+    --ink-faint: #8C867A;
+    --line: #E4DFD4;
+    --accent: #C2431F;
+    --accent-soft: #F7E8E1;
+    --ok: #237A57;
+    --ok-soft: #E4F0EA;
+    --font-display: "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --font-body: "Hiragino Sans", "Noto Sans JP", sans-serif;
+    --font-num: "SF Mono", ui-monospace, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: clamp(15px, 1.6vw, 17px);
+    font-weight: 400;
+    line-height: 1.9;
+  }
+  .container { max-width: 760px; margin: 0 auto; padding: 0 24px 96px; }
+
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; }
+  a { color: var(--accent); }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ===== 表紙 ===== */
+  .cover { padding: 96px 0 64px; border-bottom: 1px solid var(--line); }
+  .cover .kicker {
+    font-family: var(--font-num); font-size: 13px; letter-spacing: 0.14em;
+    color: var(--ink-sub); margin-bottom: 20px;
+  }
+  .cover h1 { font-size: clamp(40px, 7vw, 64px); line-height: 1.25; }
+  .cover .tagline { margin-top: 16px; font-size: clamp(18px, 2vw, 22px); color: var(--ink-sub); }
+  .cover .meta-list { margin-top: 32px; display: flex; gap: 40px; flex-wrap: wrap; }
+  .cover .meta-item .k {
+    font-family: var(--font-num); font-size: 12px; color: var(--ink-faint); letter-spacing: 0.08em;
+  }
+  .cover .meta-item .v { margin-top: 4px; font-size: 17px; font-weight: 600; }
+
+  /* ===== 目次 ===== */
+  .toc { padding: 48px 0; border-bottom: 1px solid var(--line); }
+  .toc h2 { font-size: 21px; margin-bottom: 24px; }
+  .toc ol { list-style: none; counter-reset: toc; }
+  .toc li {
+    counter-increment: toc; padding: 12px 0; border-bottom: 1px solid var(--line);
+    display: flex; align-items: baseline; gap: 16px;
+  }
+  .toc li:last-child { border-bottom: none; }
+  .toc li::before {
+    content: "第" counter(toc) "章"; font-family: var(--font-num);
+    font-size: 13px; color: var(--ink-faint); flex: 0 0 auto;
+  }
+  .toc a { text-decoration: none; font-weight: 600; font-size: 17px; }
+  .toc a:hover { text-decoration: underline; }
+  .toc .sub-appendix { margin-top: 8px; }
+  .toc .sub-appendix a { font-weight: 400; font-size: 15px; }
+
+  /* ===== 章 ===== */
+  .chapter { padding: 80px 0 40px; border-bottom: 1px solid var(--line); }
+  .chapter-head .num {
+    font-family: var(--font-num); font-size: 13px; letter-spacing: 0.12em; color: var(--accent);
+  }
+  .chapter-head h1 { margin-top: 12px; font-size: clamp(28px, 4vw, 44px); line-height: 1.35; }
+  .chapter-head .subtitle { margin-top: 8px; font-size: 18px; color: var(--ink-sub); }
+  .chapter-intro { margin-top: 28px; font-size: 16px; color: var(--ink-sub); }
+
+  /* ===== レッスン ===== */
+  .lesson { margin-top: 56px; }
+  .lesson-head { display: flex; align-items: baseline; gap: 12px; }
+  .lesson-head .lid { font-family: var(--font-num); font-size: 13px; color: var(--ink-faint); }
+  .lesson h2 { font-size: clamp(21px, 2.6vw, 28px); line-height: 1.45; }
+  .lesson .minutes { font-family: var(--font-num); font-size: 12px; color: var(--ink-faint); margin-left: auto; }
+  .lesson p { margin-top: 20px; }
+
+  /* ===== 科学的根拠の囲み ===== */
+  .science {
+    margin-top: 24px; padding: 20px 24px; border: 1px solid var(--line);
+    border-radius: 4px; break-inside: avoid;
+  }
+  .science .label {
+    font-family: var(--font-num); font-size: 11px; letter-spacing: 0.1em;
+    color: var(--ink-faint); text-transform: uppercase;
+  }
+  .science .title { margin-top: 6px; font-weight: 600; font-size: 15px; }
+  .science .text { margin-top: 10px; font-size: 15px; color: var(--ink-sub); }
+
+  /* ===== 現場の例 ===== */
+  .example { margin-top: 20px; padding-left: 20px; border-left: 2px solid var(--line); }
+  .example .label { font-family: var(--font-num); font-size: 11px; letter-spacing: 0.1em; color: var(--ink-faint); }
+  .example p { margin-top: 6px; }
+
+  /* ===== 箇条書き ===== */
+  .lesson ul { margin-top: 20px; padding-left: 0; list-style: none; }
+  .lesson ul li { position: relative; padding-left: 24px; margin-bottom: 12px; }
+  .lesson ul li::before { content: "—"; position: absolute; left: 0; color: var(--ink-faint); }
+
+  /* ===== この1行 ===== */
+  .key-line { margin-top: 28px; padding-left: 20px; border-left: 2px solid var(--accent); }
+  .key-line .label { font-family: var(--font-num); font-size: 11px; letter-spacing: 0.1em; color: var(--accent); }
+  .key-line p {
+    margin-top: 4px; font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--ink);
+  }
+
+  /* ===== 批判と反論 ===== */
+  .critique {
+    margin-top: 56px; padding: 32px; background: var(--paper-raised);
+    border: 1px solid var(--line); border-radius: 10px; break-inside: avoid;
+  }
+  .critique h3 { font-size: 19px; margin-bottom: 16px; }
+  .critique .claim, .critique .counter { margin-top: 16px; }
+  .critique .tag { font-family: var(--font-num); font-size: 11px; letter-spacing: 0.1em; color: var(--ink-faint); }
+  .critique .claim .tag { color: var(--ink-faint); }
+  .critique .counter .tag { color: var(--accent); }
+  .critique p { margin-top: 6px; color: var(--ink-sub); }
+
+  /* ===== 演習 ===== */
+  .exercise { margin-top: 40px; padding: 32px; border: 1px solid var(--line); border-radius: 10px; break-inside: avoid; }
+  .exercise .tag { font-family: var(--font-num); font-size: 11px; letter-spacing: 0.1em; color: var(--ink-faint); }
+  .exercise h3 { margin-top: 8px; font-size: 19px; }
+  .exercise ol { margin-top: 20px; padding-left: 0; list-style: none; counter-reset: ex; }
+  .exercise ol li { counter-increment: ex; position: relative; padding-left: 32px; margin-bottom: 14px; }
+  .exercise ol li::before {
+    content: counter(ex); position: absolute; left: 0; top: 0;
+    font-family: var(--font-num); font-size: 12px; color: var(--accent);
+    border: 1px solid var(--line); width: 20px; height: 20px;
+    display: flex; align-items: center; justify-content: center; border-radius: 999px;
+  }
+  .exercise .note { margin-top: 16px; font-size: 14px; color: var(--ink-faint); }
+
+  /* ===== クイズ（本文中: 設問と選択肢のみ） ===== */
+  .quiz-section { margin-top: 56px; }
+  .quiz-section h3 { font-size: 19px; margin-bottom: 8px; }
+  .quiz-item {
+    margin-top: 28px; padding: 24px; background: var(--paper-raised);
+    border: 1px solid var(--line); border-radius: 10px; break-inside: avoid;
+  }
+  .quiz-item .qnum { font-family: var(--font-num); font-size: 12px; color: var(--ink-faint); }
+  .quiz-item .qtext { margin-top: 8px; font-weight: 600; font-size: 16px; }
+  .quiz-item .options { margin-top: 16px; padding-left: 0; list-style: none; }
+  .quiz-item .options li {
+    position: relative; padding: 10px 12px 10px 36px; border: 1px solid var(--line);
+    border-radius: 4px; margin-bottom: 8px; font-size: 15px;
+  }
+  .quiz-item .options li::before {
+    content: attr(data-letter); position: absolute; left: 10px; top: 10px;
+    font-family: var(--font-num); font-size: 12px; color: var(--ink-faint);
+  }
+  .quiz-item .answer-link { margin-top: 12px; font-size: 13px; text-align: right; }
+  .quiz-item .answer-link a { text-decoration: none; }
+  .quiz-item .answer-link a:hover { text-decoration: underline; }
+
+  /* ===== 巻末付録 ===== */
+  .appendix { padding: 80px 0 40px; }
+  .appendix-head .num { font-family: var(--font-num); font-size: 13px; letter-spacing: 0.12em; color: var(--accent); }
+  .appendix-head h1 { margin-top: 12px; font-size: clamp(28px, 4vw, 40px); }
+  .appendix-chapter { margin-top: 48px; }
+  .appendix-chapter h2 { font-size: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .answer-item { margin-top: 28px; padding-bottom: 28px; border-bottom: 1px solid var(--line); break-inside: avoid; }
+  .answer-item:last-child { border-bottom: none; }
+  .answer-item .qnum { font-family: var(--font-num); font-size: 12px; color: var(--ink-faint); }
+  .answer-item .qtext { margin-top: 6px; font-weight: 600; font-size: 15px; color: var(--ink-sub); }
+  .answer-item .correct {
+    margin-top: 12px; display: inline-flex; align-items: baseline; gap: 8px;
+    padding: 6px 14px; background: var(--ok-soft); color: var(--ok);
+    border-radius: 999px; font-weight: 600; font-size: 14px;
+  }
+  .answer-item .explain { margin-top: 12px; font-size: 15px; color: var(--ink-sub); }
+  .back-to-top { display: inline-block; margin-top: 16px; font-size: 13px; }
+
+  /* ===== 印刷 ===== */
+  @media print {
+    body { background: #fff; }
+    .container { max-width: none; padding: 0 32px; }
+    .cover { page-break-after: always; border-bottom: none; }
+    .toc { page-break-after: always; border-bottom: none; }
+    .toc a { text-decoration: none; color: var(--ink); }
+    .chapter { page-break-before: always; border-bottom: none; padding-top: 24px; }
+    .appendix { page-break-before: always; }
+    .science, .critique, .exercise, .quiz-item, .answer-item {
+      break-inside: avoid; page-break-inside: avoid;
+    }
+    .quiz-item .answer-link { display: none; }
+    .back-to-top { display: none; }
+    a { color: var(--ink); }
+    .critique, .exercise, .quiz-item { background: #fff; }
+  }
+
+  @media (max-width: 480px) { .cover .meta-list { gap: 24px; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- 表紙ブロック -->
+  <section class="cover" id="top">
+    <div class="kicker">推論監査研修</div>
+    <h1>実像 <span style="font-size:0.55em; font-weight:400;">JITSUZO</span></h1>
+    <p class="tagline">わかったつもりの虚像に、実像を。</p>
+    <div class="meta-list">
+      <div class="meta-item"><div class="k">対象</div><div class="v">社会人2〜7年目の若手〜中堅</div></div>
+      <div class="meta-item"><div class="k">所要</div><div class="v">アプリ自習 約38分</div></div>
+      <div class="meta-item"><div class="k">構成</div><div class="v">3章9レッスン・演習3本・確認クイズ9問</div></div>
+    </div>
+  </section>
+
+  <!-- 目次 -->
+  <nav class="toc" aria-label="目次">
+    <h2>目次</h2>
+    <ol>
+      <li><a href="#c1">虚像 — 推測が事実に化ける瞬間を見る</a></li>
+      <li><a href="#c2">翻訳 — 推測を、反証できる問いに変える</a></li>
+      <li><a href="#c3">定着 — 問い直す手続きを、意思に頼らず回す</a></li>
+    </ol>
+    <div class="sub-appendix"><a href="#appendix">巻末付録: 確認クイズ 解答と解説</a></div>
+  </nav>
+
+  <!-- ===================== 第1章 虚像 ===================== -->
+  <section class="chapter" id="c1">
+    <div class="chapter-head">
+      <div class="num">第1章</div>
+      <h1>虚像</h1>
+      <p class="subtitle">推測が事実に化ける瞬間を見る</p>
+    </div>
+    <p class="chapter-intro">この章を終えると、指示や要件のどこで自分が「事実」と「意味づけ」を混同したかに気づけるようになります。推論のはしごと部分最適の罠という二つの枠組みで、わかったつもりの構造を可視化します。</p>
+
+    <article class="lesson" id="c1l1">
+      <div class="lesson-head"><span class="lid">L1-1</span><h2>はしごを登る速さ</h2><span class="minutes">4分</span></div>
+      <p>要件定義の場では、「たぶんこういうことだろう」という意味づけが一瞬で確信に変わります。この飛躍に気づく技術が、まず必要です。</p>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">推論のはしご（Chris Argyris／Peter Senge, 1990）</div>
+        <p class="text">観察→意味づけ→仮定→結論→行動を無自覚に一段飛ばしで登り、事実からの飛躍を「事実」だと錯覚するという理論です。</p>
+      </div>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>顧客が定例で「セキュリティ強化もお願いします」と言った一言を「ゼロトラスト全面刷新」だと決め打ちし、そのまま設計書の章立てに反映してしまった。</p>
+      </div>
+      <ul>
+        <li>観察: 「セキュリティ強化もお願いします」という発言そのもの</li>
+        <li>意味づけ: 「ゼロトラストへの全面刷新だろう」という自分の解釈</li>
+        <li>結論: 意味づけを事実と思い込み、設計書に書き始める</li>
+      </ul>
+      <div class="key-line"><div class="label">この1行</div><p>はしごは無自覚に登る。降りる技術がなければ、推測は事実の顔をして進む。</p></div>
+    </article>
+    <article class="lesson" id="c1l2">
+      <div class="lesson-head"><span class="lid">L1-2</span><h2>全体最適という罠</h2><span class="minutes">4分</span></div>
+      <p>自分の担当範囲だけを最適化する発想は、上位の意図が見えていないときほど危険です。局所の最適化が全体を壊すことがあります。</p>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">制約理論（Eliyahu Goldratt, 1984）</div>
+        <p class="text">局所最適の総和は全体最適にならないという理論です。現場の最適化が上位の意図と噛み合っていなければ、全体はむしろ悪化します。</p>
+      </div>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>自分の担当領域の冗長化にこだわった設計を提案したが、経営側が狙っていたのは拠点統合によるコスト削減で、方針ごと作り直しになった。</p>
+      </div>
+      <ul>
+        <li>上位意図の例: EOL対応でシステムを刷新したいのか</li>
+        <li>上位意図の例: コスト削減か、事業継続・拠点統合が目的か</li>
+      </ul>
+      <div class="key-line"><div class="label">この1行</div><p>自分の持ち場だけを見て最適化すると、全体はむしろ壊れることがある。</p></div>
+    </article>
+    <article class="lesson" id="c1l3">
+      <div class="lesson-head"><span class="lid">L1-3</span><h2>わかったつもりの正体</h2><span class="minutes">4分</span></div>
+      <p>質問力・経営教養・習慣化は別物に見えて、実は同じ敵と戦っています。それが「わかったつもり」という無自覚な推測です。</p>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">貢献を問う視点（Peter Drucker）</div>
+        <p class="text">有能な人は「私は何を貢献できるか」を問い、自分の仕事を組織目標に接続するという指摘です。上位の意図とのつながりを意識する姿勢の裏付けになります。</p>
+      </div>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>設計書レビューで「たぶん分かっているはず」と流した前提が、結合試験の段階で顧客との認識の食い違いとして噴き出した。</p>
+      </div>
+      <ul>
+        <li>経営意図を推測で埋め、部分最適な設計を作り込む</li>
+        <li>相手の真意を推測で埋め、的外れに動く</li>
+        <li>「意思があれば変われる」と思い込み、習慣化に失敗する</li>
+      </ul>
+      <div class="key-line"><div class="label">この1行</div><p>「わかったつもり」は三か所で牙を剥く。次章から、それを剥がす道具を渡す。</p></div>
+    </article>
+
+    <div class="critique">
+      <h3>批判と反論</h3>
+      <div class="claim"><div class="tag">批判</div><p>推論のはしごを意識すれば、現場のあらゆる推測は排除すべきだ。</p></div>
+      <div class="counter"><div class="tag">反論</div><p>熟達者のパターン認識（RPD, Gary Klein）は資産であり、全件を事実確認する行為はむしろ分析麻痺を招きます。はしごを降りるべきは、取り違えると設計方針ごと崩れる不可逆な論点に限られます。</p></div>
+    </div>
+
+    <div class="exercise">
+      <div class="tag">演習1</div>
+      <h3>はしごを1段降りる</h3>
+      <ol>
+        <li>直近の指示・要件を1つ選ぶ</li>
+        <li>その中で「事実(発言そのまま)」と「自分の意味づけ」を分けて書く</li>
+        <li>意味づけの部分に印をつける</li>
+      </ol>
+      <p class="note">30秒で終わります。分けるだけで、どこから推測が始まったかが見えます。</p>
+    </div>
+
+    <div class="quiz-section">
+      <h3>確認クイズ</h3>
+      <div class="quiz-item" id="q1-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">顧客が定例で「セキュリティも強化してほしい」と言った。まず取るべき行動はどれか。</p>
+        <ul class="options">
+          <li data-letter="A">すぐにゼロトラスト構成の設計書を書き始める</li>
+          <li data-letter="B">「セキュリティ強化とは、具体的にどの脅威を想定されていますか」と確認する</li>
+          <li data-letter="C">過去の類似案件と同じ構成をそのまま提案する</li>
+          <li data-letter="D">上司に丸投げして判断を仰ぐ</li>
+        </ul>
+        <p class="answer-link"><a href="#a1-1">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q1-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">設計レビューで部下が「自部門の可用性を最優先にした構成にしました」と説明した。上位意図とのズレを確認するにはどうするか。</p>
+        <ul class="options">
+          <li data-letter="A">可用性が高いなら問題ないと判断しそのまま承認する</li>
+          <li data-letter="B">「この構成が紐づく経営側の意図(コスト/EOL/事業継続)は何だと考えていますか」と問う</li>
+          <li data-letter="C">過去の実績を根拠に妥当性を主張する</li>
+          <li data-letter="D">可用性の数値目標をさらに上げるよう指示する</li>
+        </ul>
+        <p class="answer-link"><a href="#a1-2">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q1-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">「わかったつもり」が最も危険なのはどんな場面か。</p>
+        <ul class="options">
+          <li data-letter="A">誰もが推測だと自覚しながら仮説を検証する場面</li>
+          <li data-letter="B">推測が無自覚のうちに確信へ変わり、それを前提に不可逆な意思決定が進む場面</li>
+          <li data-letter="C">熟達者が経験に基づき素早く判断する場面</li>
+          <li data-letter="D">新人が分からないことを都度質問する場面</li>
+        </ul>
+        <p class="answer-link"><a href="#a1-3">解答と解説を見る →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 第2章 翻訳 ===================== -->
+  <section class="chapter" id="c2">
+    <div class="chapter-head">
+      <div class="num">第2章</div>
+      <h1>翻訳</h1>
+      <p class="subtitle">推測を、反証できる問いに変える</p>
+    </div>
+    <p class="chapter-intro">この章を終えると、自分の推測を「仮説確認型の問い」に翻訳し、相手の負荷を上げずに真意を確認できるようになります。質問をどこに集中させるべきかの判断基準も持ち帰れます。</p>
+
+    <article class="lesson" id="c2l1">
+      <div class="lesson-head"><span class="lid">L2-1</span><h2>質問は解毒剤</h2><span class="minutes">4分</span></div>
+      <p>質問は推測をなくすための行為ではありません。推測を検証できる形に翻訳する技術だと捉え直すところから始まります。</p>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">謙虚な問いかけ（Edgar Schein, 2013）</div>
+        <p class="text">質問には謙虚な問い・診断的な問い・対決的な問いがあり、権力勾配が強いほど良い問いは出にくくなるという指摘です。</p>
+      </div>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>多忙な顧客のIT担当に要件の背景を根掘り葉掘り確認したところ、「この業者は要件も理解していないのか」と不信感を持たれてしまった。</p>
+      </div>
+      <ul>
+        <li>相手の時間を無限と仮定した全確認は詰問に化ける</li>
+        <li>オープンすぎる質問はゼロから説明させる負荷を強いる</li>
+      </ul>
+      <div class="key-line"><div class="label">この1行</div><p>質問は技術である前に関係性の産物。聞き方を誤れば、質問そのものが不信を生む。</p></div>
+    </article>
+    <article class="lesson" id="c2l2">
+      <div class="lesson-head"><span class="lid">L2-2</span><h2>仮説確認型に翻訳する</h2><span class="minutes">5分</span></div>
+      <p>自分の推測を出発点にし、それを「仮説確認型の問い」に翻訳して投げると、相手の負荷が下がり、むしろ信頼が生まれます。</p>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">認識のパターン化（Gary Klein）</div>
+        <p class="text">熟達者はパターン認識による「良質な推測」で速く正しく動くという理論です。推測そのものは捨てるべき対象ではなく資産です。</p>
+      </div>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>「セキュリティ強化とは境界防御の強化という理解で進めます。齟齬があればご指摘ください」と定例で一言添えたところ、その場で認識がすり合った。</p>
+      </div>
+      <ul>
+        <li>型: 「〇〇という理解で進めます」と仮説を示す</li>
+        <li>型: 「齟齬があればご指摘ください」で修正の余地を残す</li>
+      </ul>
+      <div class="key-line"><div class="label">この1行</div><p>推測は捨てない。Yes/修正だけで真意が確定する問いに翻訳する。</p></div>
+    </article>
+    <article class="lesson" id="c2l3">
+      <div class="lesson-head"><span class="lid">L2-3</span><h2>投げどころを選ぶ</h2><span class="minutes">4分</span></div>
+      <p>質問という道具は無限に使えるわけではありません。取り違えると設計方針ごと崩れる論点にだけ、集中して投げるべきです。</p>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">推測の格付け（本研修の設計思想）</div>
+        <p class="text">可逆性の高い判断は熟達者の推測で即断し、事後に回収します。不可逆・高コストな論点にだけ質問という重い一手を集中させる考え方です。</p>
+      </div>
+      <ul>
+        <li>集中させる論点の例: 経営意図そのもの</li>
+        <li>集中させる論点の例: 拠点統合の方針</li>
+        <li>集中させる論点の例: EOLの期限</li>
+      </ul>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>パラメータシートの命名規則は自分の判断で即決し、契約更改の前提となる拠点統合の方針だけを仮説確認型の問いで顧客に確認した。</p>
+      </div>
+      <div class="key-line"><div class="label">この1行</div><p>問いは無限に撃てない。不可逆な論点にだけ、重い一発を撃つ。</p></div>
+    </article>
+
+    <div class="critique">
+      <h3>批判と反論</h3>
+      <div class="claim"><div class="tag">批判</div><p>質問技術さえ身につければ、誰に対してもあらゆる場面で真意を確認すべきだ。</p></div>
+      <div class="counter"><div class="tag">反論</div><p>権力勾配のある相手へのオープンな全確認は、時間と忍耐を無限と仮定した理想論です。仮説確認型に翻訳すれば相手の負荷は下がりますが、そもそも仮説を持てるだけの業務理解(RPD)がなければ翻訳自体が成立しません。</p></div>
+    </div>
+
+    <div class="exercise">
+      <div class="tag">演習2</div>
+      <h3>仮説確認文をつくる</h3>
+      <ol>
+        <li>直近の指示から1つ、自分の推測を書き出す</li>
+        <li>語尾を「〜という理解で合っていますか」に変換する</li>
+        <li>相手が10秒で返答できる長さか確認する</li>
+      </ol>
+      <p class="note">30秒で終わります。長すぎる問いは、それだけで相手の負荷になります。</p>
+    </div>
+
+    <div class="quiz-section">
+      <h3>確認クイズ</h3>
+      <div class="quiz-item" id="q2-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">顧客のIT担当(多忙で立場が上)に要件の真意を確認したい。最も適切な聞き方はどれか。</p>
+        <ul class="options">
+          <li data-letter="A">「要件の意図を一から詳しく教えてください」とオープンに聞く</li>
+          <li data-letter="B">「〇〇という理解で進めますが、齟齬があればご指摘ください」と仮説を示して確認する</li>
+          <li data-letter="C">意図を聞かずに過去の類似案件のまま提案する</li>
+          <li data-letter="D">上司を通じて改めて要件定義書の再提出を依頼する</li>
+        </ul>
+        <p class="answer-link"><a href="#a2-1">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q2-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">新人が些末なログファイルの命名規則についても毎回顧客に確認を取ろうとしている。上司としてどう助言するか。</p>
+        <ul class="options">
+          <li data-letter="A">「迷ったら何でも聞くのが正しい」とそのまま推奨する</li>
+          <li data-letter="B">「可逆性の低い論点(契約条件や移行方針)にだけ質問を絞り、命名規則のような戻せる判断は自分の推測で即断してよい」と伝える</li>
+          <li data-letter="C">質問は一切せず全て自分で判断するよう指示する</li>
+          <li data-letter="D">顧客への確認を禁止し、社内だけで完結させる</li>
+        </ul>
+        <p class="answer-link"><a href="#a2-2">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q2-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">「質問すればするほど信頼が上がる」と考えてよいか。</p>
+        <ul class="options">
+          <li data-letter="A">正しい。質問は多いほど誠実に見える</li>
+          <li data-letter="B">誤り。オープンな全確認は相手の時間を奪い、権力勾配下ではむしろ不信を招くことがある</li>
+          <li data-letter="C">正しい。質問は関係性に関係なく常に有効</li>
+          <li data-letter="D">誤り。質問は一切すべきでない</li>
+        </ul>
+        <p class="answer-link"><a href="#a2-3">解答と解説を見る →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 第3章 定着 ===================== -->
+  <section class="chapter" id="c3">
+    <div class="chapter-head">
+      <div class="num">第3章</div>
+      <h1>定着</h1>
+      <p class="subtitle">問い直す手続きを、意思に頼らず回す</p>
+    </div>
+    <p class="chapter-intro">この章を終えると、「上位意図を問い直す」というメタ手続きを、意思の力に頼らず日々の型として回せるようになります。習慣化を戦略転換の足かせではなく、変化を検知する装置に変えます。</p>
+
+    <article class="lesson" id="c3l1">
+      <div class="lesson-head"><span class="lid">L3-1</span><h2>習慣は諸刃の剣</h2><span class="minutes">4分</span></div>
+      <p>身につけた手順ほど、明日の戦略転換に対して鈍感になることがあります。習慣は諸刃の剣だと知っておく必要があります。</p>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">恒常性ホメオスタシス（Walter Cannon, 1932）</div>
+        <p class="text">生理学の恒常性概念を行動変容に援用したもので、変化を現状へ引き戻す力として働くという考え方です。</p>
+      </div>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>毎回同じ試験項目チェックリストを回していたチームが、拠点統合という経営方針の転換に気づかず、旧方針のままの構成で試験を進めてしまった。</p>
+      </div>
+      <ul>
+        <li>兆候: 昨日までの手順を疑わずに繰り返す</li>
+        <li>兆候: 戦略変更のシグナルを見落とす</li>
+      </ul>
+      <div class="key-line"><div class="label">この1行</div><p>固めた手順は、明日の転換に鈍感な組織を作ることがある。</p></div>
+    </article>
+    <article class="lesson" id="c3l2">
+      <div class="lesson-head"><span class="lid">L3-2</span><h2>問い直しを習慣にする</h2><span class="minutes">5分</span></div>
+      <p>身体化する対象を「手順」ではなく「着手前に上位意図を問い直す手続き」に変えると、習慣は変化を検知する装置になります。</p>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">実行意図 if-then プランニング（Peter Gollwitzer, 1999）</div>
+        <p class="text">「もしXが起きたら、Yをする」と事前に紐づけると、行動の実行確率が有意に上がるという理論です。</p>
+      </div>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>「新しい要件が来たら、まず上位意図の仮説を3つ書く」というif-thenを設計レビューの手前に組み込み、着手前に立ち止まる型を作った。</p>
+      </div>
+      <ul>
+        <li>型: 着手前に一呼吸置き、上位意図を思い出す</li>
+        <li>型: 「もし〇〇が起きたら、仮説を3つ書く」と紐づける</li>
+      </ul>
+      <div class="key-line"><div class="label">この1行</div><p>習慣化するのは手順ではなく、手順を疑う手続きそのもの。</p></div>
+    </article>
+    <article class="lesson" id="c3l3">
+      <div class="lesson-head"><span class="lid">L3-3</span><h2>大局と小歩をつなぐ</h2><span class="minutes">4分</span></div>
+      <p>方向は大きく、問いは鋭く、歩幅は小さく。三つが揃って初めて、戦略は現場の動作に変わります。</p>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>案件着手時に経営意図の仮説を立て、キックオフで仮説確認型の質問にして潰し、その手続き自体を毎回のif-thenとして回す。</p>
+      </div>
+      <ul>
+        <li>意図を仮説で持つ(経営教養)</li>
+        <li>仮説確認型で問う(質問力)</li>
+        <li>問い直しを型にする(習慣化)</li>
+      </ul>
+      <div class="key-line"><div class="label">この1行</div><p>大局は大きく、問いは鋭く、歩幅は小さく。繋ぐのはいつも今日の一歩。</p></div>
+    </article>
+
+    <div class="critique">
+      <h3>批判と反論</h3>
+      <div class="claim"><div class="tag">批判</div><p>経営教養が求める全体最適・戦略転換と、習慣化が求める現状維持は構造的に喧嘩する。固めた習慣ほど戦略転換の足かせになる。</p></div>
+      <div class="counter"><div class="tag">反論</div><p>身体化する対象を「着手前に上位意図を問い直す」というメタ手続きに変えれば、習慣そのものが変化を検知する装置になります。対立ではなく、大局(方向)と小歩(習慣)の分業として設計し直せます。</p></div>
+    </div>
+
+    <div class="exercise">
+      <div class="tag">演習3</div>
+      <h3>if-thenを1つ作る</h3>
+      <ol>
+        <li>直近よく発生する起点を1つ選ぶ(例: 新しい要件が来た時)</li>
+        <li>「もし〇〇が起きたら、上位意図の仮説を3つ書く」の形にする</li>
+        <li>明日その場面が来たら実行すると決める</li>
+      </ol>
+      <p class="note">30秒で終わります。手順ではなく「問い直す型」を1つ作るだけでよいです。</p>
+    </div>
+
+    <div class="quiz-section">
+      <h3>確認クイズ</h3>
+      <div class="quiz-item" id="q3-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">あるチームが毎回同じチェックリストで試験を回していたが、拠点統合という経営方針の転換を見落とした。何が起きていたと考えられるか。</p>
+        <ul class="options">
+          <li data-letter="A">チェックリストの項目数が足りなかった</li>
+          <li data-letter="B">固定手順の反復が、戦略転換のシグナルへの感度を下げるcompetency trapに陥っていた</li>
+          <li data-letter="C">メンバーの経験が浅すぎた</li>
+          <li data-letter="D">試験環境が古かった</li>
+        </ul>
+        <p class="answer-link"><a href="#a3-1">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q3-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">「習慣化」と「戦略転換への対応」を両立させるには何を身体化すべきか。</p>
+        <ul class="options">
+          <li data-letter="A">一度決めた作業手順を寸分違わず繰り返すこと</li>
+          <li data-letter="B">着手前に上位意図を問い直すというメタ手続きそのもの</li>
+          <li data-letter="C">習慣化は諦め、毎回ゼロから考え直すこと</li>
+          <li data-letter="D">経営方針が変わるまで何も変えないこと</li>
+        </ul>
+        <p class="answer-link"><a href="#a3-2">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q3-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">if-thenプランニングを実務に組み込む例として適切なのはどれか。</p>
+        <ul class="options">
+          <li data-letter="A">「もし新しい要件が来たら、まず上位意図の仮説を3つ書く」と事前に決めておく</li>
+          <li data-letter="B">やる気がある日だけ上位意図を考えるようにする</li>
+          <li data-letter="C">上位意図の確認は思い出したときだけ行う</li>
+          <li data-letter="D">新しい要件が来るたびに一から手順を再設計する</li>
+        </ul>
+        <p class="answer-link"><a href="#a3-3">解答と解説を見る →</a></p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== 巻末付録 ===================== -->
+  <section class="appendix" id="appendix">
+    <div class="appendix-head">
+      <div class="num">巻末付録</div>
+      <h1>確認クイズ 解答と解説</h1>
+      <p class="subtitle" style="margin-top:8px; font-size:15px; color:var(--ink-sub);">全3章9問。本文中の設問番号と対応しています。</p>
+    </div>
+
+    <div class="appendix-chapter">
+      <h2>第1章 虚像</h2>
+      <div class="answer-item" id="a1-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">顧客が定例で「セキュリティも強化してほしい」と言った。まず取るべき行動はどれか。</p>
+        <span class="correct">正解 B — 「セキュリティ強化とは、具体的にどの脅威を想定されていますか」と確認する</span>
+        <p class="explain">発言をそのまま事実として受け止め、意味づけを確認してから動くのが、はしごを降りる第一歩です。すぐに設計に反映するのは意味づけの飛躍をそのまま持ち込む典型例、類似案件の転用は別の推測を重ねる行為、丸投げは判断の先送りに過ぎません。</p>
+        <a class="back-to-top" href="#q1-1">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a1-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">設計レビューで部下が「自部門の可用性を最優先にした構成にしました」と説明した。上位意図とのズレを確認するにはどうするか。</p>
+        <span class="correct">正解 B — 「この構成が紐づく経営側の意図(コスト/EOL/事業継続)は何だと考えていますか」と問う</span>
+        <p class="explain">部分最適(可用性)の議論に閉じず、上位意図への接続を確認することがTOCの罠を避ける鍵です。承認・実績主張・数値目標の引き上げは、いずれも局所最適の議論に留まっています。</p>
+        <a class="back-to-top" href="#q1-2">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a1-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">「わかったつもり」が最も危険なのはどんな場面か。</p>
+        <span class="correct">正解 B — 推測が無自覚のうちに確信へ変わり、それを前提に不可逆な意思決定が進む場面</span>
+        <p class="explain">危険なのは推測そのものではなく、それが無自覚に事実へすり替わり、後戻りできない判断の土台になることです。仮説検証や熟達者の直感、新人の確認行動はむしろ健全です。</p>
+        <a class="back-to-top" href="#q1-3">本文の設問に戻る ↑</a>
+      </div>
+    </div>
+    <div class="appendix-chapter">
+      <h2>第2章 翻訳</h2>
+      <div class="answer-item" id="a2-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">顧客のIT担当(多忙で立場が上)に要件の真意を確認したい。最も適切な聞き方はどれか。</p>
+        <span class="correct">正解 B — 「〇〇という理解で進めますが、齟齬があればご指摘ください」と仮説を示して確認する</span>
+        <p class="explain">仮説確認型は相手にゼロから説明させず負荷を下げつつ真意を確定できます。オープンな全確認は権力勾配下で詰問化しやすく、類似案件の転用は推測の飛躍を放置し、再提出依頼は関係を悪化させかねない過剰対応です。</p>
+        <a class="back-to-top" href="#q2-1">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a2-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">新人が些末なログファイルの命名規則についても毎回顧客に確認を取ろうとしている。上司としてどう助言するか。</p>
+        <span class="correct">正解 B — 「可逆性の低い論点(契約条件や移行方針)にだけ質問を絞り、命名規則のような戻せる判断は自分の推測で即断してよい」と伝える</span>
+        <p class="explain">質問という重い砲弾は不可逆な論点に集中させるのが実務解です。全件確認の推奨は分析麻痺を招き、質問の全面禁止は推測が資産になりうる場面での検証機会まで奪ってしまいます。</p>
+        <a class="back-to-top" href="#q2-2">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a2-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">「質問すればするほど信頼が上がる」と考えてよいか。</p>
+        <span class="correct">正解 B — 誤り。オープンな全確認は相手の時間を奪い、権力勾配下ではむしろ不信を招くことがある</span>
+        <p class="explain">質問は関係性の産物であり、状況を無視した全確認は逆効果になりえます。だからこそ仮説確認型への翻訳が解毒剤になります。質問自体を否定する必要はありません。</p>
+        <a class="back-to-top" href="#q2-3">本文の設問に戻る ↑</a>
+      </div>
+    </div>
+    <div class="appendix-chapter">
+      <h2>第3章 定着</h2>
+      <div class="answer-item" id="a3-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">あるチームが毎回同じチェックリストで試験を回していたが、拠点統合という経営方針の転換を見落とした。何が起きていたと考えられるか。</p>
+        <span class="correct">正解 B — 固定手順の反復が、戦略転換のシグナルへの感度を下げるcompetency trapに陥っていた</span>
+        <p class="explain">習慣化された手順そのものが変化への感度を下げるcompetency trapの典型例です。項目数や経験、環境の問題ではなく、手順を疑わなくなったことが本質的な原因です。</p>
+        <a class="back-to-top" href="#q3-1">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a3-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">「習慣化」と「戦略転換への対応」を両立させるには何を身体化すべきか。</p>
+        <span class="correct">正解 B — 着手前に上位意図を問い直すというメタ手続きそのもの</span>
+        <p class="explain">固定手順ではなく「問い直す手続き」を習慣化すれば、ホメオスタシスは変化検知の味方になります。手順の固守は対立の再生産、都度ゼロ思考は習慣化の放棄、何もしないのは思考停止です。</p>
+        <a class="back-to-top" href="#q3-2">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a3-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">if-thenプランニングを実務に組み込む例として適切なのはどれか。</p>
+        <span class="correct">正解 A — 「もし新しい要件が来たら、まず上位意図の仮説を3つ書く」と事前に決めておく</span>
+        <p class="explain">if-thenは特定のトリガーと行動を事前に紐づけることで、意思の力に頼らず実行確率を上げます。やる気や思い出した時任せは意思頼みであり、都度の再設計は非効率です。</p>
+        <a class="back-to-top" href="#q3-3">本文の設問に戻る ↑</a>
+      </div>
+    </div>
+
+    <p style="margin-top:56px; padding-top:32px; border-top:1px solid var(--line); font-family:var(--font-display); font-size:19px;">わかったつもりの虚像は、問いによって溶け、習慣によって像を結びます。</p>
+    <p style="margin-top:8px; color:var(--ink-sub); font-size:15px;">明日の一歩は、今日書いた仮説の一行から始まります。</p>
+    <a class="back-to-top" href="#top" style="margin-top:24px;">冊子の先頭に戻る ↑</a>
+  </section>
+
+</div>
+</body>
+</html>

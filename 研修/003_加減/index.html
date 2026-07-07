@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>負荷設計研修「加減」</title>
+  <link rel="stylesheet" href="../../02_アプリ/app.css">
+</head>
+<body>
+  <!-- ヘッダ（表紙以外で表示） -->
+  <header id="app-header" class="app-header" hidden>
+    <div class="header-row">
+      <button id="wordmark" class="wordmark" type="button" aria-label="表紙へ戻る">加減</button>
+      <span id="header-pos" class="header-pos num" aria-hidden="true"></span>
+    </div>
+    <div class="progress" role="progressbar" aria-label="全体の進捗" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- 画面描画先 -->
+  <main id="screen" class="screen" tabindex="-1"></main>
+
+  <!-- スクリプト: データを先に読む -->
+  <script src="course-data.js"></script>
+  <script src="../../02_アプリ/app.js"></script>
+</body>
+</html>

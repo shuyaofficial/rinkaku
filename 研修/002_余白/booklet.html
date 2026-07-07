@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>耐性設計研修「余白」 — 配布冊子</title>
+<style>
+  /* ===== Design Tokens（DESIGN.md準拠・紙=ライトモード） ===== */
+  :root {
+    --paper: #FAF8F3;
+    --paper-raised: #FFFFFF;
+    --ink: #1C1A17;
+    --ink-sub: #59544B;
+    --ink-faint: #8C867A;
+    --line: #E4DFD4;
+    --accent: #C2431F;
+    --accent-soft: #F7E8E1;
+    --ok: #237A57;
+    --ok-soft: #E4F0EA;
+    --font-display: "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --font-body: "Hiragino Sans", "Noto Sans JP", sans-serif;
+    --font-num: "SF Mono", ui-monospace, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: clamp(15px, 1.6vw, 17px);
+    font-weight: 400;
+    line-height: 1.9;
+  }
+  .container { max-width: 760px; margin: 0 auto; padding: 0 24px 96px; }
+
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; }
+  a { color: var(--accent); }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ===== 表紙 ===== */
+  .cover { padding: 96px 0 64px; border-bottom: 1px solid var(--line); }
+  .cover .kicker {
+    font-family: var(--font-num); font-size: 13px; letter-spacing: 0.14em;
+    color: var(--ink-sub); margin-bottom: 20px;
+  }
+  .cover h1 { font-size: clamp(40px, 7vw, 64px); line-height: 1.25; }
+  .cover .tagline { margin-top: 16px; font-size: clamp(18px, 2vw, 22px); color: var(--ink-sub); }
+  .cover .meta-list { margin-top: 32px; display: flex; gap: 40px; flex-wrap: wrap; }
+  .cover .meta-item .k {
+    font-family: var(--font-num); font-size: 12px; color: var(--ink-faint); letter-spacing: 0.08em;
+  }
+  .cover .meta-item .v { margin-top: 4px; font-size: 17px; font-weight: 600; }
+
+  /* ===== 目次 ===== */
+  .toc { padding: 48px 0; border-bottom: 1px solid var(--line); }
+  .toc h2 { font-size: 21px; margin-bottom: 24px; }
+  .toc ol { list-style: none; counter-reset: toc; }
+  .toc li {
+    counter-increment: toc; padding: 12px 0; border-bottom: 1px solid var(--line);
+    display: flex; align-items: baseline; gap: 16px;
+  }
+  .toc li:last-child { border-bottom: none; }
+  .toc li::before {
+    content: "第" counter(toc) "章"; font-family: var(--font-num);
+    font-size: 13px; color: var(--ink-faint); flex: 0 0 auto;
+  }
+  .toc a { text-decoration: none; font-weight: 600; font-size: 17px; }
+  .toc a:hover { text-decoration: underline; }
+  .toc .sub-appendix { margin-top: 8px; }
+  .toc .sub-appendix a { font-weight: 400; font-size: 15px; }
+
+  /* ===== 章 ===== */
+  .chapter { padding: 80px 0 40px; border-bottom: 1px solid var(--line); }
+  .chapter-head .num {
+    font-family: var(--font-num); font-size: 13px; letter-spacing: 0.12em; color: var(--accent);
+  }
+  .chapter-head h1 { margin-top: 12px; font-size: clamp(28px, 4vw, 44px); line-height: 1.35; }
+  .chapter-head .subtitle { margin-top: 8px; font-size: 18px; color: var(--ink-sub); }
+  .chapter-intro { margin-top: 28px; font-size: 16px; color: var(--ink-sub); }
+
+  /* ===== レッスン ===== */
+  .lesson { margin-top: 56px; }
+  .lesson-head { display: flex; align-items: baseline; gap: 12px; }
+  .lesson-head .lid { font-family: var(--font-num); font-size: 13px; color: var(--ink-faint); }
+  .lesson h2 { font-size: clamp(21px, 2.6vw, 28px); line-height: 1.45; }
+  .lesson .minutes { font-family: var(--font-num); font-size: 12px; color: var(--ink-faint); margin-left: auto; }
+  .lesson p { margin-top: 20px; }
+
+  /* ===== 科学的根拠の囲み ===== */
+  .science {
+    margin-top: 24px; padding: 20px 24px; border: 1px solid var(--line);
+    border-radius: 4px; break-inside: avoid;
+  }
+  .science .label {
+    font-family: var(--font-num); font-size: 11px; letter-spacing: 0.1em;
+    color: var(--ink-faint); text-transform: uppercase;
+  }
+  .science .title { margin-top: 6px; font-weight: 600; font-size: 15px; }
+  .science .text { margin-top: 10px; font-size: 15px; color: var(--ink-sub); }
+
+  /* ===== 現場の例 ===== */
+  .example { margin-top: 20px; padding-left: 20px; border-left: 2px solid var(--line); }
+  .example .label { font-family: var(--font-num); font-size: 11px; letter-spacing: 0.1em; color: var(--ink-faint); }
+  .example p { margin-top: 6px; }
+
+  /* ===== 箇条書き ===== */
+  .lesson ul { margin-top: 20px; padding-left: 0; list-style: none; }
+  .lesson ul li { position: relative; padding-left: 24px; margin-bottom: 12px; }
+  .lesson ul li::before { content: "—"; position: absolute; left: 0; color: var(--ink-faint); }
+
+  /* ===== この1行 ===== */
+  .key-line { margin-top: 28px; padding-left: 20px; border-left: 2px solid var(--accent); }
+  .key-line .label { font-family: var(--font-num); font-size: 11px; letter-spacing: 0.1em; color: var(--accent); }
+  .key-line p {
+    margin-top: 4px; font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--ink);
+  }
+
+  /* ===== 批判と反論 ===== */
+  .critique {
+    margin-top: 56px; padding: 32px; background: var(--paper-raised);
+    border: 1px solid var(--line); border-radius: 10px; break-inside: avoid;
+  }
+  .critique h3 { font-size: 19px; margin-bottom: 16px; }
+  .critique .claim, .critique .counter { margin-top: 16px; }
+  .critique .tag { font-family: var(--font-num); font-size: 11px; letter-spacing: 0.1em; color: var(--ink-faint); }
+  .critique .claim .tag { color: var(--ink-faint); }
+  .critique .counter .tag { color: var(--accent); }
+  .critique p { margin-top: 6px; color: var(--ink-sub); }
+
+  /* ===== 演習 ===== */
+  .exercise { margin-top: 40px; padding: 32px; border: 1px solid var(--line); border-radius: 10px; break-inside: avoid; }
+  .exercise .tag { font-family: var(--font-num); font-size: 11px; letter-spacing: 0.1em; color: var(--ink-faint); }
+  .exercise h3 { margin-top: 8px; font-size: 19px; }
+  .exercise ol { margin-top: 20px; padding-left: 0; list-style: none; counter-reset: ex; }
+  .exercise ol li { counter-increment: ex; position: relative; padding-left: 32px; margin-bottom: 14px; }
+  .exercise ol li::before {
+    content: counter(ex); position: absolute; left: 0; top: 0;
+    font-family: var(--font-num); font-size: 12px; color: var(--accent);
+    border: 1px solid var(--line); width: 20px; height: 20px;
+    display: flex; align-items: center; justify-content: center; border-radius: 999px;
+  }
+  .exercise .note { margin-top: 16px; font-size: 14px; color: var(--ink-faint); }
+
+  /* ===== クイズ（本文中: 設問と選択肢のみ） ===== */
+  .quiz-section { margin-top: 56px; }
+  .quiz-section h3 { font-size: 19px; margin-bottom: 8px; }
+  .quiz-item {
+    margin-top: 28px; padding: 24px; background: var(--paper-raised);
+    border: 1px solid var(--line); border-radius: 10px; break-inside: avoid;
+  }
+  .quiz-item .qnum { font-family: var(--font-num); font-size: 12px; color: var(--ink-faint); }
+  .quiz-item .qtext { margin-top: 8px; font-weight: 600; font-size: 16px; }
+  .quiz-item .options { margin-top: 16px; padding-left: 0; list-style: none; }
+  .quiz-item .options li {
+    position: relative; padding: 10px 12px 10px 36px; border: 1px solid var(--line);
+    border-radius: 4px; margin-bottom: 8px; font-size: 15px;
+  }
+  .quiz-item .options li::before {
+    content: attr(data-letter); position: absolute; left: 10px; top: 10px;
+    font-family: var(--font-num); font-size: 12px; color: var(--ink-faint);
+  }
+  .quiz-item .answer-link { margin-top: 12px; font-size: 13px; text-align: right; }
+  .quiz-item .answer-link a { text-decoration: none; }
+  .quiz-item .answer-link a:hover { text-decoration: underline; }
+
+  /* ===== 巻末付録 ===== */
+  .appendix { padding: 80px 0 40px; }
+  .appendix-head .num { font-family: var(--font-num); font-size: 13px; letter-spacing: 0.12em; color: var(--accent); }
+  .appendix-head h1 { margin-top: 12px; font-size: clamp(28px, 4vw, 40px); }
+  .appendix-chapter { margin-top: 48px; }
+  .appendix-chapter h2 { font-size: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .answer-item { margin-top: 28px; padding-bottom: 28px; border-bottom: 1px solid var(--line); break-inside: avoid; }
+  .answer-item:last-child { border-bottom: none; }
+  .answer-item .qnum { font-family: var(--font-num); font-size: 12px; color: var(--ink-faint); }
+  .answer-item .qtext { margin-top: 6px; font-weight: 600; font-size: 15px; color: var(--ink-sub); }
+  .answer-item .correct {
+    margin-top: 12px; display: inline-flex; align-items: baseline; gap: 8px;
+    padding: 6px 14px; background: var(--ok-soft); color: var(--ok);
+    border-radius: 999px; font-weight: 600; font-size: 14px;
+  }
+  .answer-item .explain { margin-top: 12px; font-size: 15px; color: var(--ink-sub); }
+  .back-to-top { display: inline-block; margin-top: 16px; font-size: 13px; }
+
+  /* ===== 印刷 ===== */
+  @media print {
+    body { background: #fff; }
+    .container { max-width: none; padding: 0 32px; }
+    .cover { page-break-after: always; border-bottom: none; }
+    .toc { page-break-after: always; border-bottom: none; }
+    .toc a { text-decoration: none; color: var(--ink); }
+    .chapter { page-break-before: always; border-bottom: none; padding-top: 24px; }
+    .appendix { page-break-before: always; }
+    .science, .critique, .exercise, .quiz-item, .answer-item {
+      break-inside: avoid; page-break-inside: avoid;
+    }
+    .quiz-item .answer-link { display: none; }
+    .back-to-top { display: none; }
+    a { color: var(--ink); }
+    .critique, .exercise, .quiz-item { background: #fff; }
+  }
+
+  @media (max-width: 480px) { .cover .meta-list { gap: 24px; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- 表紙ブロック -->
+  <section class="cover" id="top">
+    <div class="kicker">耐性設計研修</div>
+    <h1>余白 <span style="font-size:0.55em; font-weight:400;">YOHAKU</span></h1>
+    <p class="tagline">測れない怖さに、余白を。</p>
+    <div class="meta-list">
+      <div class="meta-item"><div class="k">対象</div><div class="v">社会人2〜7年目の若手〜中堅</div></div>
+      <div class="meta-item"><div class="k">所要</div><div class="v">アプリ自習 約40分</div></div>
+      <div class="meta-item"><div class="k">構成</div><div class="v">3章9レッスン・演習3本・確認クイズ9問</div></div>
+    </div>
+  </section>
+
+  <!-- 目次 -->
+  <nav class="toc" aria-label="目次">
+    <h2>目次</h2>
+    <ol>
+      <li><a href="#c1">霧 — 恐怖の正体は「わからなさ」</a></li>
+      <li><a href="#c2">計 — 怖さを数字に翻訳する道具</a></li>
+      <li><a href="#c3">際 — 測れない部分への備え方</a></li>
+    </ol>
+    <div class="sub-appendix"><a href="#appendix">巻末付録: 確認クイズ 解答と解説</a></div>
+  </nav>
+
+  <!-- ===================== 第1章 霧 ===================== -->
+  <section class="chapter" id="c1">
+    <div class="chapter-head">
+      <div class="num">第1章</div>
+      <h1>霧</h1>
+      <p class="subtitle">恐怖の正体は「わからなさ」</p>
+    </div>
+    <p class="chapter-intro">怖さの大きさは、結果の悪さではなく「わからなさ」の大きさで決まります。リスクも財務もストレスも、根っこは同じ不確実性の問題です。この章では、その不確実性がなぜ人を動けなくするのかを見ていきます。</p>
+
+    <article class="lesson" id="c1l1">
+      <div class="lesson-head"><span class="lid">L1-1</span><h2>わからなさの正体</h2><span class="minutes">4分</span></div>
+      <p>人は「悪い結果が来ると決まっている」ときより、「来るかどうかわからない」ときのほうが強く恐怖を感じます。怖さの量は結果の悪さではなく、不確実性の大きさに比例します。</p>
+      <ul>
+        <li>仕様が最後まで固まらない案件</li>
+        <li>評価基準が共有されない上司</li>
+        <li>契約更新の可否が読めない現場</li>
+      </ul>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">de Berker et al.（2016）</div>
+        <p class="text">「50%の確率で嫌なことが起きる」状況は、「確実に嫌なことが起きる」状況よりもコルチゾール分泌量が多いことが示されました。恐怖は結果の悪さでなく、不確実性の大きさに反応します。</p>
+      </div>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>「炎上するかもしれない」という噂だけの案件は、実際に炎上が確定した案件より、配属メンバーの体感的な不安が大きくなりがちです。</p>
+      </div>
+      <div class="key-line"><div class="label">この1行</div><p>怖さは結果の悪さでなく、わからなさの大きさで決まります。</p></div>
+    </article>
+    <article class="lesson" id="c1l2">
+      <div class="lesson-head"><span class="lid">L1-2</span><h2>見積もりの二段階</h2><span class="minutes">4分</span></div>
+      <p>心理学者ラザルスは、ストレスは「これは自分の手に負えるか」という一次評価と、「何を打てるか」という二次評価の二段階で決まるとしました。</p>
+      <ul>
+        <li>使える手札を数える</li>
+        <li>打てる対策を1つ選ぶ</li>
+        <li>選んだ対策の効果を確認する</li>
+      </ul>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">Richard Lazarus（1984）</div>
+        <p class="text">ストレスは「一次評価（資源を超えるか）」と「二次評価（何が打てるか）」の二段階の認知評価で決まるとされました。</p>
+      </div>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>同じ仕様変更の依頼でも、対応リソースが見えている人は動じず、見えていない人だけが動揺します。</p>
+      </div>
+      <div class="key-line"><div class="label">この1行</div><p>怖さを測るとは、一次評価で終わらず二次評価まで進むことです。</p></div>
+    </article>
+    <article class="lesson" id="c1l3">
+      <div class="lesson-head"><span class="lid">L1-3</span><h2>理性に手渡す方法</h2><span class="minutes">5分</span></div>
+      <p>感情的で速いSystem1は、漠然とした脅威に過剰反応します。理性的で遅いSystem2を動かすには、脅威を数字や言葉に翻訳して渡す必要があります。</p>
+      <ul>
+        <li>確率×影響度という数字にする</li>
+        <li>流動比率という数字にする</li>
+        <li>二次評価という言葉にする</li>
+      </ul>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">Daniel Kahneman（2011）</div>
+        <p class="text">速く自動的なSystem1と、遅く論理的なSystem2という二重過程理論を提示しました。System1は漠然とした脅威に過大反応します。</p>
+      </div>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>「なんとなく不安な案件」を上司に相談するとき、感覚のまま話すより、確率と影響を1行で示すほうが話が早く進みます。</p>
+      </div>
+      <div class="key-line"><div class="label">この1行</div><p>怖さをSystem2に渡すには、数字と言葉への翻訳が要ります。</p></div>
+    </article>
+
+    <div class="critique">
+      <h3>批判と反論</h3>
+      <div class="claim"><div class="tag">批判</div><p>計量すれば怖さは消えるという説明は、いつも成り立つわけではありません。確率が高いとわかった瞬間に、安心ではなく絶望に変わることもあります。</p></div>
+      <div class="counter"><div class="tag">反論</div><p>計量の目的は怖さをゼロにすることではなく、二次評価（何が打てるか）に進むことです。確率が高くても、打てる対策が1つでも見えれば思考は前に進みます。対策が本当に何もない場合は、計量に留まらず撤退や交渉など次の一手に切り替える判断が必要です。</p></div>
+    </div>
+
+    <div class="exercise">
+      <div class="tag">演習1</div>
+      <h3>わからなさを1つ選ぶ</h3>
+      <ol>
+        <li>今なんとなく不安なことを1つ書く</li>
+        <li>結果の悪さの不安か、わからなさの不安かを選ぶ</li>
+        <li>わからない部分だけを1行で書き出す</li>
+      </ol>
+      <p class="note">書き出した時点で、怖さはすでに少し縮んでいます。</p>
+    </div>
+
+    <div class="quiz-section">
+      <h3>確認クイズ</h3>
+      <div class="quiz-item" id="q1-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">後輩が「炎上するかもと聞いただけで、まだ何も決まっていない案件」に配属され、強い不安を訴えている。まずどう対応するか。</p>
+        <ul class="options">
+          <li data-letter="A">「気にしすぎ」と伝え、様子を見る</li>
+          <li data-letter="B">何が不確実で何が確定しているかを一緒に洗い出し、わかる部分とわからない部分を分ける</li>
+          <li data-letter="C">すぐに異動願いを出すよう勧める</li>
+          <li data-letter="D">炎上を経験した人の体験談を聞かせて安心させようとする</li>
+        </ul>
+        <p class="answer-link"><a href="#a1-1">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q1-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">メンバーが「このプロジェクト、なんとなく無理な気がする」とだけ報告してきた。二次評価まで進めるために次に何を尋ねるべきか。</p>
+        <ul class="options">
+          <li data-letter="A">「頑張れば大丈夫」と励ます</li>
+          <li data-letter="B">その不安の元は何で、今できる手はあるかを尋ねる</li>
+          <li data-letter="C">報告内容を評価に響かせないと約束する</li>
+          <li data-letter="D">別のメンバーに担当を代える</li>
+        </ul>
+        <p class="answer-link"><a href="#a1-2">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q1-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">上司に「なんとなく心配です」とだけ相談したが話が前に進まなかった。次にどう伝え直すのが有効か。</p>
+        <ul class="options">
+          <li data-letter="A">同じ内容をより強い口調で繰り返す</li>
+          <li data-letter="B">心配の対象を確率・影響度や、わかっている事実と不明点に分けて示す</li>
+          <li data-letter="C">心配なので担当を外してほしいとだけ伝える</li>
+          <li data-letter="D">心配は取り下げて何も言わなかったことにする</li>
+        </ul>
+        <p class="answer-link"><a href="#a1-3">解答と解説を見る →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 第2章 計 ===================== -->
+  <section class="chapter" id="c2">
+    <div class="chapter-head">
+      <div class="num">第2章</div>
+      <h1>計</h1>
+      <p class="subtitle">怖さを数字に翻訳する道具</p>
+    </div>
+    <p class="chapter-intro">この章では、怖さを数字に変換する3つの道具を学びます。リスクマトリクス、財務指標、認知の再評価は、形は違っても同じ操作をしています。ただし道具には限界があることも、先に押さえておきます。</p>
+
+    <article class="lesson" id="c2l1">
+      <div class="lesson-head"><span class="lid">L2-1</span><h2>確率×影響度</h2><span class="minutes">4分</span></div>
+      <p>リスクマネジメントは、リスクを「発生確率」と「影響度」の掛け算で9マスに配置し、重点リスクを絞り込む手順です。感じる怖さを、測れる脅威に翻訳する作業です。</p>
+      <ul>
+        <li>発生確率を高・中・低で仮置きする</li>
+        <li>影響度を大・中・小で仮置きする</li>
+        <li>交差するマスに対象を書き込む</li>
+      </ul>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>納期遅延の噂だけで騒がしい案件も、確率・中×影響・大のマスに置くと、打つべき対策が1つに絞れます。</p>
+      </div>
+      <div class="key-line"><div class="label">この1行</div><p>感じる怖さは、確率×影響度のマスに置くと測れる脅威に変わります。</p></div>
+    </article>
+    <article class="lesson" id="c2l2">
+      <div class="lesson-head"><span class="lid">L2-2</span><h2>数字が測る耐性</h2><span class="minutes">5分</span></div>
+      <p>貸借対照表の自己資本比率や流動比率は、企業がどれだけの打撃に耐えられるかを一つの数字に圧縮したものです。</p>
+      <div class="science">
+        <div class="label">科学的根拠</div>
+        <div class="title">Lusardi &amp; Mitchell（2014）</div>
+        <p class="text">財務リテラシーが低い人ほど将来への不安が強いのは、お金の少なさより「自分の状態を数字で把握できないこと」が原因だと分析されました。計量する力そのものが不安の解毒剤になります。</p>
+      </div>
+      <ul>
+        <li>流動比率＝流動資産÷流動負債を見る</li>
+        <li>自己資本比率を見る</li>
+        <li>数字の推移を追う</li>
+      </ul>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>自分のプロジェクトの稼働率や単価を数字で把握している人は、契約更新の話が出ても動じにくくなります。</p>
+      </div>
+      <div class="key-line"><div class="label">この1行</div><p>数字で自分の状態を把握すること自体が、不安への処方箋になります。</p></div>
+    </article>
+    <article class="lesson" id="c2l3">
+      <div class="lesson-head"><span class="lid">L2-3</span><h2>3つの翻訳を重ねる</h2><span class="minutes">4分</span></div>
+      <p>確率×影響度も、流動比率も、認知の再評価も、形は違いますが「なんとなく怖い」を「こういう怖さだ」に変換する同じ操作です。</p>
+      <ul>
+        <li>組織の怖さは確率×影響度で測る</li>
+        <li>会社の怖さは財務指標で測る</li>
+        <li>自分の怖さは二次評価で測る</li>
+      </ul>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>同じ「契約が切れるかもしれない」不安でも、会社としては財務指標で、個人としては二次評価で、それぞれ測り方があります。</p>
+      </div>
+      <div class="key-line"><div class="label">この1行</div><p>怖さの計量は、対象が変わっても同じ一つの操作です。</p></div>
+    </article>
+
+    <div class="critique">
+      <h3>批判と反論</h3>
+      <div class="claim"><div class="tag">批判</div><p>確率×影響度も財務指標も、想定済みのリスクしか映しません。最も壊滅的な脅威は表に現れない「未知の未知」であり、安全性指標が高い企業が突然死ぬのは、計量した気になる過信のためです。</p></div>
+      <div class="counter"><div class="tag">反論</div><p>解決策は計量をやめることではなく、計量の外側に余白を張ることです。既知のリスクは着実に管理しながら、同時に自己資本比率を厚くする、心理的な回復力の余白を残すなど、測れない衝撃への備えを別枠で設計します。計量の精度でなく、計量の外側の余力が実際の耐性を決めます。</p></div>
+    </div>
+
+    <div class="exercise">
+      <div class="tag">演習2</div>
+      <h3>9マスに置く</h3>
+      <ol>
+        <li>今なんとなく不安な件を1つ選ぶ</li>
+        <li>発生確率を高・中・低で仮決めする</li>
+        <li>影響度を大・中・小で仮決めする</li>
+        <li>右上のマスなら対策を1行だけ書く</li>
+      </ol>
+      <p class="note">対策が思いつかなくても、マスに置けた時点で目的の半分は達成です。</p>
+    </div>
+
+    <div class="quiz-section">
+      <h3>確認クイズ</h3>
+      <div class="quiz-item" id="q2-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">「納期に間に合わないかもしれない」という噂が出ている案件がある。まず何をすべきか。</p>
+        <ul class="options">
+          <li data-letter="A">噂の真偽を確認せず、確実に間に合わないと決めつけて報告する</li>
+          <li data-letter="B">発生確率と影響度を仮決めし、9マスのどこに位置するか整理する</li>
+          <li data-letter="C">とりあえず残業を増やして様子を見る</li>
+          <li data-letter="D">噂について考えないようにする</li>
+        </ul>
+        <p class="answer-link"><a href="#a2-1">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q2-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">自分のプロジェクトの財務的な安全性を把握したいとき、最初に見るべき数字はどれか。</p>
+        <ul class="options">
+          <li data-letter="A">売上の絶対額だけ</li>
+          <li data-letter="B">流動比率など、打撃にどれだけ耐えられるかを示す指標</li>
+          <li data-letter="C">昨年の業績評価のコメント</li>
+          <li data-letter="D">同僚の噂話</li>
+        </ul>
+        <p class="answer-link"><a href="#a2-2">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q2-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">リスクマトリクスで整理し終えた案件について、「もう安全性は確認済みだから何もしなくていい」と考えるメンバーがいる。どう説明するのが適切か。</p>
+        <ul class="options">
+          <li data-letter="A">その通りなので他の確認は不要と同意する</li>
+          <li data-letter="B">マトリクスは想定済みのリスクしか映さないため、想定外の衝撃に備える余白も別枠で必要だと伝える</li>
+          <li data-letter="C">マトリクス自体が無意味だと否定する</li>
+          <li data-letter="D">さらに細かくマスを増やすことだけを提案する</li>
+        </ul>
+        <p class="answer-link"><a href="#a2-3">解答と解説を見る →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 第3章 際 ===================== -->
+  <section class="chapter" id="c3">
+    <div class="chapter-head">
+      <div class="num">第3章</div>
+      <h1>際</h1>
+      <p class="subtitle">測れない部分への備え方</p>
+    </div>
+    <p class="chapter-intro">最後の章では、計った脅威と計れない脅威を分けて扱う運用を学びます。3つの道具を重ねる順番と、測れない部分に余白を残す設計を身につけます。</p>
+
+    <article class="lesson" id="c3l1">
+      <div class="lesson-head"><span class="lid">L3-1</span><h2>三段構えの順番</h2><span class="minutes">4分</span></div>
+      <p>3つの道具には役割の順番があります。リスクマネジメントで原因を組織の課題として登録し、財務指標で耐性を定期的に測り、認知の再評価はその間をつなぐ応急処置として使います。</p>
+      <ul>
+        <li>根治：原因をリスクとして組織に登録する</li>
+        <li>継続：指標で耐性を定期的に測る</li>
+        <li>応急：認知の再評価でいったん動ける状態に戻す</li>
+      </ul>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>理不尽な評価にモヤモヤした時、まず気持ちを落ち着けてから、その原因を人事や上司に課題として伝える、という順番が有効です。</p>
+      </div>
+      <div class="key-line"><div class="label">この1行</div><p>認知の再評価は根治の代わりではなく、根治に進むための応急処置です。</p></div>
+    </article>
+    <article class="lesson" id="c3l2">
+      <div class="lesson-head"><span class="lid">L3-2</span><h2>余白の設計</h2><span class="minutes">4分</span></div>
+      <p>計量した既知のリスクを管理するだけでなく、計れない打撃への余力を別枠で意図的に確保しておく必要があります。</p>
+      <ul>
+        <li>既知のリスクは対策を1件決めておく</li>
+        <li>未知の衝撃には回復の余白を残す</li>
+        <li>両方を同時に、別々に持つ</li>
+      </ul>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>案件が1つ吹き飛んでも生活が壊れないよう、貯蓄と学び直しの時間を余白として確保しておく人は、突発的な契約終了にも動じにくくなります。</p>
+      </div>
+      <div class="key-line"><div class="label">この1行</div><p>既知の対策と、未知への余白は、別枠で同時に持つものです。</p></div>
+    </article>
+    <article class="lesson" id="c3l3">
+      <div class="lesson-head"><span class="lid">L3-3</span><h2>現場で仕分ける</h2><span class="minutes">4分</span></div>
+      <p>今ストレスに感じていることが、認知の再評価で乗り切れる一時的なものか、組織に課題として上げるべき構造的なものかを、まず仕分けます。</p>
+      <ul>
+        <li>自分の受け止め方の問題か確認する</li>
+        <li>環境そのものの問題か確認する</li>
+        <li>後者なら上司や人事に1行で伝える</li>
+      </ul>
+      <div class="example">
+        <div class="label">現場の例</div>
+        <p>毎晩の残業が続く状況を、気持ちの持ちようだけで乗り切ろうとせず、まず勤怠の実態を1行で共有する方が根治に近づきます。</p>
+      </div>
+      <div class="key-line"><div class="label">この1行</div><p>受け止め方で済ませてよい問題か、環境を変えるべき問題かを、まず仕分けます。</p></div>
+    </article>
+
+    <div class="critique">
+      <h3>批判と反論</h3>
+      <div class="claim"><div class="tag">批判</div><p>「受け止め方を変えればストレスは減らせる」という主張は、原因が過重労働やハラスメントなど外部の構造的な問題である時、環境を変えずに個人の適応力だけを強化せよという指示に転化します。組織が向き合うべき離職や燃え尽きの問題を、本人の認知の問題にすり替え、マネジメントの責任を免除する装置にもなり得ます。</p></div>
+      <div class="counter"><div class="tag">反論</div><p>認知の再評価を万能の解答として使うから、この批判が生じます。原因は外部リスクとして組織に登録し、解決は組織に求め、認知の再評価はそこまでの一時的な橋渡しとしてのみ使う、と役割を分ければ批判は外れます。橋渡しの先で組織が動かない状態が続くなら、それは応急処置の使いすぎではなく、根治が機能していない証拠です。</p></div>
+    </div>
+
+    <div class="exercise">
+      <div class="tag">演習3</div>
+      <h3>1分で仕分ける</h3>
+      <ol>
+        <li>今ストレスに感じていることを1つ書く</li>
+        <li>受け止め方の問題か、環境の問題かを選ぶ</li>
+        <li>環境の問題なら伝える相手を1人決める</li>
+      </ol>
+      <p class="note">受け止め方の問題だとしても、後で環境側の原因がないか見直す時間を別途取ります。</p>
+    </div>
+
+    <div class="quiz-section">
+      <h3>確認クイズ</h3>
+      <div class="quiz-item" id="q3-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">メンバーが「残業が続いてつらいが、気持ちの持ちようで乗り切ります」とだけ言っている。マネージャーとしてまず確認すべきことは何か。</p>
+        <ul class="options">
+          <li data-letter="A">気持ちの持ちようで解決できているならそれ以上は踏み込まない</li>
+          <li data-letter="B">つらさの原因が受け止め方の問題か、残業自体という環境の問題かを一緒に確認する</li>
+          <li data-letter="C">気合が足りないと伝える</li>
+          <li data-letter="D">別の部署への異動を即決する</li>
+        </ul>
+        <p class="answer-link"><a href="#a3-1">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q3-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">認知の再評価だけを繰り返し勧めても、チームの離職が減らない。次に見直すべきはどこか。</p>
+        <ul class="options">
+          <li data-letter="A">再評価の伝え方をもっと熱心にする</li>
+          <li data-letter="B">根治の層、つまり原因そのものが組織のリスクとして登録・対策されているかを確認する</li>
+          <li data-letter="C">離職者本人の性格の問題として片付ける</li>
+          <li data-letter="D">再評価の研修時間を増やす</li>
+        </ul>
+        <p class="answer-link"><a href="#a3-2">解答と解説を見る →</a></p>
+      </div>
+      <div class="quiz-item" id="q3-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">「今期は業績が安定しているから、突発的な契約終了への備えは不要」という意見が出た。どう応じるのが適切か。</p>
+        <ul class="options">
+          <li data-letter="A">その通りなので備えを止める</li>
+          <li data-letter="B">既知の安定と、測れない突発的な衝撃への備えは別枠で持つべきだと説明する</li>
+          <li data-letter="C">業績の数字自体を疑う</li>
+          <li data-letter="D">備えの話は忘れて次の議題に移る</li>
+        </ul>
+        <p class="answer-link"><a href="#a3-3">解答と解説を見る →</a></p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== 巻末付録 ===================== -->
+  <section class="appendix" id="appendix">
+    <div class="appendix-head">
+      <div class="num">巻末付録</div>
+      <h1>確認クイズ 解答と解説</h1>
+      <p class="subtitle" style="margin-top:8px; font-size:15px; color:var(--ink-sub);">全3章9問。本文中の設問番号と対応しています。</p>
+    </div>
+
+    <div class="appendix-chapter">
+      <h2>第1章 霧</h2>
+      <div class="answer-item" id="a1-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">後輩が「炎上するかもと聞いただけで、まだ何も決まっていない案件」に配属され、強い不安を訴えている。まずどう対応するか。</p>
+        <span class="correct">正解 B — 何が不確実で何が確定しているかを一緒に洗い出し、わかる部分とわからない部分を分ける</span>
+        <p class="explain">怖さの大きさは結果の悪さでなく、わからなさの大きさに比例します。何が不確実かを切り分けることが理性的判断への第一歩です。「気にしすぎ」は一次評価のまま止め、根拠のない体験談は不確実性をむしろ増幅させます。</p>
+        <a class="back-to-top" href="#q1-1">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a1-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">メンバーが「このプロジェクト、なんとなく無理な気がする」とだけ報告してきた。二次評価まで進めるために次に何を尋ねるべきか。</p>
+        <span class="correct">正解 B — その不安の元は何で、今できる手はあるかを尋ねる</span>
+        <p class="explain">二段階モデルでは一次評価（手に負えるか）の次に二次評価（何を打てるか）が来ます。励ますだけでは一次評価のまま止まり、担当交代は二次評価を飛ばした拙速な判断です。</p>
+        <a class="back-to-top" href="#q1-2">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a1-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">上司に「なんとなく心配です」とだけ相談したが話が前に進まなかった。次にどう伝え直すのが有効か。</p>
+        <span class="correct">正解 B — 心配の対象を確率・影響度や、わかっている事実と不明点に分けて示す</span>
+        <p class="explain">漠然とした不安のままではSystem2に伝わりません。確率や影響度、事実と不明点という言葉に翻訳することで、初めて理性的な検討の土台に乗ります。</p>
+        <a class="back-to-top" href="#q1-3">本文の設問に戻る ↑</a>
+      </div>
+    </div>
+    <div class="appendix-chapter">
+      <h2>第2章 計</h2>
+      <div class="answer-item" id="a2-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">「納期に間に合わないかもしれない」という噂が出ている案件がある。まず何をすべきか。</p>
+        <span class="correct">正解 B — 発生確率と影響度を仮決めし、9マスのどこに位置するか整理する</span>
+        <p class="explain">感じている怖さを測れる脅威に翻訳するには、確率×影響度で位置づけることが先です。整理する前に対策を打つと、労力の割り振りを誤ります。</p>
+        <a class="back-to-top" href="#q2-1">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a2-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">自分のプロジェクトの財務的な安全性を把握したいとき、最初に見るべき数字はどれか。</p>
+        <span class="correct">正解 B — 流動比率など、打撃にどれだけ耐えられるかを示す指標</span>
+        <p class="explain">流動比率や自己資本比率は、企業がどれだけの打撃に耐えられるかを一つの数字に圧縮したものです。規模や噂は耐性の指標にはなりません。</p>
+        <a class="back-to-top" href="#q2-2">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a2-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">リスクマトリクスで整理し終えた案件について、「もう安全性は確認済みだから何もしなくていい」と考えるメンバーがいる。どう説明するのが適切か。</p>
+        <span class="correct">正解 B — マトリクスは想定済みのリスクしか映さないため、想定外の衝撃に備える余白も別枠で必要だと伝える</span>
+        <p class="explain">計量は想定済みのリスクしか可視化できません。安全性指標が高くても突然死する企業があるように、計量への過信は禁物です。既知の管理に加え、未知の衝撃への余白を別枠で持つ必要があります。</p>
+        <a class="back-to-top" href="#q2-3">本文の設問に戻る ↑</a>
+      </div>
+    </div>
+    <div class="appendix-chapter">
+      <h2>第3章 際</h2>
+      <div class="answer-item" id="a3-1">
+        <div class="qnum">設問1</div>
+        <p class="qtext">メンバーが「残業が続いてつらいが、気持ちの持ちようで乗り切ります」とだけ言っている。マネージャーとしてまず確認すべきことは何か。</p>
+        <span class="correct">正解 B — つらさの原因が受け止め方の問題か、残業自体という環境の問題かを一緒に確認する</span>
+        <p class="explain">認知の再評価は応急処置であり、根治の代わりではありません。原因が環境（残業自体）にあるなら、組織としてリスクに登録し対応する必要があります。</p>
+        <a class="back-to-top" href="#q3-1">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a3-2">
+        <div class="qnum">設問2</div>
+        <p class="qtext">認知の再評価だけを繰り返し勧めても、チームの離職が減らない。次に見直すべきはどこか。</p>
+        <span class="correct">正解 B — 根治の層、つまり原因そのものが組織のリスクとして登録・対策されているかを確認する</span>
+        <p class="explain">応急処置を繰り返しても効かない場合、根治（組織的なリスク対応）が機能していない証拠です。個人の適応力の強化だけでは構造的な原因は解消しません。</p>
+        <a class="back-to-top" href="#q3-2">本文の設問に戻る ↑</a>
+      </div>
+      <div class="answer-item" id="a3-3">
+        <div class="qnum">設問3</div>
+        <p class="qtext">「今期は業績が安定しているから、突発的な契約終了への備えは不要」という意見が出た。どう応じるのが適切か。</p>
+        <span class="correct">正解 B — 既知の安定と、測れない突発的な衝撃への備えは別枠で持つべきだと説明する</span>
+        <p class="explain">既知のリスクが低いことと、測れない衝撃への備えが不要なことは別問題です。安定している時こそ、余白を別枠で維持しておく判断が求められます。</p>
+        <a class="back-to-top" href="#q3-3">本文の設問に戻る ↑</a>
+      </div>
+    </div>
+
+    <p style="margin-top:56px; padding-top:32px; border-top:1px solid var(--line); font-family:var(--font-display); font-size:19px;">怖さは、測った瞬間に半分になります。測れない分は、余白で受け止めます。</p>
+    <p style="margin-top:8px; color:var(--ink-sub); font-size:15px;">今日から、なんとなく不安の1つを、確率×影響度のマスか、受け止め方と環境の仕分けに、置いてみてください。</p>
+    <a class="back-to-top" href="#top" style="margin-top:24px;">冊子の先頭に戻る ↑</a>
+  </section>
+
+</div>
+</body>
+</html>

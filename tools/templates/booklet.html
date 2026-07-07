@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>%%TITLE%% — 配布冊子</title>
+<style>
+  /* ===== Design Tokens（DESIGN.md準拠・紙=ライトモード） ===== */
+  :root {
+    --paper: #FAF8F3;
+    --paper-raised: #FFFFFF;
+    --ink: #1C1A17;
+    --ink-sub: #59544B;
+    --ink-faint: #8C867A;
+    --line: #E4DFD4;
+    --accent: #C2431F;
+    --accent-soft: #F7E8E1;
+    --ok: #237A57;
+    --ok-soft: #E4F0EA;
+    --font-display: "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --font-body: "Hiragino Sans", "Noto Sans JP", sans-serif;
+    --font-num: "SF Mono", ui-monospace, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: clamp(15px, 1.6vw, 17px);
+    font-weight: 400;
+    line-height: 1.9;
+  }
+  .container { max-width: 760px; margin: 0 auto; padding: 0 24px 96px; }
+
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; }
+  a { color: var(--accent); }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ===== 表紙 ===== */
+  .cover { padding: 96px 0 64px; border-bottom: 1px solid var(--line); }
+  .cover .kicker {
+    font-family: var(--font-num); font-size: 13px; letter-spacing: 0.14em;
+    color: var(--ink-sub); margin-bottom: 20px;
+  }
+  .cover h1 { font-size: clamp(40px, 7vw, 64px); line-height: 1.25; }
+  .cover .tagline { margin-top: 16px; font-size: clamp(18px, 2vw, 22px); color: var(--ink-sub); }
+  .cover .meta-list { margin-top: 32px; display: flex; gap: 40px; flex-wrap: wrap; }
+  .cover .meta-item .k {
+    font-family: var(--font-num); font-size: 12px; color: var(--ink-faint); letter-spacing: 0.08em;
+  }
+  .cover .meta-item .v { margin-top: 4px; font-size: 17px; font-weight: 600; }
+
+  /* ===== 目次 ===== */
+  .toc { padding: 48px 0; border-bottom: 1px solid var(--line); }
+  .toc h2 { font-size: 21px; margin-bottom: 24px; }
+  .toc ol { list-style: none; counter-reset: toc; }
+  .toc li {
+    counter-increment: toc; padding: 12px 0; border-bottom: 1px solid var(--line);
+    display: flex; align-items: baseline; gap: 16px;
+  }
+  .toc li:last-child { border-bottom: none; }
+  .toc li::before {
+    content: "第" counter(toc) "章"; font-family: var(--font-num);
+    font-size: 13px; color: var(--ink-faint); flex: 0 0 auto;
+  }
+  .toc a { text-decoration: none; font-weight: 600; font-size: 17px; }
+  .toc a:hover { text-decoration: underline; }
+  .toc .sub-appendix { margin-top: 8px; }
+  .toc .sub-appendix a { font-weight: 400; font-size: 15px; }
+
+  /* ===== 章 ===== */
+  .chapter { padding: 80px 0 40px; border-bottom: 1px solid var(--line); }
+  .chapter-head .num {
+    font-family: var(--font-num); font-size: 13px; letter-spacing: 0.12em; color: var(--accent);
+  }
+  .chapter-head h1 { margin-top: 12px; font-size: clamp(28px, 4vw, 44px); line-height: 1.35; }
+  .chapter-head .subtitle { margin-top: 8px; font-size: 18px; color: var(--ink-sub); }
+  .chapter-intro { margin-top: 28px; font-size: 16px; color: var(--ink-sub); }
+
+  /* ===== レッスン ===== */
+  .lesson { margin-top: 56px; }
+  .lesson-head { display: flex; align-items: baseline; gap: 12px; }
+  .lesson-head .lid { font-family: var(--font-num); font-size: 13px; color: var(--ink-faint); }
+  .lesson h2 { font-size: clamp(21px, 2.6vw, 28px); line-height: 1.45; }
+  .lesson .minutes { font-family: var(--font-num); font-size: 12px; color: var(--ink-faint); margin-left: auto; }
+  .lesson p { margin-top: 20px; }
+
+  /* ===== 科学的根拠の囲み ===== */
+  .science {
+    margin-top: 24px; padding: 20px 24px; border: 1px solid var(--line);
+    border-radius: 4px; break-inside: avoid;
+  }
+  .science .label {
+    font-family: var(--font-num); font-size: 11px; letter-spacing: 0.1em;
+    color: var(--ink-faint); text-transform: uppercase;
+  }
+  .science .title { margin-top: 6px; font-weight: 600; font-size: 15px; }
+  .science .text { margin-top: 10px; font-size: 15px; color: var(--ink-sub); }
+
+  /* ===== 現場の例 ===== */
+  .example { margin-top: 20px; padding-left: 20px; border-left: 2px solid var(--line); }
+  .example .label { font-family: var(--font-num); font-size: 11px; letter-spacing: 0.1em; color: var(--ink-faint); }
+  .example p { margin-top: 6px; }
+
+  /* ===== 箇条書き ===== */
+  .lesson ul { margin-top: 20px; padding-left: 0; list-style: none; }
+  .lesson ul li { position: relative; padding-left: 24px; margin-bottom: 12px; }
+  .lesson ul li::before { content: "—"; position: absolute; left: 0; color: var(--ink-faint); }
+
+  /* ===== この1行 ===== */
+  .key-line { margin-top: 28px; padding-left: 20px; border-left: 2px solid var(--accent); }
+  .key-line .label { font-family: var(--font-num); font-size: 11px; letter-spacing: 0.1em; color: var(--accent); }
+  .key-line p {
+    margin-top: 4px; font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--ink);
+  }
+
+  /* ===== 批判と反論 ===== */
+  .critique {
+    margin-top: 56px; padding: 32px; background: var(--paper-raised);
+    border: 1px solid var(--line); border-radius: 10px; break-inside: avoid;
+  }
+  .critique h3 { font-size: 19px; margin-bottom: 16px; }
+  .critique .claim, .critique .counter { margin-top: 16px; }
+  .critique .tag { font-family: var(--font-num); font-size: 11px; letter-spacing: 0.1em; color: var(--ink-faint); }
+  .critique .claim .tag { color: var(--ink-faint); }
+  .critique .counter .tag { color: var(--accent); }
+  .critique p { margin-top: 6px; color: var(--ink-sub); }
+
+  /* ===== 演習 ===== */
+  .exercise { margin-top: 40px; padding: 32px; border: 1px solid var(--line); border-radius: 10px; break-inside: avoid; }
+  .exercise .tag { font-family: var(--font-num); font-size: 11px; letter-spacing: 0.1em; color: var(--ink-faint); }
+  .exercise h3 { margin-top: 8px; font-size: 19px; }
+  .exercise ol { margin-top: 20px; padding-left: 0; list-style: none; counter-reset: ex; }
+  .exercise ol li { counter-increment: ex; position: relative; padding-left: 32px; margin-bottom: 14px; }
+  .exercise ol li::before {
+    content: counter(ex); position: absolute; left: 0; top: 0;
+    font-family: var(--font-num); font-size: 12px; color: var(--accent);
+    border: 1px solid var(--line); width: 20px; height: 20px;
+    display: flex; align-items: center; justify-content: center; border-radius: 999px;
+  }
+  .exercise .note { margin-top: 16px; font-size: 14px; color: var(--ink-faint); }
+
+  /* ===== クイズ（本文中: 設問と選択肢のみ） ===== */
+  .quiz-section { margin-top: 56px; }
+  .quiz-section h3 { font-size: 19px; margin-bottom: 8px; }
+  .quiz-item {
+    margin-top: 28px; padding: 24px; background: var(--paper-raised);
+    border: 1px solid var(--line); border-radius: 10px; break-inside: avoid;
+  }
+  .quiz-item .qnum { font-family: var(--font-num); font-size: 12px; color: var(--ink-faint); }
+  .quiz-item .qtext { margin-top: 8px; font-weight: 600; font-size: 16px; }
+  .quiz-item .options { margin-top: 16px; padding-left: 0; list-style: none; }
+  .quiz-item .options li {
+    position: relative; padding: 10px 12px 10px 36px; border: 1px solid var(--line);
+    border-radius: 4px; margin-bottom: 8px; font-size: 15px;
+  }
+  .quiz-item .options li::before {
+    content: attr(data-letter); position: absolute; left: 10px; top: 10px;
+    font-family: var(--font-num); font-size: 12px; color: var(--ink-faint);
+  }
+  .quiz-item .answer-link { margin-top: 12px; font-size: 13px; text-align: right; }
+  .quiz-item .answer-link a { text-decoration: none; }
+  .quiz-item .answer-link a:hover { text-decoration: underline; }
+
+  /* ===== 巻末付録 ===== */
+  .appendix { padding: 80px 0 40px; }
+  .appendix-head .num { font-family: var(--font-num); font-size: 13px; letter-spacing: 0.12em; color: var(--accent); }
+  .appendix-head h1 { margin-top: 12px; font-size: clamp(28px, 4vw, 40px); }
+  .appendix-chapter { margin-top: 48px; }
+  .appendix-chapter h2 { font-size: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .answer-item { margin-top: 28px; padding-bottom: 28px; border-bottom: 1px solid var(--line); break-inside: avoid; }
+  .answer-item:last-child { border-bottom: none; }
+  .answer-item .qnum { font-family: var(--font-num); font-size: 12px; color: var(--ink-faint); }
+  .answer-item .qtext { margin-top: 6px; font-weight: 600; font-size: 15px; color: var(--ink-sub); }
+  .answer-item .correct {
+    margin-top: 12px; display: inline-flex; align-items: baseline; gap: 8px;
+    padding: 6px 14px; background: var(--ok-soft); color: var(--ok);
+    border-radius: 999px; font-weight: 600; font-size: 14px;
+  }
+  .answer-item .explain { margin-top: 12px; font-size: 15px; color: var(--ink-sub); }
+  .back-to-top { display: inline-block; margin-top: 16px; font-size: 13px; }
+
+  /* ===== 印刷 ===== */
+  @media print {
+    body { background: #fff; }
+    .container { max-width: none; padding: 0 32px; }
+    .cover { page-break-after: always; border-bottom: none; }
+    .toc { page-break-after: always; border-bottom: none; }
+    .toc a { text-decoration: none; color: var(--ink); }
+    .chapter { page-break-before: always; border-bottom: none; padding-top: 24px; }
+    .appendix { page-break-before: always; }
+    .science, .critique, .exercise, .quiz-item, .answer-item {
+      break-inside: avoid; page-break-inside: avoid;
+    }
+    .quiz-item .answer-link { display: none; }
+    .back-to-top { display: none; }
+    a { color: var(--ink); }
+    .critique, .exercise, .quiz-item { background: #fff; }
+  }
+
+  @media (max-width: 480px) { .cover .meta-list { gap: 24px; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- 表紙ブロック -->
+  <section class="cover" id="top">
+    <div class="kicker">%%KICKER%%</div>
+    <h1>%%NAME%% <span style="font-size:0.55em; font-weight:400;">%%NAME_EN%%</span></h1>
+    <p class="tagline">%%TAGLINE%%</p>
+    <div class="meta-list">
+      <div class="meta-item"><div class="k">対象</div><div class="v">%%AUDIENCE%%</div></div>
+      <div class="meta-item"><div class="k">所要</div><div class="v">%%DURATION%%</div></div>
+      <div class="meta-item"><div class="k">構成</div><div class="v">%%COMPOSITION%%</div></div>
+    </div>
+  </section>
+
+  <!-- 目次 -->
+  <nav class="toc" aria-label="目次">
+    <h2>目次</h2>
+    <ol>
+%%TOC_ITEMS%%
+    </ol>
+    <div class="sub-appendix"><a href="#appendix">巻末付録: 確認クイズ 解答と解説</a></div>
+  </nav>
+
+%%CHAPTERS%%
+
+  <!-- ===================== 巻末付録 ===================== -->
+  <section class="appendix" id="appendix">
+    <div class="appendix-head">
+      <div class="num">巻末付録</div>
+      <h1>確認クイズ 解答と解説</h1>
+      <p class="subtitle" style="margin-top:8px; font-size:15px; color:var(--ink-sub);">全%%CHAPTER_COUNT%%章%%QUIZ_TOTAL%%問。本文中の設問番号と対応しています。</p>
+    </div>
+
+%%APPENDIX%%
+
+    <p style="margin-top:56px; padding-top:32px; border-top:1px solid var(--line); font-family:var(--font-display); font-size:19px;">%%CLOSING_MESSAGE%%</p>
+    <p style="margin-top:8px; color:var(--ink-sub); font-size:15px;">%%CLOSING_SUB%%</p>
+    <a class="back-to-top" href="#top" style="margin-top:24px;">冊子の先頭に戻る ↑</a>
+  </section>
+
+</div>
+</body>
+</html>
